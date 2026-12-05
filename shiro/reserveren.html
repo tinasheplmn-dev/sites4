@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserveer een tafel | Japans Restaurant Shiro</title>
+  <meta name="description" content="Reserveer online je tafel bij Japans Restaurant Shiro in Den Bosch. Kies je datum en tijd, geef dieetwensen door en ontvang persoonlijke bevestiging.">
+  <link rel="canonical" href="https://japansshiro.nl/reserveren.html">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/shippori-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zenkaku-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <meta property="og:title" content="Reserveer een tafel | Japans Restaurant Shiro Den Bosch">
+  <meta property="og:description" content="Kies online je datum en tijd; je aanvraag wordt persoonlijk bevestigd.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://japansshiro.nl/reserveren.html">
+  <meta property="og:image" content="https://japansshiro.nl/assets/img/gerecht-sashimi-imari.webp">
+  <meta property="og:locale" content="nl_NL">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Reserveer een tafel bij Japans Restaurant Shiro","url":"https://japansshiro.nl/reserveren.html","about":{"@type":"Restaurant","name":"Japans Restaurant Shiro","telephone":"+31736127600","address":{"@type":"PostalAddress","streetAddress":"Uilenburg 4","postalCode":"5211 EV","addressLocality":"'s-Hertogenbosch","addressCountry":"NL"}}}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#inhoud">Direct naar de inhoud</a>
+
+<div class="topbalk">
+  <div class="wrap">
+    <span class="balk-links">Sinds 1989 kaiseki in het hart van Den Bosch</span>
+    <span><span class="ster" aria-hidden="true">★★★★★</span> 4,6 op Google &middot; (073)&nbsp;612&nbsp;76&nbsp;00</span>
+  </div>
+</div>
+
+<header class="kop-balk" data-balk>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Japans Restaurant Shiro, naar de homepage">
+      <img src="assets/img/logo-shiro.webp" alt="" width="46" height="46">
+      <span>Shiro<small>Japans restaurant</small></span>
+    </a>
+    <nav class="hoofdnav" aria-label="Hoofdnavigatie">
+      <a href="index.html">Home</a>
+      <a href="menukaart.html">Menukaart</a>
+      <a href="index.html#verhaal">De keuken</a>
+      <a href="contact.html">Contact</a>
+      <a class="knop knop-vol" href="reserveren.html" aria-current="page">Reserveer een tafel</a>
+    </nav>
+    <button class="menu-knop" data-menuknop aria-expanded="false" aria-controls="mobielmenu" aria-label="Menu openen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="mobiel-menu" id="mobielmenu" data-menu aria-label="Mobiel menu">
+  <button class="menu-sluit" data-menuknop aria-label="Menu sluiten">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <a href="index.html">Home</a>
+  <a href="menukaart.html">Menukaart</a>
+  <a href="index.html#verhaal">De keuken</a>
+  <a href="contact.html">Contact</a>
+  <a class="knop knop-vol" href="reserveren.html">Reserveer een tafel</a>
+  <p class="menu-voet">Uilenburg 4, 's-Hertogenbosch &middot; di t/m za vanaf 18.00 uur</p>
+</nav>
+
+<main id="inhoud">
+
+  <section class="hero hero-klein" data-hero aria-label="Reserveren">
+    <div class="wrap" style="grid-template-columns: 1fr; padding-block: clamp(2.4rem, 4.5vw, 4rem)">
+      <div>
+        <p class="eyebrow" data-hero-item>Reserveren &middot; binnen twee minuten geregeld</p>
+        <h1 data-hero-item>Jouw tafel, <span class="penseel">jouw&nbsp;avond<svg viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22 C 60 12, 150 8, 200 14 S 300 20, 314 15"/></svg></span></h1>
+        <div class="kaart-intro" data-hero-item>
+          <span class="regel-chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg>Di t/m za, aan tafel tussen 18.00 en 19.45 uur</span>
+          <span class="regel-chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Je aanvraag wordt persoonlijk bevestigd</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie getint" style="padding-block: clamp(2rem, 4vw, 3.5rem)" aria-label="Reserveringsformulier">
+    <div class="wrap reserveer-opzet">
+
+      <form class="formulier" id="reserveerformulier" novalidate>
+        <fieldset class="stap">
+          <legend><span class="stap-nr" aria-hidden="true">1</span>Wanneer kom je?</legend>
+          <div class="veldgroep" style="margin-top:0">
+            <label for="dagchips" id="datumlabel">Kies een dag</label>
+            <div class="chips" id="dagchips" role="group" aria-labelledby="datumlabel"></div>
+            <input type="date" id="datumveld" name="datum" aria-label="Andere datum kiezen" style="max-width: 240px" hidden>
+            <p class="veld-fout" data-fout="datum" hidden>Kies een dag; op zondag en maandag zijn we gesloten.</p>
+          </div>
+          <div class="veldgroep">
+            <label id="tijdlabel">Hoe laat wil je aan tafel? <span class="hint">(gangenmenu's bestel je tot 19.45 uur)</span></label>
+            <div class="chips" id="tijdchips" role="group" aria-labelledby="tijdlabel"></div>
+            <p class="veld-fout" data-fout="tijd" hidden>Kies een tijd.</p>
+          </div>
+          <div class="veldgroep">
+            <label id="gastenlabel">Met hoeveel gasten?</label>
+            <div class="chips" id="gastchips" role="group" aria-labelledby="gastenlabel"></div>
+            <p class="let-op dim" data-groepsmelding hidden style="font-size: var(--fs-klein)">Met meer dan 8 personen? <a href="contact.html">Stuur ons een bericht</a>, dan regelen we het samen.</p>
+            <p class="veld-fout" data-fout="gasten" hidden>Kies het aantal gasten.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="stap">
+          <legend><span class="stap-nr" aria-hidden="true">2</span>Wensen voor de keuken</legend>
+          <div class="veldgroep" style="margin-top:0">
+            <label for="menuvoorkeur">Menuvoorkeur <span class="hint">(mag je ook aan tafel beslissen)</span></label>
+            <select id="menuvoorkeur" name="menu">
+              <option value="">Beslis ik aan tafel</option>
+              <option value="Yuki Menu (5 gangen, €62)">Yuki Menu, 5 gangen, € 62</option>
+              <option value="Tsuki Menu (6 gangen, €74)">Tsuki Menu, 6 gangen, € 74</option>
+              <option value="Hana Menu (6 gangen, €110)">Hana Menu, 6 gangen met sushi en kreeft, € 110</option>
+              <option value="Maandmenu (6 gangen, €89)">Maandmenu, 6 gangen, € 89</option>
+              <option value="Vegetarisch Menu (5 gangen, €50)">Vegetarisch Menu, 5 gangen, € 50</option>
+            </select>
+            <p class="let-op dim" data-vegamelding hidden style="font-size: var(--fs-klein)">Goed gekozen: het vegetarische menu bereiden we speciaal voor, daarom bestel je het vooraf. Met deze reservering is dat meteen geregeld.</p>
+          </div>
+          <div class="veldgroep">
+            <label for="wensen">Dieetwensen of bijzonderheden <span class="hint">(allergieën, veganistisch, een feestje)</span></label>
+            <textarea id="wensen" name="wensen" placeholder="Bijvoorbeeld: twee veganistische menu's, of een notenallergie"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="stap">
+          <legend><span class="stap-nr" aria-hidden="true">3</span>Wie mogen we verwachten?</legend>
+          <div class="velden-rij" style="margin-top:0">
+            <div class="veldgroep" style="margin-top:0">
+              <label for="naam">Naam</label>
+              <input type="text" id="naam" name="naam" autocomplete="name" required>
+              <p class="veld-fout" data-fout="naam" hidden>Vul je naam in.</p>
+            </div>
+            <div class="veldgroep" style="margin-top:0">
+              <label for="telefoon">Telefoonnummer <span class="hint">(voor de bevestiging)</span></label>
+              <input type="tel" id="telefoon" name="telefoon" autocomplete="tel" required>
+              <p class="veld-fout" data-fout="telefoon" hidden>Vul een telefoonnummer in, dan kunnen we je reservering bevestigen.</p>
+            </div>
+          </div>
+          <div class="veldgroep">
+            <label for="email">E-mailadres <span class="hint">(niet verplicht)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email">
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="samenvatting" aria-label="Samenvatting van je reservering">
+        <h2><span class="hanko" aria-hidden="true" style="rotate:0deg">予</span>Je reservering</h2>
+        <dl>
+          <div><dt>Dag</dt><dd data-sv="datum">Nog niet gekozen</dd></div>
+          <div><dt>Tijd</dt><dd data-sv="tijd">Nog niet gekozen</dd></div>
+          <div><dt>Gasten</dt><dd data-sv="gasten">Nog niet gekozen</dd></div>
+          <div><dt>Menu</dt><dd data-sv="menu">Aan tafel</dd></div>
+        </dl>
+        <button class="knop knop-vol" type="submit" form="reserveerformulier">Vraag je reservering aan <span class="pijl" aria-hidden="true">→</span></button>
+        <p class="veld-fout" data-fout="algemeen" hidden></p>
+        <p class="let-op">Shiro bevestigt je reservering persoonlijk. Reken op bericht binnen een dag, meestal sneller.</p>
+        <p class="mettafel">Reserveringssysteem powered by Mettafel</p>
+      </aside>
+
+      <noscript>
+        <div class="stap" style="grid-column: 1 / -1">
+          <p><strong>Dit formulier heeft JavaScript nodig.</strong> Stuur ons anders een bericht via de <a href="contact.html">contactpagina</a>.</p>
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="sectie" id="bevestigd" hidden aria-label="Reservering aangevraagd">
+    <div class="wrap bevestiging">
+      <span class="hanko" aria-hidden="true">予</span>
+      <h2 style="font-size: var(--fs-h1)">Je aanvraag is binnen</h2>
+      <p data-bevestigtekst>We hebben je reservering ontvangen.</p>
+      <ul class="volgende">
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Shiro bevestigt je reservering persoonlijk, binnen een dag en meestal sneller.</li>
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Heb je een vegetarisch of veganistisch menu doorgegeven? Dat staat nu al genoteerd voor de keuken.</li>
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Toch verhinderd? Laat het ons weten via het <a href="contact.html">contactformulier</a>, dan maken we een andere gast blij met je tafel.</li>
+      </ul>
+      <div class="hero-knoppen">
+        <a class="knop knop-lijn" href="menukaart.html">Alvast de menukaart bekijken</a>
+        <a class="knop knop-vol" href="index.html">Terug naar home</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="voet">
+  <div class="wrap">
+    <div class="voet-merk">
+      <img src="assets/img/logo-shiro.webp" alt="Logo van Shiro: witte penseelkalligrafie op een groene cirkel" width="54" height="54" loading="lazy">
+      <p>Shiro betekent wit: de kleur van rijst, van sneeuw, van een leeg bord dat straks het seizoen draagt. Sinds 1989 proef je bij ons de echte Japanse keuken.</p>
+    </div>
+    <nav aria-label="Footer: ontdek">
+      <h3>Ontdek</h3>
+      <ul>
+        <li><a href="menukaart.html">Menukaart</a></li>
+        <li><a href="reserveren.html">Reserveren</a></li>
+        <li><a href="index.html#verhaal">De keuken</a></li>
+        <li><a href="index.html#reviews">Reviews</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>Bezoek</h3>
+      <ul>
+        <li>Uilenburg 4</li>
+        <li>5211 EV 's-Hertogenbosch</li>
+        <li><a href="https://www.google.com/maps/search/Uilenburg+4+'s-Hertogenbosch" target="_blank" rel="noopener">Route plannen</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>(073) 612 76 00</li>
+        <li>Di t/m za vanaf 18.00 uur</li>
+        <li>Zo en ma gesloten</li>
+      </ul>
+    </div>
+  </div>
+  <div class="onder">
+    <div class="wrap">
+      <span>&copy; 2026 Japans Restaurant Shiro</span>
+      <span>Al 35 jaar aanbevolen door de Michelin Gids Nederland</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/motion.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/reserveren.js" defer></script>
+</body>
+</html>

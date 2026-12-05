@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://romozwembaden.nl/sitemap.xml

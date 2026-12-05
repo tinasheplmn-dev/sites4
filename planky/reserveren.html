@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserveer een tafel | Planky Den Bosch</title>
+  <meta name="description" content="Reserveer je tafel bij Planky aan de Visstraat 8 in Den Bosch. Kies je datum en tijd, wij bevestigen per mail of telefoon. Binnenlopen mag natuurlijk ook altijd.">
+  <link rel="canonical" href="https://plankydenbosch.nl/reserveren.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reserveer een tafel | Planky Den Bosch">
+  <meta property="og:description" content="Kies je datum en tijd, Planky bevestigt per mail of telefoon. Woensdag t/m zondag 10.00-17.00.">
+  <meta property="og:image" content="https://plankydenbosch.nl/assets/img/og.jpg">
+  <meta property="og:url" content="https://plankydenbosch.nl/reserveren.html">
+  <meta property="og:locale" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Moet ik reserveren bij Planky?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nee, binnenlopen mag altijd. Kom je met een groepje of wil je zeker zijn van een tafel, bijvoorbeeld voor de Lunchplanky, dan is reserveren wel handig."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Tot hoe laat kan ik bestellen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "De keuken is open van 10.00 tot 17.00, van woensdag tot en met zondag. Alles van de kaart is tot 17.00 uur te bestellen, ook om mee te nemen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Met hoeveel personen kan ik reserveren?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Via het formulier reserveer je tot en met 9 personen. Kom je met 10 of meer, kijk dan bij de groepsarrangementen: daar is meer mogelijk, van een borrel tot het afhuren van de hele zaak."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is alles echt halal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Planky serveert uitsluitend halalbereide gerechten, dat staat ook op de menukaart. Bijna de hele kaart is bovendien vegetarisch of vegetarisch te bestellen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ik wil liever niet mailen. Kan ik ook bellen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Natuurlijk. Bel 073 689 64 75 tijdens openingstijden (woensdag t/m zondag, 10.00-17.00) en je reservering is meteen geregeld."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="balk" data-balk>
+  <div class="wrap balk-binnen">
+    <a class="logo" href="index.html" aria-label="Planky, naar de homepagina">
+      <span class="naam">Planky</span>
+      <span class="sub">Food &amp; Drinks</span>
+    </a>
+    <nav class="hoofdnav" aria-label="Hoofdmenu">
+      <a href="menukaart.html">Menukaart</a>
+      <a href="impressie.html">Impressie</a>
+      <a href="groepen.html">Groepen</a>
+      <a href="contact.html">Contact</a>
+      <a class="knop knop-vol" href="reserveren.html" aria-current="page">Reserveer een tafel</a>
+    </nav>
+    <button class="menuknop" data-menuknop aria-expanded="false" aria-controls="mobielmenu" aria-label="Menu openen">
+      Menu
+      <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobiel-menu" id="mobielmenu" data-menu>
+  <div class="bovenrij">
+    <span class="naam">Planky</span>
+    <button class="sluitkruis" data-sluit aria-label="Menu sluiten">
+      <svg class="icoon" aria-hidden="true" style="transform:rotate(45deg)"><use href="assets/iconen.svg#i-plus"></use></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobiel menu">
+    <a href="menukaart.html">Menukaart</a>
+    <a href="impressie.html">Impressie</a>
+    <a href="groepen.html">Groepen</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="voet donkerknoppen">
+    <a class="knop knop-vol" href="reserveren.html">Reserveer een tafel</a>
+    <a class="knop knop-lijn" href="tel:+31736896475">
+      <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"></use></svg>
+      073 689 64 75
+    </a>
+  </div>
+</div>
+
+<main>
+
+  <section class="sectie" aria-label="Reserveer een tafel">
+    <div class="wrap">
+      <div class="kop-rij">
+        <p class="eyebrow">Woensdag t/m zondag, 10.00-17.00</p>
+        <h1>Reserveer je tafel bij <span class="accentwoord">Planky</span></h1>
+        <p class="dim" style="max-width: 56ch">Binnenlopen mag altijd. Wil je zeker zijn van je plekje, bijvoorbeeld voor de Lunchplanky, vul dan hieronder je gegevens in.</p>
+      </div>
+
+      <div class="raster k2" style="align-items: start">
+        <form class="formulier" data-reserveerform novalidate aria-label="Reserveringsformulier">
+          <div class="veldrij">
+            <div class="veld" data-veld="naam">
+              <label for="res-naam">Je naam</label>
+              <input type="text" id="res-naam" name="naam" autocomplete="name" required>
+              <p class="fout" role="alert"></p>
+            </div>
+            <div class="veld" data-veld="tel">
+              <label for="res-tel">Telefoonnummer</label>
+              <input type="tel" id="res-tel" name="telefoon" autocomplete="tel" inputmode="tel" required>
+              <p class="fout" role="alert"></p>
+            </div>
+          </div>
+          <div class="veldrij">
+            <div class="veld" data-veld="datum">
+              <label for="res-datum">Datum</label>
+              <input type="date" id="res-datum" name="datum" required>
+              <p class="hint">We zijn open van woensdag t/m zondag.</p>
+              <p class="fout" role="alert"></p>
+            </div>
+            <div class="veld" data-veld="tijd">
+              <label for="res-tijd">Tijd</label>
+              <select id="res-tijd" name="tijd" required>
+                <option value="">Kies een tijd</option>
+                <option>10.00</option><option>10.30</option><option>11.00</option><option>11.30</option>
+                <option>12.00</option><option>12.30</option><option>13.00</option><option>13.30</option>
+                <option>14.00</option><option>14.30</option><option>15.00</option><option>15.30</option>
+                <option>16.00</option><option>16.30</option>
+              </select>
+              <p class="fout" role="alert"></p>
+            </div>
+          </div>
+          <div class="veldrij">
+            <div class="veld" data-veld="aantal">
+              <label for="res-aantal">Aantal personen</label>
+              <select id="res-aantal" name="aantal">
+                <option>2</option><option>1</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+              </select>
+              <p class="hint">Met 10 of meer? Kijk bij <a href="groepen.html" style="font-weight:700; text-decoration: underline">groepen</a>.</p>
+            </div>
+            <div class="veld" data-veld="wens">
+              <label for="res-wens">Opmerking <span class="dim" style="font-weight:400">(niet verplicht)</span></label>
+              <textarea id="res-wens" name="opmerking" rows="3" placeholder="Bijvoorbeeld: we komen voor de Lunchplanky, of: kinderstoel erbij graag"></textarea>
+            </div>
+          </div>
+          <div class="form-voet">
+            <button class="knop knop-vol" type="submit">Verstuur je aanvraag</button>
+            <p class="navertellen">Je aanvraag komt als mail bij Planky binnen (je mailprogramma opent met alles al ingevuld). Je reservering is definitief zodra Planky hem per mail of telefoon bevestigt.</p>
+          </div>
+          <div class="bevestiging" data-bevestiging role="status">
+            <h3>Je mail staat klaar</h3>
+            <p>Je mailprogramma is geopend met je aanvraag erin: even op verzenden drukken en hij is onderweg. Opent er niets? Mail dan naar <a href="mailto:info@plankydenbosch.nl" style="font-weight:700; text-decoration:underline">info@plankydenbosch.nl</a> of bel <a href="tel:+31736896475" style="font-weight:700; text-decoration:underline">073 689 64 75</a>.</p>
+          </div>
+        </form>
+
+        <aside class="infoblok" aria-label="Liever direct contact">
+          <h3>
+            <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"></use></svg>
+            Liever even bellen?
+          </h3>
+          <p class="dim">Tijdens openingstijden is je tafel met één telefoontje geregeld.</p>
+          <a class="knop knop-lijn" href="tel:+31736896475">Bel 073 689 64 75</a>
+          <ul class="tijden">
+            <li><b>Maandag en dinsdag</b><span class="dicht">gesloten</span></li>
+            <li><b>Woensdag t/m zondag</b><span>10.00-17.00</span></li>
+          </ul>
+          <p class="dim">Visstraat 8, 5211 DN 's-Hertogenbosch</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie veld" aria-label="Zo werkt reserveren">
+    <div class="golf boven golf-papier" aria-hidden="true"><svg viewBox="0 0 144 12" preserveAspectRatio="none" fill="currentColor"><path d="M0 12 A6 6 0 0 1 12 12 A6 6 0 0 1 24 12 A6 6 0 0 1 36 12 A6 6 0 0 1 48 12 A6 6 0 0 1 60 12 A6 6 0 0 1 72 12 A6 6 0 0 1 84 12 A6 6 0 0 1 96 12 A6 6 0 0 1 108 12 A6 6 0 0 1 120 12 A6 6 0 0 1 132 12 A6 6 0 0 1 144 12 Z"/></svg></div>
+    <div class="wrap">
+      <div class="kop-rij" data-rev>
+        <p class="eyebrow">Zo werkt het</p>
+        <h2>In drie stapjes aan tafel</h2>
+      </div>
+      <ol class="stappen">
+        <li class="stap" data-rev>
+          <h3>Kies je moment</h3>
+          <p>Vul datum, tijd en het aantal personen in. Woensdag t/m zondag, tussen 10.00 en 16.30.</p>
+        </li>
+        <li class="stap" data-rev>
+          <h3>Verstuur de aanvraag</h3>
+          <p>Je mailprogramma opent met een kant-en-klaar bericht. Eén klik op verzenden en hij is bij Planky.</p>
+        </li>
+        <li class="stap" data-rev>
+          <h3>Planky bevestigt</h3>
+          <p>Je hoort per mail of telefoon of je plekje vaststaat. Pas dan is de reservering definitief.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sectie" aria-label="Veelgestelde vragen over reserveren">
+    <div class="golf boven golf-veld" aria-hidden="true"><svg viewBox="0 0 144 12" preserveAspectRatio="none" fill="currentColor"><path d="M0 12 A6 6 0 0 1 12 12 A6 6 0 0 1 24 12 A6 6 0 0 1 36 12 A6 6 0 0 1 48 12 A6 6 0 0 1 60 12 A6 6 0 0 1 72 12 A6 6 0 0 1 84 12 A6 6 0 0 1 96 12 A6 6 0 0 1 108 12 A6 6 0 0 1 120 12 A6 6 0 0 1 132 12 A6 6 0 0 1 144 12 Z"/></svg></div>
+    <div class="wrap">
+      <div class="kop-rij" data-rev>
+        <p class="eyebrow">Goed om te weten</p>
+        <h2>Veelgestelde vragen</h2>
+      </div>
+      <div class="vouwlijst" style="max-width: 760px">
+        <div class="vouw" data-rev>
+          <button data-vouw aria-expanded="false" aria-controls="vraag1">
+            Moet ik reserveren?
+            <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"></use></svg>
+          </button>
+          <div class="paneel" id="vraag1" hidden>
+            <p>Nee, binnenlopen mag altijd. Kom je met een groepje of wil je zeker zijn van een tafel, bijvoorbeeld voor de Lunchplanky, dan is reserveren wel handig.</p>
+          </div>
+        </div>
+        <div class="vouw" data-rev>
+          <button data-vouw aria-expanded="false" aria-controls="vraag2">
+            Tot hoe laat kan ik bestellen?
+            <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"></use></svg>
+          </button>
+          <div class="paneel" id="vraag2" hidden>
+            <p>De keuken is open van 10.00 tot 17.00, van woensdag tot en met zondag. Alles van de kaart is tot 17.00 uur te bestellen, ook om mee te nemen.</p>
+          </div>
+        </div>
+        <div class="vouw" data-rev>
+          <button data-vouw aria-expanded="false" aria-controls="vraag3">
+            Met hoeveel personen kan ik reserveren?
+            <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"></use></svg>
+          </button>
+          <div class="paneel" id="vraag3" hidden>
+            <p>Via het formulier tot en met 9 personen. Kom je met 10 of meer, kijk dan bij de <a href="groepen.html" style="font-weight:700; text-decoration:underline">groepsarrangementen</a>: daar is meer mogelijk, van een borrel tot het afhuren van de hele zaak.</p>
+          </div>
+        </div>
+        <div class="vouw" data-rev>
+          <button data-vouw aria-expanded="false" aria-controls="vraag4">
+            Is alles echt halal?
+            <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"></use></svg>
+          </button>
+          <div class="paneel" id="vraag4" hidden>
+            <p>Ja. Planky serveert uitsluitend halalbereide gerechten, dat staat ook op de menukaart. Bijna de hele kaart is bovendien vegetarisch of vegetarisch te bestellen.</p>
+          </div>
+        </div>
+        <div class="vouw" data-rev>
+          <button data-vouw aria-expanded="false" aria-controls="vraag5">
+            Ik wil liever niet mailen. Kan ik ook bellen?
+            <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"></use></svg>
+          </button>
+          <div class="paneel" id="vraag5" hidden>
+            <p>Natuurlijk. Bel <a href="tel:+31736896475" style="font-weight:700; text-decoration:underline">073 689 64 75</a> tijdens openingstijden en je reservering is meteen geregeld.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="golf golf-inkt" aria-hidden="true"><svg viewBox="0 0 144 12" preserveAspectRatio="none" fill="currentColor"><path d="M0 12 A6 6 0 0 1 12 12 A6 6 0 0 1 24 12 A6 6 0 0 1 36 12 A6 6 0 0 1 48 12 A6 6 0 0 1 60 12 A6 6 0 0 1 72 12 A6 6 0 0 1 84 12 A6 6 0 0 1 96 12 A6 6 0 0 1 108 12 A6 6 0 0 1 120 12 A6 6 0 0 1 132 12 A6 6 0 0 1 144 12 Z"/></svg></div>
+  </section>
+
+  <section class="sectie donker slot" aria-label="Eerst de kaart bekijken">
+    <div class="wrap">
+      <div class="kop-rij" data-rev>
+        <p class="eyebrow">Eerst even gluren?</p>
+        <h2>Bekijk wat er op jouw <span class="accentwoord">Planky</span> kan</h2>
+      </div>
+      <div class="hero-knoppen" data-rev>
+        <a class="knop knop-vol" href="menukaart.html">Bekijk de menukaart</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer aria-label="Contactgegevens en menu">
+  <div class="wrap">
+    <div class="voetgrid">
+      <div class="merkje">
+        <p class="naam">Planky</p>
+        <p>Lunchroom en borrelzaak in hartje Den Bosch. Alles vers en uitsluitend halalbereid, ook to go.</p>
+      </div>
+      <div>
+        <h3>Bezoek ons</h3>
+        <ul>
+          <li>Visstraat 8</li>
+          <li>5211 DN 's-Hertogenbosch</li>
+          <li><a href="tel:+31736896475">073 689 64 75</a></li>
+          <li><a href="mailto:info@plankydenbosch.nl">info@plankydenbosch.nl</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Openingstijden</h3>
+        <ul>
+          <li>Ma en di: gesloten</li>
+          <li>Wo t/m zo: 10.00-17.00</li>
+          <li>Keuken open tot 17.00</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ontdek</h3>
+        <ul>
+          <li><a href="menukaart.html">Menukaart</a></li>
+          <li><a href="reserveren.html">Reserveren</a></li>
+          <li><a href="groepen.html">Groepen</a></li>
+          <li><a href="impressie.html">Impressie</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voet-onder">
+      <p>&copy; 2026 Planky Food &amp; Drinks, 's-Hertogenbosch</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/plankydenbosch" rel="noopener" target="_blank" aria-label="Planky op Instagram">
+          <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-insta"></use></svg>
+        </a>
+        <a href="https://www.facebook.com/p/Planky-61570532164587/" rel="noopener" target="_blank" aria-label="Planky op Facebook">
+          <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-fb"></use></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="mobiel-cta" data-mobielcta aria-label="Snel bellen of reserveren">
+  <a href="tel:+31736896475">
+    <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"></use></svg>
+    Bellen
+  </a>
+  <a class="hoofd" href="#res-naam">
+    <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"></use></svg>
+    Reserveren
+  </a>
+</nav>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

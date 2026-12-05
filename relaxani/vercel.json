@@ -1,0 +1,151 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/buitenzwembaden",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/buitenzwembaden/",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/binnenzwembaden/",
+      "destination": "/zwembaden#binnen",
+      "permanent": true
+    },
+    {
+      "source": "/binnenzwembaden",
+      "destination": "/zwembaden#binnen",
+      "permanent": true
+    },
+    {
+      "source": "/renovatie/",
+      "destination": "/renovatie",
+      "permanent": true
+    },
+    {
+      "source": "/semipublieke-zwembaden/",
+      "destination": "/zwembaden#publiek",
+      "permanent": true
+    },
+    {
+      "source": "/semipublieke-zwembaden",
+      "destination": "/zwembaden#publiek",
+      "permanent": true
+    },
+    {
+      "source": "/technieken/",
+      "destination": "/techniek-en-onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/technieken",
+      "destination": "/techniek-en-onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/zwemvijver-ombouwen/",
+      "destination": "/renovatie#zwemvijver",
+      "permanent": true
+    },
+    {
+      "source": "/zwemvijver-ombouwen",
+      "destination": "/renovatie#zwemvijver",
+      "permanent": true
+    },
+    {
+      "source": "/wellness-3/",
+      "destination": "/wellness",
+      "permanent": true
+    },
+    {
+      "source": "/wellness-3",
+      "destination": "/wellness",
+      "permanent": true
+    },
+    {
+      "source": "/realisaties-2/",
+      "destination": "/realisaties",
+      "permanent": true
+    },
+    {
+      "source": "/realisaties-2",
+      "destination": "/realisaties",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws-2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws-2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/awards/",
+      "destination": "/over-relaxani#awards",
+      "permanent": true
+    },
+    {
+      "source": "/awards",
+      "destination": "/over-relaxani#awards",
+      "permanent": true
+    },
+    {
+      "source": "/over-ons/",
+      "destination": "/over-relaxani",
+      "permanent": true
+    },
+    {
+      "source": "/over-ons",
+      "destination": "/over-relaxani",
+      "permanent": true
+    },
+    {
+      "source": "/contact-2/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact-2",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/test/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/realisaties/:slug*",
+      "destination": "/realisaties",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fr",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/:pad*",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

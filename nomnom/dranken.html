@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dranken en wijn · Nom Nom Den Bosch</title>
+  <meta name="description" content="De drankenkaart van Nom Nom in Den Bosch: wijn per glas vanaf 5,50, cava en champagne, cocktails, speciaalbier, verse jus, kombucha en speciale koffie.">
+  <link rel="canonical" href="https://www.nomnom.nu/dranken.html">
+  <meta property="og:title" content="Dranken en wijn · Nom Nom Den Bosch">
+  <meta property="og:description" content="Wijn met karakter per glas, cocktails, speciaalbier en goede koffie op de Postelstraat.">
+  <meta property="og:image" content="https://www.nomnom.nu/assets/img/img-0447.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102b2a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23b0aa78' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script>if (!/[?&]foto=1/.test(location.search)) document.documentElement.classList.add('js');</script>
+  <style>
+    .drank { display: flex; align-items: baseline; gap: .8rem; padding: .45rem .3rem; border-radius: 8px; }
+    .drank:hover { background: rgba(176, 170, 120, .12); }
+    .drank .stippel { flex: 1; border-bottom: 1.5px dotted var(--lijn); min-width: 1.5rem; }
+    .drank .prijs { font-family: var(--display); font-weight: 700; white-space: nowrap; }
+    .drank .naam { font-weight: 600; }
+    .drank .sub { font-size: var(--fs-klein); color: var(--dim); display: block; }
+    .drank-kolommen { columns: 2; column-gap: 3rem; padding-bottom: 1.6rem; }
+    .drank-kolommen .drank { break-inside: avoid; }
+    @media (max-width: 860px) { .drank-kolommen { columns: 1; } }
+    .wijn-kaart { padding: 1.15rem 1.3rem; display: grid; gap: .25rem; }
+    .wijn-kaart .druif { font-family: var(--display); font-weight: 700; font-size: 1.08rem; }
+    .wijn-kaart .huis { font-size: var(--fs-klein); color: var(--dim); }
+    .wijn-kaart .smaak { font-family: var(--script); font-size: 1.25rem; color: var(--khaki-diep); }
+    .wijn-kaart .prijzen { font-weight: 700; margin-top: .3rem; }
+    .wijn-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-bottom: 1.6rem; }
+    @media (max-width: 1020px) { .wijn-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .wijn-raster { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Menu","name":"Drankenkaart Nom Nom","inLanguage":"nl","url":"https://www.nomnom.nu/dranken.html","hasMenuSection":[{"@type":"MenuSection","name":"Wijn"},{"@type":"MenuSection","name":"Cocktails"},{"@type":"MenuSection","name":"Bier"},{"@type":"MenuSection","name":"Koffie en thee"},{"@type":"MenuSection","name":"Fris"},{"@type":"MenuSection","name":"Sterk"}]}
+  </script>
+</head>
+<body>
+
+<div class="topbalk">
+  <div class="wrap">
+    <span class="alleen-breed">Lunch, borrel en diner · Postelstraat 79, Den Bosch</span>
+    <a href="https://www.google.com/maps/search/?api=1&query=Nom+Nom+Postelstraat+79+Den+Bosch" rel="noopener" target="_blank" aria-label="Bekijk onze Google-reviews">
+      4,5 <span class="sterren" aria-hidden="true">★★★★★</span> 1000+ reviews
+    </a>
+  </div>
+</div>
+
+<header class="balk">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nom Nom, naar de homepage">
+      <span class="logo-nom">NOM NOM</span>
+      <span class="logo-sub">Lunch, Borrel &amp; Diner</span>
+    </a>
+    <nav class="hoofdnav" aria-label="Hoofdnavigatie">
+      <a href="menukaart.html">Menukaart</a>
+      <a href="borrel-en-diner.html">Borrel &amp; diner</a>
+      <a href="dranken.html" aria-current="page">Dranken</a>
+      <a href="contact.html">Contact</a>
+      <a class="knop knop-vol" href="reserveren.html">Reserveer een tafel</a>
+    </nav>
+    <button class="menu-knop" data-menu-open aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen">
+      <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobiel-menu" id="mobiel-menu">
+  <div class="mm-kop">
+    <span class="script" style="color:#b0aa78">Nom Nom</span>
+    <button class="menu-knop" data-menu-sluit aria-label="Menu sluiten" style="display:inline-flex">
+      <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobiel menu">
+    <a href="index.html">Home</a>
+    <a href="menukaart.html">Menukaart</a>
+    <a href="borrel-en-diner.html">Borrel &amp; diner</a>
+    <a href="dranken.html">Dranken</a>
+    <a href="reserveren.html">Reserveer een tafel</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="mm-voet">
+    <span>Postelstraat 79, 5211 DX 's-Hertogenbosch</span>
+    <span>Di t/m zo vanaf 10.00 uur · maandag gesloten</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="pagina-kop" data-hero aria-label="Dranken en wijn">
+    <div class="hero-beeld">
+      <img width="1000" height="1303" data-hero-beeld src="assets/img/img-0447.webp" alt="Twee glazen witte wijn die proosten boven een tafel met tapas" fetchpriority="high">
+    </div>
+    <div class="hero-inhoud">
+      <span class="script" data-hero-item>Proost!</span>
+      <h1 data-hero-item>Dranken &amp; wijn</h1>
+      <div class="hero-feiten" data-hero-item>
+        <span class="status-chip"><svg class="ikoon" aria-hidden="true" style="width:16px;height:16px"><use href="assets/iconen.svg#i-glas"/></svg> Wijn per glas vanaf 5,50</span>
+        <span class="status-chip">Ook 0.0% cocktails en bier</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie" aria-label="De wijnkaart">
+    <div class="wrap">
+      <div class="sectie-kop" data-rev>
+        <span class="script">De wijnkaart</span>
+        <h2>Wijn met karakter, per glas of per fles</h2>
+        <p class="dim">Elke wijn in drie woorden, zoals wij hem proeven. Prijzen per glas / per fles.</p>
+      </div>
+
+      <details class="menu-groep" open data-rev>
+        <summary>
+          <h3>Bubbels</h3>
+          <span class="aantal">5 flessen</span>
+          <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>
+        </summary>
+        <div class="wijn-raster">
+          <article class="kaart wijn-kaart">
+            <span class="druif">Parellada &amp; Macabeu</span>
+            <span class="huis">Savia Viva Cava Brut Bio · Penedès, Spanje</span>
+            <span class="smaak">feest, fruitig, elegant</span>
+            <span class="prijzen">7,50 / 35,00</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Il Frappato Spumante Brut Bio</span>
+            <span class="huis">Santa Tresa · Sicilië, Italië</span>
+            <span class="smaak">droog, rosé, pompelmoes</span>
+            <span class="prijzen">fles 38,00</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Rotari Blanc de Blancs</span>
+            <span class="huis">Extra Brut · Zuid-Tirol, Italië</span>
+            <span class="smaak">fijne mousse, rijpe appel</span>
+            <span class="prijzen">fles 44,00</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Champagne Bollinger</span>
+            <span class="huis">Special Cuvée Brut · Champagne, Frankrijk</span>
+            <span class="smaak">James Bond, rijp, geel fruit</span>
+            <span class="prijzen">fles 85,00</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Vendôme Cava 0.0%</span>
+            <span class="huis">Rheinhessen, Duitsland</span>
+            <span class="smaak">mild droog, mousserend, perzik</span>
+            <span class="prijzen">7,50</span>
+          </article>
+        </div>
+      </details>
+
+      <details class="menu-groep" data-rev>
+        <summary>
+          <h3>Wit</h3>
+          <span class="aantal">5 wijnen</span>
+          <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>
+        </summary>
+        <div class="wijn-raster">
+          <article class="kaart wijn-kaart">
+            <span class="druif">Garganega</span>
+            <span class="huis">Torre del Falasco · Verona, Italië</span>
+            <span class="smaak">perzik, zacht en rond</span>
+            <span class="prijzen">5,50 / 27,50</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Grillo</span>
+            <span class="huis">Feudo Arancio · Sicilië, Italië</span>
+            <span class="smaak">wit fruit, goede body, licht kruidig</span>
+            <span class="prijzen">5,50 / 27,50</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Branco Reserva</span>
+            <span class="huis">Rovisco Pais · Setúbal, Portugal</span>
+            <span class="smaak">houtgerijpt, vol, steenvrucht</span>
+            <span class="prijzen">6,50 / 32,50</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Verdejo Basa</span>
+            <span class="huis">Rueda, Spanje</span>
+            <span class="smaak">elegant, passievrucht, stuivend</span>
+            <span class="prijzen">7,00 / 35,00</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Viognier</span>
+            <span class="huis">Poujol Lacoste · Cévennes, Frankrijk</span>
+            <span class="smaak">houtlagering, abrikoos, vanille</span>
+            <span class="prijzen">8,00 / 40,00</span>
+          </article>
+        </div>
+      </details>
+
+      <details class="menu-groep" data-rev>
+        <summary>
+          <h3>Rosé en rood</h3>
+          <span class="aantal">5 wijnen</span>
+          <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>
+        </summary>
+        <div class="wijn-raster">
+          <article class="kaart wijn-kaart">
+            <span class="druif">Grenache &amp; Cinsault</span>
+            <span class="huis">Les Magiciens · Pays d'Oc, Frankrijk</span>
+            <span class="smaak">fris, kers, fruitig</span>
+            <span class="prijzen">5,50 / 27,50</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Grenache &amp; Mourvèdre</span>
+            <span class="huis">La Belle Vie · Côtes de Provence, Frankrijk</span>
+            <span class="smaak">sappige aardbei, witte peper</span>
+            <span class="prijzen">7,50 / 37,50</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Carignan Vieilles Vignes</span>
+            <span class="huis">Laborie · Pays d'Oc, Frankrijk</span>
+            <span class="smaak">beetje hout, intens</span>
+            <span class="prijzen">5,50 / 27,50</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Frappato Bio</span>
+            <span class="huis">Santa Tresa · Sicilië, Italië</span>
+            <span class="smaak">robijnrood, cassis, koel</span>
+            <span class="prijzen">6,50 / 32,50</span>
+          </article>
+          <article class="kaart wijn-kaart">
+            <span class="druif">Negroamaro Integro Bio</span>
+            <span class="huis">Puglia, Italië</span>
+            <span class="smaak">pruimen, chocolade, zwoel</span>
+            <span class="prijzen">7,00 / 35,00</span>
+          </article>
+        </div>
+      </details>
+
+      <details class="menu-groep" data-rev>
+        <summary>
+          <h3>Cocktails</h3>
+          <span class="aantal">15 cocktails</span>
+          <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>
+        </summary>
+        <div class="drank-kolommen">
+          <p class="drank"><span class="naam">Gin Mare gin-tonic</span><span class="stippel"></span><span class="prijs">11,50</span></p>
+          <p class="drank"><span class="naam">Hendrick's gin-tonic</span><span class="stippel"></span><span class="prijs">11,50</span></p>
+          <p class="drank"><span class="naam">Bloom gin-tonic</span><span class="stippel"></span><span class="prijs">11,50</span></p>
+          <p class="drank"><span class="naam">Espresso martini</span><span class="stippel"></span><span class="prijs">11,50</span></p>
+          <p class="drank"><span class="naam">Bloody mary</span><span class="stippel"></span><span class="prijs">10,50</span></p>
+          <p class="drank"><span class="naam">Moscow mule</span><span class="stippel"></span><span class="prijs">10,50</span></p>
+          <p class="drank"><span class="naam">Dark &amp; stormy</span><span class="stippel"></span><span class="prijs">10,50</span></p>
+          <p class="drank"><span class="naam">Negroni</span><span class="stippel"></span><span class="prijs">10,50</span></p>
+          <p class="drank"><span class="naam">Limoncello spritz</span><span class="stippel"></span><span class="prijs">10,00</span></p>
+          <p class="drank"><span class="naam">Aperol spritz</span><span class="stippel"></span><span class="prijs">9,00</span></p>
+          <p class="drank"><span class="naam">Cuba libre!</span><span class="stippel"></span><span class="prijs">8,50</span></p>
+          <p class="drank"><span class="naam">Tinto de verano</span><span class="stippel"></span><span class="prijs">8,00</span></p>
+          <p class="drank"><span class="naam">Stëlz</span><span class="stippel"></span><span class="prijs">7,50</span></p>
+          <p class="drank"><span class="naam">0.0% aperol spritz</span><span class="stippel"></span><span class="prijs">9,50</span></p>
+          <p class="drank"><span class="naam">0.0% gin-tonic</span><span class="stippel"></span><span class="prijs">8,00</span></p>
+        </div>
+      </details>
+
+      <details class="menu-groep" data-rev>
+        <summary>
+          <h3>Bier</h3>
+          <span class="aantal">tap, fles en blik</span>
+          <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>
+        </summary>
+        <div class="drank-kolommen">
+          <p class="drank"><span class="naam">Bavaria fluitje</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">Bavaria vaasje</span><span class="stippel"></span><span class="prijs">3,80</span></p>
+          <p class="drank"><span class="naam">Fluitje wit of speciaal</span><span class="stippel"></span><span class="prijs">3,80</span></p>
+          <p class="drank"><span class="naam">Wisseltap wit</span><span class="stippel"></span><span class="prijs">5,80</span></p>
+          <p class="drank"><span class="naam">Wisseltap</span><span class="stippel"></span><span class="prijs">5,80</span></p>
+          <p class="drank"><span class="naam">Kasteel Rouge</span><span class="stippel"></span><span class="prijs">6,00</span></p>
+          <p class="drank"><span class="naam">Thai Thai (Oedipus)</span><span class="stippel"></span><span class="prijs">6,00</span></p>
+          <p class="drank"><span class="naam">Brugse Zot</span><span class="stippel"></span><span class="prijs">6,00</span></p>
+          <p class="drank"><span class="naam">Bavaria 0.0%</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">La Trappe Epos 0.0%</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Van de Streek NEIPA 0.5%</span><span class="stippel"></span><span class="prijs">5,00</span></p>
+          <p class="drank"><span class="naam">Special van het moment<span class="sub">soms blik, soms fles: vraag ernaar</span></span><span class="stippel"></span><span class="prijs">dagprijs</span></p>
+        </div>
+      </details>
+
+      <details class="menu-groep" data-rev>
+        <summary>
+          <h3>Koffie en thee</h3>
+          <span class="aantal">16 opties</span>
+          <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>
+        </summary>
+        <div class="drank-kolommen">
+          <p class="drank"><span class="naam">Koffie</span><span class="stippel"></span><span class="prijs">3,00</span></p>
+          <p class="drank"><span class="naam">Espresso</span><span class="stippel"></span><span class="prijs">2,50</span></p>
+          <p class="drank"><span class="naam">Dubbele espresso</span><span class="stippel"></span><span class="prijs">4,00</span></p>
+          <p class="drank"><span class="naam">Cappuccino</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">Latte macchiato</span><span class="stippel"></span><span class="prijs">4,00</span></p>
+          <p class="drank"><span class="naam">Koffie verkeerd</span><span class="stippel"></span><span class="prijs">4,00</span></p>
+          <p class="drank"><span class="naam">Flat white</span><span class="stippel"></span><span class="prijs">4,20</span></p>
+          <p class="drank"><span class="naam">Cortado</span><span class="stippel"></span><span class="prijs">3,00</span></p>
+          <p class="drank"><span class="naam">Chai latte</span><span class="stippel"></span><span class="prijs">4,00</span></p>
+          <p class="drank"><span class="naam">Dirty chai latte</span><span class="stippel"></span><span class="prijs">4,50</span></p>
+          <p class="drank"><span class="naam">IJskoffie</span><span class="stippel"></span><span class="prijs">4,50</span></p>
+          <p class="drank"><span class="naam">Speciale koffie</span><span class="stippel"></span><span class="prijs">8,00</span></p>
+          <p class="drank"><span class="naam">Thee</span><span class="stippel"></span><span class="prijs">3,00</span></p>
+          <p class="drank"><span class="naam">Munthee</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">Gember-limoenthee</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">Gember-sinaasappelthee</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+        </div>
+      </details>
+
+      <details class="menu-groep" data-rev>
+        <summary>
+          <h3>Fris en gezond</h3>
+          <span class="aantal">21 opties</span>
+          <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>
+        </summary>
+        <div class="drank-kolommen">
+          <p class="drank"><span class="naam">Chaudfontaine plat of bruis</span><span class="stippel"></span><span class="prijs">3,30</span></p>
+          <p class="drank"><span class="naam">Coca-Cola / Zero</span><span class="stippel"></span><span class="prijs">3,30</span></p>
+          <p class="drank"><span class="naam">Fuze Tea sparkling / green</span><span class="stippel"></span><span class="prijs">3,30</span></p>
+          <p class="drank"><span class="naam">Finley ginger ale</span><span class="stippel"></span><span class="prijs">3,30</span></p>
+          <p class="drank"><span class="naam">Chocomel</span><span class="stippel"></span><span class="prijs">3,30</span></p>
+          <p class="drank"><span class="naam">San Pellegrino tonic</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">Gele P (limonata)</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">Oranje P (aranciata)</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">Rode P (aranciata rossa)</span><span class="stippel"></span><span class="prijs">3,50</span></p>
+          <p class="drank"><span class="naam">Appelaere</span><span class="stippel"></span><span class="prijs">3,20</span></p>
+          <p class="drank"><span class="naam">Big Tom's tomatensap</span><span class="stippel"></span><span class="prijs">4,00</span></p>
+          <p class="drank"><span class="naam">Verse jus d'orange</span><span class="stippel"></span><span class="prijs">4,20</span></p>
+          <p class="drank"><span class="naam">Verse groene smoothie</span><span class="stippel"></span><span class="prijs">5,00</span></p>
+          <p class="drank"><span class="naam">Ginger beer</span><span class="stippel"></span><span class="prijs">5,00</span></p>
+          <p class="drank"><span class="naam">Kombucha</span><span class="stippel"></span><span class="prijs">4,90</span></p>
+          <p class="drank"><span class="naam">Soof limonade</span><span class="stippel"></span><span class="prijs">4,50</span></p>
+          <p class="drank"><span class="naam">Fles Stella Maris 0,75 (plat of bruis)</span><span class="stippel"></span><span class="prijs">7,00</span></p>
+        </div>
+      </details>
+
+      <details class="menu-groep" data-rev>
+        <summary>
+          <h3>Sterk</h3>
+          <span class="aantal">23 opties</span>
+          <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>
+        </summary>
+        <div class="drank-kolommen">
+          <p class="drank"><span class="naam">Talisker whisky</span><span class="stippel"></span><span class="prijs">7,00</span></p>
+          <p class="drank"><span class="naam">Double Wood whisky</span><span class="stippel"></span><span class="prijs">7,00</span></p>
+          <p class="drank"><span class="naam">Highland Park whisky</span><span class="stippel"></span><span class="prijs">7,00</span></p>
+          <p class="drank"><span class="naam">Nikka whisky</span><span class="stippel"></span><span class="prijs">8,00</span></p>
+          <p class="drank"><span class="naam">Frapin cognac</span><span class="stippel"></span><span class="prijs">7,00</span></p>
+          <p class="drank"><span class="naam">Grappa</span><span class="stippel"></span><span class="prijs">6,50</span></p>
+          <p class="drank"><span class="naam">Rum Don Papa</span><span class="stippel"></span><span class="prijs">6,50</span></p>
+          <p class="drank"><span class="naam">Calvados</span><span class="stippel"></span><span class="prijs">6,00</span></p>
+          <p class="drank"><span class="naam">Amaretto Di Mombaruzzo</span><span class="stippel"></span><span class="prijs">8,00</span></p>
+          <p class="drank"><span class="naam">Senior port</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Amaretto</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Tia Maria</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Drambuie</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Baileys</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Cointreau</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Grand Marnier</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Dom Bénédictine</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Licor 43</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Kahlúa</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Frangelico</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Sambuca</span><span class="stippel"></span><span class="prijs">5,50</span></p>
+          <p class="drank"><span class="naam">Ricard</span><span class="stippel"></span><span class="prijs">5,00</span></p>
+          <p class="drank"><span class="naam">Karoli limoncello</span><span class="stippel"></span><span class="prijs">4,00</span></p>
+        </div>
+      </details>
+
+      <p class="dim" data-rev style="margin-top:1.6rem;font-size:var(--fs-klein)">Prijzen van de drankenkaart van mei 2026. De "special, spannend"-wijn wisselt en heeft een dagprijs: vraag ernaar.</p>
+    </div>
+  </section>
+
+  <section class="sectie donker slotband" aria-label="Kom borrelen">
+    <div class="wrap">
+      <div data-rev>
+        <span class="script">Zin in een wijntje?</span>
+        <h2>Het terras staat klaar vanaf 15.00 uur</h2>
+        <p class="dim" style="margin-top:.8rem">Bij elke borrel hoort een bord: de dagelijks wisselende hapjes staan op het bord in de zaak.</p>
+        <div class="knoppen">
+          <a class="knop knop-vol" href="reserveren.html">Reserveer een tafel</a>
+          <a class="knop knop-lijn" href="borrel-en-diner.html">Zo werkt het bord</a>
+        </div>
+      </div>
+      <div class="info-chips" data-rev data-stagger>
+        <span class="info-chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-zon"/></svg> Terras onder de bomen</span>
+        <span class="info-chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-glas"/></svg> Ook alcoholvrij lekker geregeld</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="voet">
+  <div class="wrap">
+    <div>
+      <span class="script">Nom Nom</span>
+      <p style="margin-top:.6rem">Dat leuke tentje op de splitsing van de Postelstraat en de Snellestraat, hartje Den Bosch. Met dat puntige terrasje, weet je wel.</p>
+    </div>
+    <div>
+      <h3>Vind je weg</h3>
+      <ul>
+        <li><a href="menukaart.html">Menukaart</a></li>
+        <li><a href="borrel-en-diner.html">Borrel &amp; diner</a></li>
+        <li><a href="dranken.html">Dranken &amp; wijn</a></li>
+        <li><a href="reserveren.html">Reserveren</a></li>
+        <li><a href="contact.html">Contact &amp; route</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Openingstijden</h3>
+      <ul>
+        <li class="dagrij" data-dagrij="1">Maandag · gesloten</li>
+        <li class="dagrij" data-dagrij="2">Dinsdag · 10.00-00.00</li>
+        <li class="dagrij" data-dagrij="3">Woensdag · 10.00-00.00</li>
+        <li class="dagrij" data-dagrij="4">Donderdag · 10.00-00.00</li>
+        <li class="dagrij" data-dagrij="5">Vrijdag · 10.00-01.00</li>
+        <li class="dagrij" data-dagrij="6">Zaterdag · 10.00-01.00</li>
+        <li class="dagrij" data-dagrij="0">Zondag · 10.00-00.00</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Hier zitten we</h3>
+      <ul>
+        <li>Postelstraat 79</li>
+        <li>5211 DX 's-Hertogenbosch</li>
+        <li>073 690 76 21</li>
+        <li><a href="mailto:info@nomnom.nu">info@nomnom.nu</a></li>
+        <li style="margin-top:.5rem"><a href="https://www.instagram.com/nomnom073/" rel="noopener" target="_blank">Instagram @nomnom073</a></li>
+        <li><a href="https://www.facebook.com/nomnom073" rel="noopener" target="_blank">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="onder">
+    <div class="wrap">
+      <span>© Nom Nom 2014-<span data-jaar>2026</span> · Postelstraat 79, 's-Hertogenbosch</span>
+      <span>Website en reserveringssysteem powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="actiebalk" aria-label="Snelle acties">
+  <a href="menukaart.html">Menukaart</a>
+  <a class="primair" href="reserveren.html">Reserveer een tafel</a>
+</nav>
+
+<script src="js/main.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/reserveer-widget.js" defer></script>
+<script>
+if (matchMedia('(max-width: 640px)').matches) {
+  document.querySelectorAll('.menu-groep[open]').forEach(function (d, i) { if (i > 0) d.removeAttribute('open'); });
+}
+</script>
+</body>
+</html>

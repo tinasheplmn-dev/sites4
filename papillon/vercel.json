@@ -1,0 +1,66 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projecten/interieuradvies-woning-in-rosmalen",
+      "destination": "/project-woning-rosmalen",
+      "permanent": true
+    },
+    {
+      "source": "/projecten/schoonheidssalon-rosmalen",
+      "destination": "/project-schoonheidssalon-rosmalen",
+      "permanent": true
+    },
+    {
+      "source": "/projecten/interieuradvies-woning-hoevelaken",
+      "destination": "/project-woning-hoevelaken",
+      "permanent": true
+    },
+    {
+      "source": "/projecten/woning-amersfoort",
+      "destination": "/project-woning-amersfoort",
+      "permanent": true
+    },
+    {
+      "source": "/projecten/verlichtingsplan-woning-mierlo",
+      "destination": "/project-verlichting-mierlo",
+      "permanent": true
+    },
+    {
+      "source": "/projecten/winkel-eindhoven",
+      "destination": "/project-winkel-eindhoven",
+      "permanent": true
+    },
+    {
+      "source": "/projecten/horecagelegenheid-zandmeren",
+      "destination": "/project-horeca-zandmeren",
+      "permanent": true
+    },
+    {
+      "source": "/projecten/appartement-rotterdam",
+      "destination": "/project-badkamer-rotterdam",
+      "permanent": true
+    },
+    {
+      "source": "/het-is-fijn-als-mensen-zich-thuisvoelen",
+      "destination": "/blog-het-is-fijn-als-mensen-zich-thuisvoelen",
+      "permanent": true
+    },
+    {
+      "source": "/maak-je-eigen-gallery-wall-met-unieke-art-prints",
+      "destination": "/blog-maak-je-eigen-gallery-wall-met-unieke-art-prints",
+      "permanent": true
+    },
+    {
+      "source": "/hier-koop-je-de-mooiste-en-duurzaamste-plaids",
+      "destination": "/blog-hier-koop-je-de-mooiste-en-duurzaamste-plaids",
+      "permanent": true
+    },
+    {
+      "source": "/warm-sfeervol-en-duurzaam-stoken-kan-dat-eigenlijk-wel",
+      "destination": "/blog-warm-sfeervol-en-duurzaam-stoken-kan-dat-eigenlijk-wel",
+      "permanent": true
+    }
+  ]
+}

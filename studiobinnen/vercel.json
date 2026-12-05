@@ -1,0 +1,176 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/over",
+      "permanent": true
+    },
+    {
+      "source": "/interieurontwerper-utrecht-blog",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/interieurontwerp-nieuwbouw-villa-utrecht",
+      "destination": "/project-villa-utrecht",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ontwerp-voor-modern-interieur-in-jaren-70-bungalow-utrecht",
+      "destination": "/project-bungalow",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ontwerp-nieuwbouw-woning-amersfoort",
+      "destination": "/project-amersfoort",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ontwerp-advocatenkantoor-weesp",
+      "destination": "/project-weesp",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/kleurrijke-villa-met-beton-hout-en-messing-in-utrecht",
+      "destination": "/project-villa-vleuten",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/interieurontwerp-monumentale-woning-utrecht",
+      "destination": "/project-monumentaal",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/verbouwing-vrijstaande-woning-in-harmelen",
+      "destination": "/project-harmelen",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/mijnhuis",
+      "destination": "/project-jugendstil",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ontwerp-theater-amersfoort",
+      "destination": "/project-theater",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/verbouwing-boerderij-in-culemborg",
+      "destination": "/project-culemborg",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/zelfbouw-villa-in-vleuten",
+      "destination": "/project-zelfbouw",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/klassiek-herenhuis-in-modern-jasje",
+      "destination": "/project-klassiek",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/verbouwing-nieuwbouwwoning-in-vleuten",
+      "destination": "/project-vleuten-verbouw",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/interieurontwerp-verbouw-woning-utrecht",
+      "destination": "/project-gezinswoning",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/nieuwbouwwoning-met-maatwerk-kast-met-veel-opbergruimte-in-vleuten",
+      "destination": "/project-vleuten-maatwerk",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/interieurontwerp-herenhuis-utrecht-2",
+      "destination": "/project-wilhelminapark",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/maatwerk-keuken-en-kasten-in-de-bilt",
+      "destination": "/project-de-bilt",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/interieurontwerp-met-groene-maatwerk-keuken",
+      "destination": "/project-groene-keuken",
+      "permanent": true
+    },
+    {
+      "source": "/verbouwen-en-verduurzamen-van-een-oude-woning-waar-begin-je",
+      "destination": "/blog-verbouwen-en-verduurzamen-van-een-oude-woning-waar-begin-je",
+      "permanent": true
+    },
+    {
+      "source": "/badkamer-verbouwen-stappenplan-badkamer-ontwerpen-3d",
+      "destination": "/blog-badkamer-verbouwen-stappenplan-badkamer-ontwerpen-3d",
+      "permanent": true
+    },
+    {
+      "source": "/waar-moet-je-aan-denken-bij-een-uitbouw-van-je-huis",
+      "destination": "/blog-waar-moet-je-aan-denken-bij-een-uitbouw-van-je-huis",
+      "permanent": true
+    },
+    {
+      "source": "/waarom-een-nieuwbouwhuis-inrichten-zo-uitdagend-is",
+      "destination": "/blog-waarom-een-nieuwbouwhuis-inrichten-zo-uitdagend-is",
+      "permanent": true
+    },
+    {
+      "source": "/agenda-interieurbeurzen-2025",
+      "destination": "/blog-agenda-interieurbeurzen-2025",
+      "permanent": true
+    },
+    {
+      "source": "/7-tips-voor-een-tijdloos-interieur",
+      "destination": "/blog-7-tips-voor-een-tijdloos-interieur",
+      "permanent": true
+    },
+    {
+      "source": "/8-tips-om-jouw-interieur-te-verduurzamen",
+      "destination": "/blog-8-tips-om-jouw-interieur-te-verduurzamen",
+      "permanent": true
+    },
+    {
+      "source": "/verschil-binnenhuisarchitect-en-interieurstylist",
+      "destination": "/blog-verschil-binnenhuisarchitect-en-interieurstylist",
+      "permanent": true
+    },
+    {
+      "source": "/realisatie-verbouwing-vakmensen",
+      "destination": "/blog-realisatie-verbouwing-vakmensen",
+      "permanent": true
+    },
+    {
+      "source": "/de-voordelen-van-een-kast-op-maat",
+      "destination": "/blog-de-voordelen-van-een-kast-op-maat",
+      "permanent": true
+    },
+    {
+      "source": "/de-nieuwste-veranderingen-in-ons-huis",
+      "destination": "/blog-de-nieuwste-veranderingen-in-ons-huis",
+      "permanent": true
+    },
+    {
+      "source": "/ons-huis-in-de-vt-wonen",
+      "destination": "/blog-ons-huis-in-de-vt-wonen",
+      "permanent": true
+    },
+    {
+      "source": "/westwing",
+      "destination": "/blog-westwing",
+      "permanent": true
+    },
+    {
+      "source": "/binnenkijker-huis-ad",
+      "destination": "/blog-binnenkijker-huis-ad",
+      "permanent": true
+    }
+  ]
+}

@@ -1,0 +1,833 @@
+/* Petra Hendriks Interieurontwerp: designsysteem. _bouw/bouw.mjs voegt motion.css toe en schrijft css/style.css */
+@font-face { font-family: 'Vollkorn'; src: url('../assets/fonts/vollkorn.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Vollkorn'; src: url('../assets/fonts/vollkorn-i.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Commissioner'; src: url('../assets/fonts/commissioner.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
+:root {
+  --inkt: #1e2138;
+  --inkt-2: #2a2e4a;
+  --merk: #3a3f5c;
+  --goud: #e3a566;
+  --goud-licht: #efc08d;
+  --goud-diep: #744716;
+  --terra: #a94f2b;
+  --papier: #f8f5f0;
+  --papier-2: #f2e6da;
+  --wit: #fffdf9;
+  --tekst: #23263f;
+  --dim: #424660;
+  --dim-op-donker: #dcdeea;
+  --cta: #dd9a56;
+  --lijn: rgba(58, 63, 92, .2);
+  --lijn-donker: rgba(239, 192, 141, .28);
+  --goudrand: linear-gradient(150deg, #efc08d 0%, #dd9a56 38%, #8f5a23 62%, #efc08d 100%);
+  --dak: polygon(50% 0, 100% 15%, 100% 100%, 0 100%, 0 15%);
+
+  --display: 'Vollkorn', Georgia, serif;
+  --body: 'Commissioner', system-ui, sans-serif;
+  --fs-hero: clamp(2.2rem, 5.3vw, 5.2rem);
+  --fs-h1: clamp(2.15rem, 4.5vw, 4rem);
+  --fs-h2: clamp(1.8rem, 3.3vw, 2.9rem);
+  --fs-h3: clamp(1.25rem, 1.65vw, 1.5rem);
+  --fs-body: clamp(1rem, 1.06vw, 1.09rem);
+  --fs-klein: .95rem;
+  --fs-label: .79rem;
+  --wrap: min(1260px, 100% - 2.5rem);
+  --sectie: clamp(4.25rem, 8.5vw, 8rem);
+  --r: 2px;
+  --plak-top: 104px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--body); font-size: var(--fs-body); line-height: 1.68; color: var(--tekst); background: var(--papier); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, video, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+::selection { background: var(--goud); color: var(--inkt); }
+:focus-visible { outline: 3px solid var(--goud); outline-offset: 3px; }
+:target, a:focus-visible, button:focus-visible { scroll-margin-top: 7rem; }
+h1, h2, h3, .serif { font-family: var(--display); font-weight: 500; line-height: 1.08; letter-spacing: 0; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.2; font-weight: 600; }
+h1 em, h2 em { font-style: italic; color: var(--goud-diep); font-weight: 500; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.sectie { padding-block: var(--sectie); position: relative; }
+.navy { background: var(--inkt); color: var(--wit); }
+.navy h2 em { color: var(--goud-licht); }
+.wit { background: var(--wit); }
+.warm { background: var(--papier-2); }
+.label { font-size: var(--fs-label); font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--merk); display: inline-flex; gap: .6rem; align-items: center; line-height: 1.3; }
+.label::before { content: ''; width: 15px; height: 14px; background: var(--goud); clip-path: polygon(50% 0, 100% 42%, 100% 100%, 0 100%, 0 42%); flex: none; }
+.navy .label, .hero .label, .hero-sub .label { color: var(--goud-licht); }
+.kopje { display: grid; gap: .8rem; margin-bottom: clamp(1.8rem, 3.6vw, 3rem); max-width: 56rem; }
+.kopje p:not(.label) { color: var(--dim); max-width: 58ch; }
+.navy .kopje p:not(.label) { color: var(--dim-op-donker); }
+.lees { max-width: 62ch; }
+.lees p + p { margin-top: 1rem; }
+.dim { color: var(--dim); }
+.navy .dim { color: var(--dim-op-donker); }
+.ic { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.knop { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 56px; padding: .85rem 1.7rem; border-radius: var(--r); font-weight: 700; line-height: 1.2; text-align: center; border: 1.5px solid transparent; transition: background var(--duur), color var(--duur), border-color var(--duur), translate var(--duur); }
+.knop:hover { translate: 0 -2px; }
+.knop-groot { min-height: 64px; padding: 1rem 2.1rem; font-size: 1.08rem; }
+.knop-goud { background: var(--goud); color: var(--inkt); }
+.knop-goud:hover { background: var(--goud-licht); }
+.knop-navy { background: var(--inkt); color: var(--wit); }
+.knop-navy:hover { background: var(--merk); }
+.knop-rand { border-color: var(--merk); color: var(--inkt); }
+.knop-rand:hover { background: var(--inkt); color: var(--wit); border-color: var(--inkt); }
+.knop-licht { border-color: rgba(255, 253, 249, .78); color: var(--wit); }
+.knop-licht:hover { background: var(--wit); color: var(--inkt); border-color: var(--wit); }
+.knoppen { display: flex; flex-wrap: wrap; gap: .8rem; }
+.tekstlink { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; color: var(--inkt); border-bottom: 2px solid var(--goud); padding-bottom: 2px; }
+.navy .tekstlink { color: var(--wit); }
+.tekstlink .ic { transition: translate var(--duur); }
+.tekstlink:hover .ic { translate: 4px 0; }
+
+/* balk en kop */
+.topbalk { background: var(--inkt); color: var(--dim-op-donker); font-size: .89rem; }
+.topbalk .wrap { display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; min-height: 40px; }
+.topbalk-r { display: flex; gap: 1.4rem; align-items: center; }
+.topbalk a { display: inline-flex; align-items: center; gap: .45rem; color: var(--wit); min-height: 30px; }
+.topbalk a:hover { color: var(--goud-licht); }
+.sterren { color: var(--goud); letter-spacing: .08em; }
+.kop { position: sticky; top: 0; z-index: 50; background: var(--wit); border-bottom: 1px solid var(--lijn); transition: transform .35s var(--vlot), box-shadow .3s; }
+.kop.zweeft { box-shadow: var(--schaduw-1); }
+.kop .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; height: 88px; transition: height .25s; }
+.kop.zweeft .wrap { height: 72px; }
+.kop-logo img { height: 66px; width: auto; transition: height .25s; }
+.kop.zweeft .kop-logo img { height: 54px; }
+.kop-nav { display: flex; align-items: center; gap: clamp(.9rem, 1.9vw, 1.8rem); font-weight: 600; font-size: .98rem; }
+.kop-nav a:not(.knop) { position: relative; padding: .5rem 0; }
+.kop-nav a:not(.knop)::after { content: ''; position: absolute; inset: auto 0 .15rem 0; height: 2px; background: var(--goud); transform: scaleX(0); transform-origin: left; transition: transform var(--duur) var(--vlot); }
+.kop-nav a:not(.knop):hover::after, .kop-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.kop-nav .knop { min-height: 48px; padding: .6rem 1.2rem; font-size: .95rem; }
+.menuknop { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; }
+.menuknop span, .menuknop span::before, .menuknop span::after { content: ''; display: block; width: 26px; height: 2px; background: currentColor; position: relative; transition: transform .25s, background .25s; }
+.menuknop span::before { position: absolute; top: -8px; }
+.menuknop span::after { position: absolute; top: 8px; }
+.menuknop[aria-expanded="true"] span { background: transparent; }
+.menuknop[aria-expanded="true"] span::before { transform: translateY(8px) rotate(45deg); }
+.menuknop[aria-expanded="true"] span::after { transform: translateY(-8px) rotate(-45deg); }
+.mobiel-menu { position: fixed; inset: 0; z-index: 49; background: var(--inkt); color: var(--wit); padding: 7rem 1.5rem 2rem; display: flex; flex-direction: column; gap: .15rem; transform: translateX(100%); visibility: hidden; transition: transform .35s var(--vlot), visibility .35s; overflow-y: auto; }
+.mobiel-menu.open { transform: none; visibility: visible; }
+.mobiel-menu > a { font-family: var(--display); font-size: 1.85rem; line-height: 1.5; border-bottom: 1px solid var(--lijn-donker); padding: .3rem 0; }
+.mobiel-voet { margin-top: auto; padding-top: 1.5rem; display: grid; gap: .7rem; }
+.menu-open .kop { background: var(--wit); }
+
+/* hero: het plan ligt op de echte vloer */
+.hero { position: relative; min-height: calc(100svh - 128px); display: flex; align-items: center; color: var(--wit); overflow: hidden; background: var(--inkt); perspective: 1100px; }
+.hero-foto { position: absolute; inset: 0; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(30,33,56,.94) 0%, rgba(30,33,56,.84) 30%, rgba(30,33,56,.42) 52%, rgba(30,33,56,.02) 72%); }
+.vloerplan { position: absolute; z-index: 1; right: 2%; bottom: -11%; width: min(52vw, 720px); transform: rotateX(62deg) rotateZ(-7deg); transform-origin: 50% 100%; pointer-events: none; overflow: visible; filter: drop-shadow(0 0 5px rgba(221,154,86,.55)); }
+.vloerplan path, .vloerplan line { fill: none; stroke: var(--goud-licht); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+html.js .hero.in .vloerplan path { animation: teken 2.6s .5s var(--gordijn) both; }
+@keyframes teken { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hero .wrap { position: relative; z-index: 2; padding-block: clamp(2.5rem, 6vh, 5rem); }
+.hero h1 { font-size: var(--fs-hero); line-height: 1.04; margin: .95rem 0 1.5rem; }
+.regel { display: block; white-space: nowrap; }
+.klopt { position: relative; display: inline-block; font-style: italic; color: var(--goud-licht); }
+.klopt svg { position: absolute; left: -2%; right: -2%; width: 104%; bottom: -.17em; height: .26em; overflow: visible; }
+.klopt path { fill: none; stroke: var(--goud); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+html.js .hero.in .klopt path { animation: teken 1.1s .65s var(--gordijn) both; }
+.hero-punten { display: grid; gap: .68rem; margin-bottom: 1.8rem; }
+.hero-punten li { display: flex; align-items: center; gap: .75rem; font-size: 1.08rem; font-weight: 600; line-height: 1.25; }
+.dakje { width: 36px; height: 38px; flex: none; display: grid; place-items: center; padding-top: 7px; background: var(--goud); color: var(--inkt); clip-path: polygon(50% 0, 100% 26%, 100% 100%, 0 100%, 0 26%); }
+.dakje .ic { width: 19px; height: 19px; }
+.dakje.zacht { background: var(--papier-2); color: var(--merk); }
+.hero-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.5rem; }
+.chip { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .45rem 1rem; background: rgba(30, 33, 56, .78); color: var(--wit); font-weight: 600; line-height: 1.2; border-radius: var(--r); }
+.chip:hover { background: var(--inkt); }
+
+.hero-sub { position: relative; min-height: min(68svh, 640px); display: flex; align-items: flex-end; color: var(--wit); padding: clamp(5rem, 11vw, 9rem) 0 clamp(2.5rem, 5vw, 4.5rem); overflow: hidden; background: var(--inkt); }
+.hero-sub .foto { position: absolute; inset: 0; }
+.hero-sub .foto img { width: 100%; height: 114%; object-fit: cover; transform: translate3d(0, calc((var(--sectie-p, .5) - .5) * -9%), 0); }
+.hero-sub::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(30,33,56,.92) 0%, rgba(30,33,56,.72) 42%, rgba(30,33,56,.14) 86%), linear-gradient(0deg, rgba(30,33,56,.5), rgba(30,33,56,0) 44%); }
+.hero-sub .wrap { position: relative; z-index: 2; }
+.hero-sub h1 { font-size: var(--fs-h1); margin: .85rem 0 1.2rem; }
+.hero-sub h1 em { color: var(--goud-licht); }
+
+/* huisjes: USP's */
+.huisjes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.8rem); }
+.huisje { position: relative; background: var(--goudrand); padding: 1.5px; clip-path: var(--dak); transition: translate var(--duur) var(--vlot); filter: drop-shadow(0 16px 30px rgba(30,33,56,.1)); }
+.huisje:hover { translate: 0 -5px; }
+.huisje-binnen { clip-path: var(--dak); background: var(--wit); height: 100%; display: flex; flex-direction: column; }
+.huisje-foto { aspect-ratio: 5 / 4; overflow: hidden; }
+.huisje-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--vlot); }
+.huisje:hover .huisje-foto img { transform: scale(1.05); }
+.huisje-tekst { padding: 1.4rem 1.5rem 1.7rem; display: grid; gap: .5rem; }
+.huisje-tekst p { color: var(--dim); }
+.plan-lijn { position: absolute; pointer-events: none; overflow: visible; color: var(--goud); }
+.plan-lijn path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: var(--uit, 0); }
+
+/* nu en straks */
+.nu-straks { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.kant { padding: clamp(1.6rem, 3.6vw, 3.2rem); display: grid; gap: 1.1rem; align-content: start; }
+.kant-nu { background: var(--papier-2); }
+.kant-nu .dakje.zacht { background: var(--wit); }
+.kant-straks { background: var(--inkt); color: var(--wit); }
+.kant h3 { font-size: clamp(1.55rem, 2.5vw, 2.15rem); font-weight: 500; }
+.punten { display: grid; gap: .72rem; }
+.punten li { display: flex; align-items: center; gap: .75rem; line-height: 1.3; font-weight: 500; }
+.punten.los li { align-items: flex-start; }
+.schuif-foto { grid-column: 1 / -1; aspect-ratio: 21 / 8; overflow: hidden; }
+.schuif-foto img { width: 100%; height: 118%; object-fit: cover; transform: translate3d(0, calc((var(--sectie-p, .5) - .5) * -10%), 0); }
+
+/* het plan: stapelende vellen */
+.plan-rooster { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.plan-links { position: sticky; top: 110px; display: grid; gap: 1.1rem; }
+.plan-stappen { display: grid; gap: .1rem; position: relative; padding-left: 1.5rem; margin-top: .6rem; }
+.plan-stappen::before { content: ''; position: absolute; left: 3px; top: 10px; bottom: 10px; width: 2px; background: var(--lijn-donker); }
+.plan-stappen::after { content: ''; position: absolute; left: 3px; top: 10px; bottom: 10px; width: 2px; background: var(--goud); transform-origin: top; transform: scaleY(var(--plan-p, 1)); }
+.plan-stappen li { position: relative; padding: .28rem 0; color: var(--dim-op-donker); font-weight: 500; transition: color var(--duur); }
+.plan-stappen li.nu { color: var(--goud-licht); font-weight: 700; }
+.velstapel { display: grid; gap: clamp(2rem, 5vh, 3.5rem); padding-bottom: 2rem; }
+.vel { position: sticky; top: calc(108px + var(--n) * 12px); background: var(--wit); color: var(--tekst); box-shadow: 0 -6px 30px rgba(10,12,28,.34); padding: 1rem 1rem 1.3rem; rotate: var(--draai, 0deg); }
+.vel:nth-child(odd) { --draai: -.5deg; }
+.vel:nth-child(even) { --draai: .55deg; }
+.vel-beeld { aspect-ratio: 16 / 10; overflow: hidden; background: var(--papier-2); }
+.vel-beeld img { width: 100%; height: 100%; object-fit: cover; }
+.vel-beeld.heel img { object-fit: contain; padding: .4rem; }
+.vel-tekst { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .1rem 1rem; padding: 1rem .35rem 0; align-items: baseline; }
+.vel-nr { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--goud-diep); font-style: italic; grid-row: span 2; }
+.vel p { color: var(--dim); grid-column: 2; }
+
+/* trap van prijzen */
+.trap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; align-items: end; }
+.tree { background: var(--wit); border-top: 4px solid var(--goud); padding: 1.3rem 1.2rem 1.4rem; display: flex; flex-direction: column; gap: .55rem; min-height: calc(17rem + var(--t) * 2.6rem); transition: translate var(--duur) var(--vlot), box-shadow var(--duur); box-shadow: var(--schaduw-1); }
+.tree:hover { translate: 0 -5px; box-shadow: var(--schaduw-2); }
+.tree .ic { width: 30px; height: 30px; color: var(--goud-diep); }
+.tree-prijs { font-family: var(--display); font-size: clamp(1.55rem, 2.1vw, 1.95rem); color: var(--inkt); font-weight: 600; line-height: 1.1; }
+.tree > p:not(.tree-prijs) { color: var(--dim); font-size: var(--fs-klein); line-height: 1.5; }
+.tree .tekstlink { margin-top: auto; align-self: flex-start; font-size: .97rem; }
+.tree.top { background: var(--inkt); color: var(--wit); }
+.tree.top .ic { color: var(--goud-licht); }
+.tree.top > p:not(.tree-prijs) { color: var(--dim-op-donker); }
+.tree.top .tree-prijs, .tree.top .tekstlink { color: var(--wit); }
+
+/* binnenkijken: filmstroken */
+.stroken { display: grid; gap: .8rem; overflow: hidden; }
+.strook-rij { display: flex; gap: .8rem; width: max-content; transform: translate3d(calc((var(--sectie-p, .5) - .5) * var(--v) - var(--start)), 0, 0); will-change: transform; }
+.strook-rij:nth-child(1) { --v: -320px; --start: 90px; }
+.strook-rij:nth-child(2) { --v: 320px; --start: 340px; }
+.strook-rij figure { height: clamp(210px, 26vw, 370px); overflow: hidden; position: relative; flex: none; }
+.strook-rij img { height: 100%; width: auto; max-width: none; transition: transform .7s var(--vlot); }
+.strook-rij figure:hover img { transform: scale(1.04); }
+
+/* verhaal */
+.verhaal { position: relative; min-height: 76svh; display: flex; align-items: center; color: var(--wit); overflow: hidden; background: var(--inkt); padding-block: var(--sectie); }
+.verhaal > .foto { position: absolute; inset: 0; }
+.verhaal > .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+.verhaal::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(30,33,56,.95) 0%, rgba(30,33,56,.8) 42%, rgba(30,33,56,.08) 70%); }
+.verhaal .wrap { position: relative; z-index: 2; }
+.verhaal blockquote { font-family: var(--display); font-style: italic; font-size: clamp(1.75rem, 3.2vw, 2.8rem); line-height: 1.17; max-width: 19em; margin: 1rem 0 1.2rem; }
+.verhaal p:not(.label) { max-width: 62ch; color: var(--dim-op-donker); }
+
+/* reviews */
+.rev-rooster { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 1rem; align-items: start; }
+.rev-groot { grid-row: span 2; background: var(--inkt); color: var(--wit); padding: clamp(1.6rem, 3vw, 2.6rem); display: grid; gap: 1.1rem; position: relative; }
+.rev-groot blockquote { font-family: var(--display); font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.34; }
+.rev-groot::before { content: '“'; font-family: var(--display); font-size: 5.5rem; line-height: .6; height: 2.5rem; color: var(--goud); }
+.rev { background: var(--wit); padding: 1.45rem; display: grid; gap: .75rem; box-shadow: var(--schaduw-1); }
+.rev-kop { display: flex; gap: .75rem; align-items: center; }
+.avatar { width: 42px; height: 46px; padding-top: 7px; display: grid; place-items: center; background: var(--merk); color: var(--wit); font-weight: 700; font-size: .92rem; clip-path: polygon(50% 0, 100% 26%, 100% 100%, 0 100%, 0 26%); flex: none; }
+.rev-kop b { display: block; line-height: 1.25; }
+.rev-kop .sterren { display: block; font-size: .92rem; line-height: 1.2; color: var(--goud-diep); }
+.rev-groot .sterren { color: var(--goud); }
+.rev details summary { cursor: pointer; font-weight: 700; color: var(--merk); list-style: none; margin-top: .45rem; min-height: 24px; }
+.rev details summary::-webkit-details-marker { display: none; }
+.rev details[open] summary { display: none; }
+.rev-voet { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.9rem; }
+.alle-rev { columns: 3; column-gap: 1rem; }
+.alle-rev .rev { break-inside: avoid; margin-bottom: 1rem; }
+
+/* insta */
+.insta-rij { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; }
+.insta-rij a { aspect-ratio: 4 / 5; overflow: hidden; position: relative; display: block; }
+.insta-rij a:nth-child(even) { margin-top: 2rem; }
+.insta-rij a:nth-child(3n) { clip-path: var(--dak); }
+.insta-rij img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--vlot); }
+.insta-rij a:hover img { transform: scale(1.06); }
+
+/* beurs */
+.beurs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem; align-items: center; }
+.beurs-logos { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.beurs-logos img { height: 72px; width: auto; }
+
+/* splits */
+.splits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.foto-dak { clip-path: var(--dak); }
+.foto-dak img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.foto-kader { position: relative; }
+.foto-kader::before { content: ''; position: absolute; inset: -14px -14px 14px 14px; border: 2px solid var(--goud); z-index: 0; }
+.foto-kader img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.prijs-groot { font-family: var(--display); font-size: clamp(1.9rem, 3vw, 2.6rem); color: var(--inkt); font-weight: 600; line-height: 1.1; }
+.navy .prijs-groot { color: var(--goud-licht); }
+.klein { font-size: var(--fs-klein); color: var(--dim); }
+.stappen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; counter-reset: s; }
+.stap { background: var(--wit); padding: 1.5rem; display: grid; gap: .5rem; align-content: start; counter-increment: s; border-left: 3px solid var(--goud); }
+.stap::before { content: '0' counter(s); font-family: var(--display); font-style: italic; font-size: 1.9rem; line-height: 1; color: var(--goud-diep); }
+.stap p { color: var(--dim); }
+.navy .stap { background: var(--inkt-2); }
+.navy .stap::before { color: var(--goud-licht); }
+.navy .stap p { color: var(--dim-op-donker); }
+.galerij { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .8rem; }
+.galerij figure { overflow: hidden; background: var(--papier-2); }
+.galerij img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--vlot); }
+.galerij figure:hover img { transform: scale(1.04); }
+.g-8 { grid-column: span 8; aspect-ratio: 16 / 10; }
+.g-4 { grid-column: span 4; }
+.g-6 { grid-column: span 6; aspect-ratio: 3 / 2; }
+.g-3 { grid-column: span 3; aspect-ratio: 4 / 5; }
+.boekje { display: grid; gap: 1rem; }
+.boekje figure { background: var(--wit); padding: .7rem; box-shadow: var(--schaduw-2); }
+.boekje figcaption { font-family: var(--display); font-style: italic; padding: .5rem .3rem 0; }
+.ken-lijst { display: grid; gap: .75rem; }
+.ken-lijst li { display: flex; gap: .85rem; align-items: center; line-height: 1.35; }
+details.vouw { border-top: 1px solid var(--lijn); }
+details.vouw:last-child { border-bottom: 1px solid var(--lijn); }
+details.vouw summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.05rem 0; font-weight: 700; min-height: 44px; }
+details.vouw summary::-webkit-details-marker { display: none; }
+details.vouw summary .ic { transition: rotate var(--duur); }
+details.vouw[open] summary .ic { rotate: 45deg; }
+.vouw-inhoud { padding-bottom: 1.2rem; color: var(--dim); max-width: 66ch; }
+.artikel h2 { font-size: 1.7rem; margin: 1.8rem 0 .55rem; }
+.artikel p { color: var(--dim); margin-bottom: .9rem; }
+.artikel-kaart { background: var(--wit); }
+
+/* form */
+.form-kaart { background: var(--goudrand); padding: 1.5px; }
+.form-kaart form { background: var(--wit); color: var(--tekst); padding: clamp(1.4rem, 3vw, 2.3rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.veld { display: grid; gap: .35rem; }
+.veld.breed { grid-column: 1 / -1; }
+.veld label { font-weight: 700; font-size: .95rem; }
+.veld input, .veld textarea, .veld select { font: inherit; color: var(--tekst); background: #fff; border: 1px solid #70748f; padding: .8rem .9rem; min-height: 52px; width: 100%; border-radius: var(--r); }
+.veld textarea { min-height: 130px; resize: vertical; }
+.veld input:focus, .veld textarea:focus, .veld select:focus { outline: 2px solid var(--goud); outline-offset: 1px; }
+.fout { color: #8e2a12; font-size: .92rem; font-weight: 600; }
+.form-knoppen, .form-noot, .bevestiging { grid-column: 1 / -1; }
+.form-knoppen { display: flex; flex-wrap: wrap; gap: .75rem; }
+.form-noot { font-size: var(--fs-klein); color: var(--dim); }
+.bevestiging { background: var(--papier-2); padding: 1rem 1.2rem; font-weight: 600; }
+.contactrij { display: grid; gap: .9rem; }
+.contactrij li { display: flex; gap: .85rem; align-items: center; }
+.contactrij a:hover { text-decoration: underline; }
+
+/* voet */
+footer { background: var(--inkt); color: var(--dim-op-donker); padding: clamp(3rem, 6vw, 5rem) 0 1.6rem; }
+.voet-rooster { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 2.2rem; }
+.voet-rooster h3 { color: var(--goud-licht); font-size: 1.2rem; margin-bottom: .7rem; }
+.voet-logo { display: inline-block; background: var(--papier); padding: .7rem 1rem; margin-bottom: 1rem; }
+.voet-logo img { height: 74px; width: auto; }
+footer a:not(.knop):hover { color: var(--goud-licht); }
+.voet-lijst { display: grid; gap: .3rem; }
+.voet-lijst a { display: inline-block; min-height: 28px; }
+.socials { display: flex; gap: .55rem; flex-wrap: wrap; margin-top: .9rem; }
+.socials a { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--lijn-donker); color: var(--wit); transition: background var(--duur), color var(--duur); }
+.socials a:hover { background: var(--goud); color: var(--inkt) !important; }
+.voet-onder { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--lijn-donker); font-size: .92rem; }
+.voet-onder a { display: inline-block; min-height: 24px; }
+
+/* whatsapp */
+.wa { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: .8rem; }
+.wa-knop { width: 66px; height: 72px; padding-top: 12px; background: var(--goud); color: var(--inkt); display: grid; place-items: center; clip-path: polygon(50% 0, 100% 24%, 100% 100%, 0 100%, 0 24%); transition: translate var(--duur) var(--vlot), background var(--duur); }
+.wa-knop:hover { translate: 0 -3px; background: var(--goud-licht); }
+.wa-knop .ic { width: 30px; height: 30px; }
+.wa-kaart { width: min(340px, calc(100vw - 2.5rem)); background: var(--wit); color: var(--tekst); box-shadow: var(--schaduw-3); border-top: 4px solid var(--goud); padding: 1.3rem; display: grid; gap: .8rem; }
+.wa-kop { display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+.wa-sluit { width: 44px; height: 44px; display: grid; place-items: center; margin: -.5rem -.5rem -.5rem 0; }
+.wa-kaart .knop { width: 100%; }
+.actiebalk { display: none; }
+
+@media (max-width: 1100px) {
+  .kop-nav { gap: .85rem; font-size: .93rem; }
+  .trap { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; align-items: stretch; margin-inline: -1.25rem; padding: .4rem 1.25rem 1rem; scrollbar-width: none; }
+  .trap::-webkit-scrollbar { display: none; }
+  .tree { flex: 0 0 min(78%, 300px); scroll-snap-align: center; min-height: 0; }
+}
+@media (max-width: 1020px) {
+  .rev-rooster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rev-groot { grid-column: 1 / -1; grid-row: auto; }
+  .voet-rooster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alle-rev { columns: 2; }
+  .insta-rij { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .insta-rij a:nth-child(n+7) { display: none; }
+}
+@media (max-width: 960px) {
+  .kop-nav { display: none; }
+  .menuknop { display: flex; }
+  .topweg { display: none !important; }
+}
+@media (max-width: 860px) {
+  .kop .wrap { height: 76px; }
+  .kop.zweeft .wrap { height: 66px; }
+  .kop-logo img { height: 56px; }
+  .kop.zweeft .kop-logo img { height: 48px; }
+  .hero { align-items: flex-end; min-height: calc(100svh - 116px); }
+  .hero .wrap { padding-top: 74vw; padding-bottom: 2rem; }
+  .hero-foto { inset: 0 0 auto 0; height: 96vw; }
+  .hero-foto img { object-position: 74% 62%; }
+  .hero::before { background: linear-gradient(180deg, rgba(30,33,56,.02) 0, rgba(30,33,56,.02) 52vw, rgba(30,33,56,.92) 82vw, var(--inkt) 96vw); }
+  .vloerplan { top: 20vw; bottom: auto; right: -6vw; width: 84vw; transform: rotateX(60deg) rotateZ(-7deg); z-index: 1; }
+  .hero-chips .chip + .chip { display: none; }
+  .huisjes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .85rem; margin-inline: -1.25rem; padding: .4rem 1.25rem 1rem; scrollbar-width: none; }
+  .huisjes::-webkit-scrollbar { display: none; }
+  .huisje { flex: 0 0 82%; scroll-snap-align: center; }
+  .nu-straks, .splits, .plan-rooster, .beurs { grid-template-columns: minmax(0, 1fr); }
+  .schuif-foto { aspect-ratio: 16 / 9; }
+  .plan-links { position: static; }
+  .plan-stappen { display: none; }
+  .vel { top: calc(82px + var(--n) * 8px); padding: .7rem .7rem 1rem; }
+  .splits.omdraaien > :first-child { order: 2; }
+  .rev-rooster { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1.25rem; padding: .2rem 1.25rem 1rem; align-items: stretch; scrollbar-width: none; }
+  .rev-rooster::-webkit-scrollbar { display: none; }
+  .rev-rooster > * { flex: 0 0 86%; scroll-snap-align: center; }
+  .beurs-logos { justify-content: flex-start; }
+  .g-8, .g-4, .g-6 { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .g-3 { grid-column: span 6; }
+  .wa { display: none; }
+  .actiebalk { position: fixed; inset: auto 0 0 0; z-index: 45; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--inkt); color: var(--wit); border-top: 2px solid var(--goud); transform: translateY(101%); transition: transform .3s var(--vlot); padding-bottom: env(safe-area-inset-bottom); }
+  .actiebalk.zichtbaar { transform: none; }
+  .actiebalk a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-height: 62px; font-size: .86rem; font-weight: 700; border-left: 1px solid var(--lijn-donker); }
+  .actiebalk a:first-child { border-left: 0; }
+  .actiebalk a:last-child { background: var(--goud); color: var(--inkt); }
+  footer { padding-bottom: 5.4rem; }
+  .voet-lijst a, .voet-onder a { min-height: 46px; display: inline-flex; align-items: center; }
+  .tekstlink { min-height: 46px; }
+  .topbalk a { min-height: 46px; }
+}
+@media (max-width: 640px) {
+  :root { --sectie: 4.5rem; }
+  .knoppen .knop { width: 100%; min-height: 60px; }
+  .form-kaart form { grid-template-columns: minmax(0, 1fr); }
+  .alle-rev { columns: 1; }
+  .voet-rooster { grid-template-columns: minmax(0, 1fr); }
+  .hero-punten li { font-size: 1rem; }
+  .insta-rij a:nth-child(even) { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .strook-rij { transform: translate3d(calc(var(--start) * -1), 0, 0); }
+}
+
+/* ==========================================================================
+   motion.css: de motion- en dieptelaag voor elke site.
+   Hoort bij assets/motion.js. Kopieer beide naar de site en laad motion.css
+   na tokens.css (het gebruikt --vlot, --komop en --duur uit tokens.css,
+   met eigen terugvalwaarden als die er niet zijn).
+
+   Uitgangspunten, in deze volgorde:
+   1. Fail-open. Verbergen gebeurt ALLEEN achter html.js:not(.klaar).
+      Zonder JavaScript, met ?foto=1, of zodra het script opgeeft (.klaar)
+      staat alles gewoon zichtbaar.
+   2. Reduced motion zet alles uit: reveals, zweven, parallax, kantelen.
+   3. Beweging dient de inhoud. Reveals tot 600 ms, toestandswissels
+      150 tot 300 ms. Niets hindert het lezen of klikken.
+
+   Klassen en attributen (Nederlands, in lijn met tokens.css):
+     [data-rev]            sectie of blok komt omhoog zweven bij scrollen
+                           (.in = in beeld, .af = reveal afgerond, gezet door JS)
+     [data-rev="links"]    komt van links (met lichte skew, Kickstart)
+     [data-rev="rechts"]   komt van rechts
+     [data-rev="schaal"]   groeit zacht van 96% naar 100%
+     [data-rev="gordijn"]  gordijn-wipe van boven naar beneden (Bazen)
+     [data-rev="kantel"]   kantelt vanuit het vlak naar je toe (3D)
+     [data-rev="lijn"]     een lijn die zich van links naar rechts tekent
+     [data-stagger]        kinderen komen na elkaar (JS zet --i per kind)
+     [data-hero]           hero-opening: [data-hero-item] kinderen na elkaar
+     .zweef                zweeft continu op en neer (beeldkaders, badges)
+     .diepte               gelaagde schaduw die een zwevend vlak suggereert
+     .diepte-kader         beeldkader met verschoven achtervlak
+     .diepte-laag          badge of kaart die over een beeld heen zweeft
+     [data-kantel]         3D-kantel op hover (JS zet --rx en --ry)
+     [data-parallax]       muis-parallax: kinderen met --laag bewegen mee
+     [data-sectie-p]       JS zet --sectie-p (0 tot 1) terwijl je scrolt
+     .parallax-scroll      beeld verschuift op --sectie-p
+     .scroll-balk          voortgangsbalk bovenin op --scroll
+     .plak                 blijft plakken (sticky) terwijl de rest scrolt
+     .lift                 hover-lift van 4 px met diepere schaduw
+     .knop-vul             knop waarvan de vulling omhoogschuift bij hover
+     .streep               link met onderstreep die uitrolt bij hover
+     .loper                lopende tekstband
+   ========================================================================== */
+
+:root {
+  --vlot: cubic-bezier(.22, 1, .36, 1);        /* zachte uitloop, geen overshoot */
+  --kick: cubic-bezier(.22, 1.1, .32, 1);      /* lichte overshoot, voor launch-effecten */
+  --gordijn: cubic-bezier(.65, 0, .2, 1);      /* traag in, vlot uit; voor wipes */
+  --komop: 28px;                               /* afstand van een reveal omhoog */
+  --rev-duur: .6s;                             /* duur van een reveal, maximaal */
+  --rev-duur-op: .45s;                         /* opacity mag korter dan transform */
+  --stap: 70ms;                                /* stagger tussen kinderen */
+  --duur: .22s;                                /* toestandswissel */
+
+  /* schaduwen die diepte suggereren: drie lagen, altijd zacht en laag in alpha */
+  --schaduw-1: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06);
+  --schaduw-2: 0 2px 4px rgba(0, 0, 0, .05), 0 18px 44px rgba(0, 0, 0, .10);
+  --schaduw-3: 0 4px 8px rgba(0, 0, 0, .06), 0 30px 70px rgba(0, 0, 0, .16);
+}
+
+/* ---------------------------------------------------------------
+   1. Reveals bij scrollen (fail-open)
+   Verbergen alleen zolang: JS draait (html.js), het script niet heeft
+   opgegeven (:not(.klaar)) en het element nog niet in beeld is (:not(.in)).
+
+   Reveals gebruiken de losse eigenschappen translate en scale, niet
+   transform. Zo botsen ze nooit met transform van [data-kantel],
+   [data-laag] of .stapel op hetzelfde element. Na afloop zet het
+   script .af (afgerond) en vervalt de reveal-transitie, zodat hover-
+   effecten daarna hun eigen, korte transitie terugkrijgen.
+   --------------------------------------------------------------- */
+html.js [data-rev]:not(.af),
+html.js [data-stagger]:not(.af) > *,
+html.js [data-hero]:not(.af) [data-hero-item] {
+  transition:
+    opacity   var(--rev-duur-op) var(--vlot)    var(--vertraging, var(--d, 0s)),
+    translate var(--rev-duur)    var(--vlot)    var(--vertraging, var(--d, 0s)),
+    scale     var(--rev-duur)    var(--vlot)    var(--vertraging, var(--d, 0s)),
+    transform var(--rev-duur)    var(--vlot)    var(--vertraging, var(--d, 0s)),
+    clip-path var(--rev-duur)    var(--gordijn) var(--vertraging, var(--d, 0s));
+}
+
+html.js:not(.klaar) [data-rev]:not(.in) {
+  opacity: 0;
+  translate: 0 var(--komop);
+}
+html.js:not(.klaar) [data-rev="links"]:not(.in) {
+  translate: calc(var(--komop) * -1.4) 0;
+  transform: skewX(-3deg);
+}
+html.js:not(.klaar) [data-rev="rechts"]:not(.in) {
+  translate: calc(var(--komop) * 1.4) 0;
+  transform: skewX(3deg);
+}
+html.js:not(.klaar) [data-rev="schaal"]:not(.in) {
+  translate: 0 calc(var(--komop) * .5);
+  scale: .96;
+}
+html.js:not(.klaar) [data-rev="gordijn"]:not(.in) {
+  opacity: 1;                                  /* de wipe doet het werk, niet opacity */
+  translate: none;
+  clip-path: inset(0 0 100% 0);
+}
+html.js [data-rev="gordijn"] { clip-path: inset(0 0 0 0); }
+
+html.js:not(.klaar) [data-rev="kantel"]:not(.in) {
+  transform: perspective(900px) rotateX(10deg);
+  transform-origin: 50% 100%;
+}
+html.js [data-rev="kantel"].in { transform: perspective(900px) rotateX(0); }
+
+/* lijn die zich tekent: geef het element zelf een height en achtergrond */
+html.js [data-rev="lijn"] { transform-origin: 0 50%; }
+html.js:not(.klaar) [data-rev="lijn"]:not(.in) {
+  opacity: 1;
+  translate: none;
+  scale: 0 1;
+}
+
+/* ---------------------------------------------------------------
+   2. Stagger tussen kinderen
+   Zet data-rev EN data-stagger op de ouder. De ouder zelf blijft
+   staan; de kinderen komen een voor een. JS zet --i op elk kind.
+   De vertraging is gemaximeerd op 8 stappen, anders wacht een lange
+   lijst secondenlang. Eigen stapgrootte: style="--stap: 90ms".
+   --------------------------------------------------------------- */
+html.js [data-rev][data-stagger] { opacity: 1; translate: none; transition: none; }
+html.js [data-stagger] > * {
+  --vertraging: calc(var(--d, 0s) + min(var(--i, 0), 8) * var(--stap));
+}
+html.js:not(.klaar) [data-stagger]:not(.in) > * {
+  opacity: 0;
+  translate: 0 var(--komop);
+}
+html.js:not(.klaar) [data-stagger="schaal"]:not(.in) > * {
+  translate: 0 calc(var(--komop) * .5);
+  scale: .96;
+}
+
+/* ---------------------------------------------------------------
+   3. Hero-opening
+   Alles staat direct in de HTML. Het script zet .in binnen twee
+   frames (en hoe dan ook na 400 ms). De items komen na elkaar op,
+   90 ms uit elkaar; het beeld zoomt heel licht uit (Ken Burns, licht).
+   --------------------------------------------------------------- */
+html.js [data-hero] [data-hero-item] {
+  --vertraging: calc(var(--i, 0) * 90ms);
+  --rev-duur: .7s;
+  --rev-duur-op: .5s;
+}
+html.js:not(.klaar) [data-hero]:not(.in) [data-hero-item] {
+  opacity: 0;
+  translate: 0 22px;
+}
+html.js [data-hero].in [data-hero-beeld] {
+  animation: hero-beeld 9s var(--vlot) both;
+}
+@keyframes hero-beeld {
+  from { scale: 1.06; }
+  to   { scale: 1; }
+}
+
+/* crossfade van meerdere hero-beelden (Max): het script wisselt .aan */
+[data-hero-dia] {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+[data-hero-dia].aan { opacity: 1; }
+
+/* ---------------------------------------------------------------
+   4. Zweven: continu, langzaam, klein
+   Voor beeldkaders, badges, losse kaarten naast een foto. Nooit voor
+   tekst. Meerdere zwevers: geef elk een eigen fase via --zweef-fase
+   (of laat motion.js dat doen met data-zweef).
+   --------------------------------------------------------------- */
+.zweef {
+  animation: zweef var(--zweef-duur, 6s) ease-in-out var(--zweef-fase, 0s) infinite alternate;
+  will-change: transform;
+}
+.zweef-klein { --zweef-afstand: -6px; }
+.zweef-groot { --zweef-afstand: -14px; --zweef-duur: 7.5s; }
+@keyframes zweef {
+  from { translate: 0 0; rotate: 0deg; }
+  to   { translate: 0 var(--zweef-afstand, -10px); rotate: var(--zweef-draai, 0deg); }
+}
+
+/* ---------------------------------------------------------------
+   5. Diepte zonder beweging
+   Dit is wat Max "verbluffend" maakt: vlakken die over elkaar heen
+   liggen, met een schaduw die laag in alpha is en ver uitloopt.
+   --------------------------------------------------------------- */
+.diepte   { box-shadow: var(--schaduw-2); }
+.diepte-1 { box-shadow: var(--schaduw-1); }
+.diepte-3 { box-shadow: var(--schaduw-3); }
+
+/* beeldkader met een verschoven achtervlak in de merkkleur (Kickstart .profiel) */
+.diepte-kader { position: relative; }
+.diepte-kader::before {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 2px solid var(--merk, currentColor);
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* badge of kaart die over de rand van een beeld heen zweeft (Max: 1.200+ geslaagd) */
+.diepte-laag {
+  position: absolute;
+  top: -2.5rem; right: -1.5rem;
+  padding: 2rem 2.5rem;
+  background: color-mix(in srgb, var(--papier, #fff) 95%, transparent);
+  border-radius: var(--radius-groot, 2rem);
+  box-shadow: var(--schaduw-3);
+  transition: scale .5s var(--vlot), box-shadow .5s var(--vlot);
+}
+@supports (backdrop-filter: blur(4px)) {
+  .diepte-laag { backdrop-filter: blur(8px); }
+}
+.diepte-laag:hover { scale: 1.06; }
+
+/* ---------------------------------------------------------------
+   6. 3D-kantel op hover (alleen met muis; motion.js zet --rx en --ry)
+   Maximaal 6 graden. De glans volgt de muis. Zonder JS: niets.
+   --------------------------------------------------------------- */
+[data-kantel] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform .45s var(--vlot), box-shadow .45s var(--vlot);
+  will-change: transform;
+}
+[data-kantel].kantelt { transition: transform .08s linear, box-shadow .45s var(--vlot); }
+[data-kantel].kantelt.diepte { box-shadow: var(--schaduw-3); }
+[data-kantel] > .kantel-glans {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .22), transparent 60%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+[data-kantel].kantelt > .kantel-glans { opacity: 1; }
+
+/* ---------------------------------------------------------------
+   7. Muis-parallax in lagen (motion.js zet --mx en --my van -1 tot 1)
+   Elke laag krijgt --laag: het aantal pixels dat hij per eenheid
+   meebeweegt. Achtergrond 6, midden 12, voorgrond 20. Negatief mag.
+   --------------------------------------------------------------- */
+[data-parallax] [data-laag] {
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--laag, 10) * 1px),
+    calc(var(--my, 0) * var(--laag, 10) * 1px),
+    0);
+  transition: transform .12s linear;
+  will-change: transform;
+}
+
+/* ---------------------------------------------------------------
+   8. Scroll-gekoppeld: --scroll (pagina) en --sectie-p (per element)
+   --------------------------------------------------------------- */
+.scroll-balk {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 300;
+  background: var(--merk, currentColor);
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* foto verschuift terwijl de sectie voorbij komt. De scale verbergt de
+   randen. --plx is de totale afstand; standaard 40 px. */
+.parallax-scroll { overflow: hidden; }
+.parallax-scroll > img,
+.parallax-scroll > picture,
+.parallax-scroll > video {
+  transform: translate3d(0, calc((var(--sectie-p, .5) - .5) * -1 * var(--plx, 40px)), 0) scale(1.1);
+  will-change: transform;
+}
+
+/* twee stroken die tegen elkaar in schuiven (Bazen filmstroken) */
+.strook { display: flex; gap: 1rem; width: max-content; will-change: transform; }
+.strook:nth-child(odd)  { transform: translate3d(calc((var(--sectie-p, .5) - .5) * -1 * var(--strook, 240px)), 0, 0); }
+.strook:nth-child(even) { transform: translate3d(calc((var(--sectie-p, .5) - .5) *  1 * var(--strook, 240px)), 0, 0); }
+
+/* sticky element naast een lange kolom (Bazen traject) */
+.plak { position: sticky; top: var(--plak-top, 96px); }
+
+/* stapelende kaarten: elke kaart plakt en de vorige zakt iets weg */
+.stapel > * {
+  position: sticky;
+  top: var(--plak-top, 96px);
+  transform: scale(calc(1 - var(--sectie-p, 0) * .04));
+  transform-origin: 50% 0;
+}
+
+/* ---------------------------------------------------------------
+   9. Hover en micro-interacties
+   --------------------------------------------------------------- */
+.lift {
+  transition: translate var(--duur) var(--vlot), box-shadow var(--duur) var(--vlot);
+}
+.lift:hover, .lift:focus-within {
+  translate: 0 -4px;
+  box-shadow: var(--schaduw-2);
+}
+.lift-zacht { transition: translate .45s var(--vlot), box-shadow .45s var(--vlot); }
+.lift-zacht:hover { translate: 0 -8px; box-shadow: var(--schaduw-3); }
+
+/* beeld in een kaart zoomt licht mee */
+.lift img, .lift-zacht img { transition: transform .5s var(--vlot); }
+.lift:hover img, .lift-zacht:hover img { transform: scale(1.04); }
+
+/* zwart-wit dat kleur krijgt bij hover (Bazen) */
+.kleur-terug img { filter: grayscale(.85) brightness(.9); transition: filter .5s ease, transform .6s var(--vlot); }
+.kleur-terug:hover img { filter: none; transform: scale(1.04); }
+
+/* knop: vulling schuift van onder omhoog (Bazen .btn::before) */
+.knop-vul { position: relative; overflow: hidden; isolation: isolate; }
+.knop-vul::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--merk-diep, rgba(0, 0, 0, .12));
+  transform: translateY(101%);
+  transition: transform .3s var(--gordijn);
+  z-index: -1;
+}
+.knop-vul:hover::before, .knop-vul:focus-visible::before { transform: translateY(0); }
+.knop-vul:active { transform: scale(.97); }
+
+/* pijl in een knop schuift 4 px mee */
+.knop .pijl { display: inline-block; transition: transform var(--duur) var(--vlot); }
+.knop:hover .pijl { transform: translateX(4px); }
+
+/* onderstreep die uitrolt (Kickstart, Bazen) */
+.streep { position: relative; }
+.streep::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: var(--merk, currentColor);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .25s var(--vlot);
+}
+.streep:hover::after, .streep[aria-current="page"]::after { transform: scaleX(1); }
+
+/* pulserende ring achter een zwevende WhatsApp- of belknop (Max) */
+.puls { position: relative; }
+.puls::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: .25;
+  animation: puls 1.6s cubic-bezier(0, 0, .2, 1) infinite;
+  z-index: -1;
+}
+@keyframes puls {
+  75%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------
+   10. Loper (Kickstart ticker, Bazen marquee)
+   Zet de inhoud twee keer achter elkaar in .loper-band.
+   --------------------------------------------------------------- */
+.loper { overflow: hidden; }
+.loper-band {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: loper var(--loper-duur, 32s) linear infinite;
+}
+.loper:hover .loper-band { animation-play-state: paused; }
+@keyframes loper { to { transform: translateX(-50%); } }
+
+/* ---------------------------------------------------------------
+   11. Header die zich terugtrekt bij scrollen omlaag (Bazen)
+   motion.js zet .verstopt op [data-balk] na 700 px omlaag.
+   --------------------------------------------------------------- */
+[data-balk] { transition: transform .35s var(--vlot), box-shadow .3s ease, background .3s ease; }
+[data-balk].verstopt { transform: translateY(-101%); }
+
+/* ---------------------------------------------------------------
+   12. Reduced motion: de fade-variant (bewegen uit, faden aan)
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* Fade-variant: geen enkele verplaatsing of parallax, wel een zachte fade.
+     Zo blijft de pagina leven voor wie beweging vermindert, zonder
+     bewegingsprikkels. De verborgen beginstand (opacity 0) komt uit de
+     basisregels; hier neutraliseren we alleen alles wat verplaatst. */
+  html.js [data-rev],
+  html.js [data-stagger] > *,
+  html.js [data-hero] [data-hero-item] {
+    translate: none !important;
+    scale: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: opacity .45s ease !important;
+  }
+  .zweef, .puls::before, .loper-band, html.js [data-hero].in [data-hero-beeld] { animation: none !important; }
+  [data-kantel], [data-parallax] [data-laag], .parallax-scroll > *, .strook, .stapel > * { transform: none !important; transition: none !important; }
+  .scroll-balk { display: none; }
+  [data-hero-dia] { transition: opacity .45s ease; }
+  .lift:hover, .lift-zacht:hover, .diepte-laag:hover { translate: none; scale: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; }
+}
+
+/* ---------------------------------------------------------------
+   13. Aanraakschermen: geen hover-effecten die blijven hangen
+   --------------------------------------------------------------- */
+@media (hover: none) {
+  .lift:hover, .lift-zacht:hover, .diepte-laag:hover { translate: none; scale: none; box-shadow: inherit; }
+  [data-kantel] { transform: none; }
+}

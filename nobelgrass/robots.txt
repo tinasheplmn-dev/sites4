@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nobelgrass.nl/sitemap.xml

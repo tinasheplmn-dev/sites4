@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /_bouw/
+Sitemap: https://onemancan.nl/sitemap.xml

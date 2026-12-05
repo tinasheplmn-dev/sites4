@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserveren · Nom Nom Den Bosch</title>
+  <meta name="description" content="Reserveer een tafel bij Nom Nom in Den Bosch voor 10.00, 12.00 of 17.00 uur. We houden een paar tafels vrij om te reserveren; binnenlopen kan altijd.">
+  <link rel="canonical" href="https://www.nomnom.nu/reserveren.html">
+  <meta property="og:title" content="Reserveren · Nom Nom Den Bosch">
+  <meta property="og:description" content="Leg een tafel vast voor ontbijt, lunch of diner. Of loop gewoon binnen: dat kan altijd.">
+  <meta property="og:image" content="https://www.nomnom.nu/assets/img/raam-terras-logo.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102b2a'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23b0aa78' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script>if (!/[?&]foto=1/.test(location.search)) document.documentElement.classList.add('js');</script>
+  <style>
+    .reserveer-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.6rem, 4vw, 4rem); align-items: start; }
+    .reserveer-kaart { background: #fff; border-radius: var(--radius-groot); box-shadow: var(--schaduw-2); padding: clamp(1.3rem, 3vw, 2.2rem); }
+    .instap { display: grid; gap: .8rem; margin-top: 1.4rem; }
+    .instap-rij { display: grid; grid-template-columns: 76px 1fr; gap: 1rem; align-items: center; background: #fff; border-radius: var(--radius); padding: .8rem; box-shadow: var(--schaduw-1); }
+    .instap-rij img { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; }
+    .instap-rij strong { font-family: var(--display); font-size: 1.15rem; display: block; }
+    .instap-rij span { font-size: var(--fs-klein); color: var(--dim); }
+    .noscript-noot { background: var(--papier-2); border-radius: var(--radius); padding: 1rem; }
+    @media (max-width: 1020px) { .reserveer-raster { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Nom Nom","url":"https://www.nomnom.nu/","telephone":"+31736907621","address":{"@type":"PostalAddress","streetAddress":"Postelstraat 79","postalCode":"5211 DX","addressLocality":"'s-Hertogenbosch","addressCountry":"NL"},"acceptsReservations":"https://www.nomnom.nu/reserveren.html"}
+  </script>
+</head>
+<body>
+
+<div class="topbalk">
+  <div class="wrap">
+    <span class="alleen-breed">Lunch, borrel en diner · Postelstraat 79, Den Bosch</span>
+    <a href="https://www.google.com/maps/search/?api=1&query=Nom+Nom+Postelstraat+79+Den+Bosch" rel="noopener" target="_blank" aria-label="Bekijk onze Google-reviews">
+      4,5 <span class="sterren" aria-hidden="true">★★★★★</span> 1000+ reviews
+    </a>
+  </div>
+</div>
+
+<header class="balk">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nom Nom, naar de homepage">
+      <span class="logo-nom">NOM NOM</span>
+      <span class="logo-sub">Lunch, Borrel &amp; Diner</span>
+    </a>
+    <nav class="hoofdnav" aria-label="Hoofdnavigatie">
+      <a href="menukaart.html">Menukaart</a>
+      <a href="borrel-en-diner.html">Borrel &amp; diner</a>
+      <a href="dranken.html">Dranken</a>
+      <a href="contact.html">Contact</a>
+      <a class="knop knop-vol" href="reserveren.html" aria-current="page">Reserveer een tafel</a>
+    </nav>
+    <button class="menu-knop" data-menu-open aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen">
+      <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobiel-menu" id="mobiel-menu">
+  <div class="mm-kop">
+    <span class="script" style="color:#b0aa78">Nom Nom</span>
+    <button class="menu-knop" data-menu-sluit aria-label="Menu sluiten" style="display:inline-flex">
+      <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobiel menu">
+    <a href="index.html">Home</a>
+    <a href="menukaart.html">Menukaart</a>
+    <a href="borrel-en-diner.html">Borrel &amp; diner</a>
+    <a href="dranken.html">Dranken</a>
+    <a href="reserveren.html">Reserveer een tafel</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="mm-voet">
+    <span>Postelstraat 79, 5211 DX 's-Hertogenbosch</span>
+    <span>Di t/m zo vanaf 10.00 uur · maandag gesloten</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="pagina-kop" data-hero aria-label="Reserveren">
+    <div class="hero-beeld">
+      <img width="1100" height="1646" data-hero-beeld src="assets/img/raam-terras-logo.webp" alt="Door het raam met het Nom Nom logo kijk je uit op het zonnige terras onder de bomen" fetchpriority="high" style="object-position:center 55%">
+    </div>
+    <div class="hero-inhoud">
+      <span class="script" data-hero-item>Schuif aan</span>
+      <h1 data-hero-item>Reserveer een tafel</h1>
+      <div class="hero-feiten" data-hero-item>
+        <span class="status-chip" data-openstatus>
+          <span class="stip" aria-hidden="true"></span>
+          <span data-openstatus-tekst>Di t/m zo geopend vanaf 10.00 uur</span>
+        </span>
+        <span class="status-chip"><svg class="ikoon" aria-hidden="true" style="width:16px;height:16px"><use href="assets/iconen.svg#i-wandel"/></svg> Binnenlopen kan altijd</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie" aria-label="Reserveringsformulier">
+    <div class="wrap reserveer-raster">
+      <div data-rev>
+        <span class="script">Zo werkt het</span>
+        <h2>Drie instaptijden, een paar vaste tafels</h2>
+        <p class="dim" style="margin-top:.8rem">Nom Nom is een plek om binnen te lopen: het grootste deel van de zaak houden we vrij voor wie spontaan langskomt. Wil je zeker zitten, dan leg je hier een van de vrijgehouden tafels vast.</p>
+        <div class="instap" data-stagger>
+          <div class="instap-rij">
+            <img width="1000" height="1313" src="assets/img/img-0441.webp" alt="Ontbijtbord met croissants en jus" loading="lazy">
+            <div><strong>10.00 uur</strong><span>Ontbijt, de NomBijtjes-kaart tot 12.00 uur</span></div>
+          </div>
+          <div class="instap-rij">
+            <img width="1000" height="1335" src="assets/img/img-0434.webp" alt="Lunchbord met sandwiches en salade" loading="lazy">
+            <div><strong>12.00 uur</strong><span>Lunch: sandwiches, hot specials en bowls</span></div>
+          </div>
+          <div class="instap-rij">
+            <img width="1000" height="1264" src="assets/img/img-0422.webp" alt="Tafel vol deelgerechten" loading="lazy">
+            <div><strong>17.00 uur</strong><span>Borrel en diner van het bord van vandaag</span></div>
+          </div>
+        </div>
+        <ul class="vinken">
+          <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-takje"/></svg> Direct bevestigd, met een agenda-bestand</li>
+          <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-takje"/></svg> Vol? Kies zelf voor de wachtlijst</li>
+          <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-takje"/></svg> Groep van 9 of meer? Via het contactformulier</li>
+        </ul>
+      </div>
+      <div class="reserveer-kaart" data-rev>
+        <span class="script">Nom Nom</span>
+        <h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:1rem">Kies je moment</h2>
+        <div data-reserveer-widget>
+          <p class="noscript-noot">Het reserveringsformulier heeft JavaScript nodig. Werkt het niet? Stuur ons een bericht via de <a href="contact.html" style="font-weight:700;text-decoration:underline">contactpagina</a>, of loop gewoon binnen: dat kan altijd.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie getint" aria-label="Veelgestelde vragen over reserveren">
+    <div class="wrap twee" style="align-items:start">
+      <div data-rev>
+        <span class="script">Goed om te weten</span>
+        <h2>Vragen over reserveren</h2>
+      </div>
+      <div class="faq" data-rev>
+        <details>
+          <summary>Moet ik reserveren? <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+          <p>Nee. Nom Nom is gemaakt om binnen te lopen, en de meeste tafels houden we daarvoor vrij. Reserveren is handig als je zeker wilt zijn van een plek, bijvoorbeeld op een zonnige zaterdag.</p>
+        </details>
+        <details>
+          <summary>Waarom alleen 10.00, 12.00 en 17.00 uur? <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+          <p>Zo kunnen we de vrijgehouden tafels netjes klaarzetten aan het begin van het ontbijt, de lunch en het diner. Wil je later komen? Loop dan gewoon binnen.</p>
+        </details>
+        <details>
+          <summary>Kan ik op het terras reserveren? <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+          <p>Zet het in de opmerking, dan houden we er rekening mee. Het terras hangt af van het weer, dus een terrasplek kunnen we niet garanderen.</p>
+        </details>
+        <details>
+          <summary>Wat als de tijd vol is? <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+          <p>Kies een andere tijd, of vink zelf de wachtlijst aan. Komt er een tafel vrij, dan bellen we je meteen.</p>
+        </details>
+        <details>
+          <summary>Ik kom met een grote groep <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+          <p>Leuk! Voor groepen vanaf 9 personen stemmen we het persoonlijk af. Stuur ons een bericht via de <a href="contact.html" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">contactpagina</a> met de datum, het tijdstip en het aantal personen.</p>
+        </details>
+        <details>
+          <summary>Mag mijn hond mee? <svg class="ikoon klap" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+          <p>Ja, honden zijn binnen van harte welkom.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="voet">
+  <div class="wrap">
+    <div>
+      <span class="script">Nom Nom</span>
+      <p style="margin-top:.6rem">Dat leuke tentje op de splitsing van de Postelstraat en de Snellestraat, hartje Den Bosch. Met dat puntige terrasje, weet je wel.</p>
+    </div>
+    <div>
+      <h3>Vind je weg</h3>
+      <ul>
+        <li><a href="menukaart.html">Menukaart</a></li>
+        <li><a href="borrel-en-diner.html">Borrel &amp; diner</a></li>
+        <li><a href="dranken.html">Dranken &amp; wijn</a></li>
+        <li><a href="reserveren.html">Reserveren</a></li>
+        <li><a href="contact.html">Contact &amp; route</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Openingstijden</h3>
+      <ul>
+        <li class="dagrij" data-dagrij="1">Maandag · gesloten</li>
+        <li class="dagrij" data-dagrij="2">Dinsdag · 10.00-00.00</li>
+        <li class="dagrij" data-dagrij="3">Woensdag · 10.00-00.00</li>
+        <li class="dagrij" data-dagrij="4">Donderdag · 10.00-00.00</li>
+        <li class="dagrij" data-dagrij="5">Vrijdag · 10.00-01.00</li>
+        <li class="dagrij" data-dagrij="6">Zaterdag · 10.00-01.00</li>
+        <li class="dagrij" data-dagrij="0">Zondag · 10.00-00.00</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Hier zitten we</h3>
+      <ul>
+        <li>Postelstraat 79</li>
+        <li>5211 DX 's-Hertogenbosch</li>
+        <li>073 690 76 21</li>
+        <li><a href="mailto:info@nomnom.nu">info@nomnom.nu</a></li>
+        <li style="margin-top:.5rem"><a href="https://www.instagram.com/nomnom073/" rel="noopener" target="_blank">Instagram @nomnom073</a></li>
+        <li><a href="https://www.facebook.com/nomnom073" rel="noopener" target="_blank">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="onder">
+    <div class="wrap">
+      <span>© Nom Nom 2014-<span data-jaar>2026</span> · Postelstraat 79, 's-Hertogenbosch</span>
+      <span>Website en reserveringssysteem powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/reserveer-widget.js" defer></script>
+</body>
+</html>

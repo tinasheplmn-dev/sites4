@@ -1,0 +1,196 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/over-ons/",
+      "destination": "/spelen#baan",
+      "permanent": true
+    },
+    {
+      "source": "/oefenfaciliteiten/",
+      "destination": "/spelen#oefenen",
+      "permanent": true
+    },
+    {
+      "source": "/gvb-halen-in-een-dag/",
+      "destination": "/golf-leren#gvb",
+      "permanent": true
+    },
+    {
+      "source": "/golfles-oss/",
+      "destination": "/golf-leren#lessen",
+      "permanent": true
+    },
+    {
+      "source": "/onze-pga-professionals/",
+      "destination": "/golf-leren#pros",
+      "permanent": true
+    },
+    {
+      "source": "/golfles-voor-de-jeugd/",
+      "destination": "/golf-leren#jeugd",
+      "permanent": true
+    },
+    {
+      "source": "/de-golf-academie/",
+      "destination": "/golf-leren#academie",
+      "permanent": true
+    },
+    {
+      "source": "/ngf-registratie/",
+      "destination": "/lid-worden#ngf",
+      "permanent": true
+    },
+    {
+      "source": "/stichting/",
+      "destination": "/lid-worden#ngf",
+      "permanent": true
+    },
+    {
+      "source": "/golfclinic-oss/",
+      "destination": "/golfclinics",
+      "permanent": true
+    },
+    {
+      "source": "/het-clubhuis/",
+      "destination": "/clubleven#clubhuis",
+      "permanent": true
+    },
+    {
+      "source": "/herenochtend/",
+      "destination": "/clubleven#wedstrijden",
+      "permanent": true
+    },
+    {
+      "source": "/damesochtend/",
+      "destination": "/clubleven#wedstrijden",
+      "permanent": true
+    },
+    {
+      "source": "/golfshop-oss-oijense-zij/",
+      "destination": "/clubleven#shop",
+      "permanent": true
+    },
+    {
+      "source": "/events/:pad*",
+      "destination": "/clubleven#wedstrijden",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/2025/01/30/de-vriendenpas-2026/",
+      "destination": "/lid-worden#vriendenpas",
+      "permanent": true
+    },
+    {
+      "source": "/stableford-strokeplay/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/spelvorm-american-strokeplay/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/amerikaantje-a-3/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/amerikaantje-a-4/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/best-three-of-four/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/chapman-greensome/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/drop-out-scramble/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/eclectic-9-holes/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/eclectic-18-holes/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/foursome-stableford/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/foursome-strokeplay/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/greensome-stableford/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/greensome-strokeplay/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/par-met-bisque/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/par-van-de-baan/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/scramble-a-deux/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/texas-scramble/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/triple/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/vierbal-aggregate/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/vierbal-stableford/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    },
+    {
+      "source": "/vierbal-strokeplay/",
+      "destination": "/clubleven#spelvormen",
+      "permanent": true
+    }
+  ]
+}

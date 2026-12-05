@@ -1,0 +1,51 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/stijlensfeer",
+      "destination": "/woonkamerscan#stijl",
+      "permanent": true
+    },
+    {
+      "source": "/gratis",
+      "destination": "/woonkamerscan",
+      "permanent": true
+    },
+    {
+      "source": "/werkmetmij",
+      "destination": "/interieurontwerp",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/projecten",
+      "permanent": true
+    },
+    {
+      "source": "/review",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/inspiratie",
+      "permanent": true
+    },
+    {
+      "source": "/sfeervol-huis",
+      "destination": "/inspiratie",
+      "permanent": true
+    },
+    {
+      "source": "/bloemen-op-tafel",
+      "destination": "/inspiratie",
+      "permanent": true
+    },
+    {
+      "source": "/5-gouden-tips-voor-rust-en-sfeer-in-huis",
+      "destination": "/woonkamerscan#tips",
+      "permanent": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Eigen set, dunne lijn (1.5), ronde uiteinden. Getekend op basis van Lucide-vormen, aangepast aan Purple Gym. -->
+  <symbol id="i-merk" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 4c-4 4-4 8 0 12 4-4 4-8 0-12Z"/><path d="M16 28c4-4 4-8 0-12-4 4-4 8 0 12Z"/><path d="M4 16c4 4 8 4 12 0-4-4-8-4-12 0Z"/><path d="M28 16c-4-4-8-4-12 0 4 4 8 4 12 0Z"/></g></symbol>
+  <symbol id="i-rust" viewBox="0 0 24 24"><path d="M3 12c2.2-2.6 4.4-2.6 6.6 0s4.4 2.6 6.6 0 3.3-1.9 4.8-.6"/><path d="M3 17c2.2-2.6 4.4-2.6 6.6 0s4.4 2.6 6.6 0 3.3-1.9 4.8-.6" opacity=".55"/><path d="M3 7c2.2-2.6 4.4-2.6 6.6 0s4.4 2.6 6.6 0 3.3-1.9 4.8-.6" opacity=".55"/></symbol>
+  <symbol id="i-geenwacht" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2.5h5"/><path d="m4.5 5.5 1.5 1.5"/></symbol>
+  <symbol id="i-polsband" viewBox="0 0 24 24"><path d="M7 4.5c-2.5 1.6-4 4.3-4 7.5s1.5 5.9 4 7.5"/><path d="M17 4.5c2.5 1.6 4 4.3 4 7.5s-1.5 5.9-4 7.5"/><rect x="8" y="8" width="8" height="8" rx="2.5"/><path d="M11 12h2"/></symbol>
+  <symbol id="i-scherm" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="2.5"/><path d="M12 16v5"/><path d="M8 21h8"/><path d="m8 11 2.5-2.5 2 2L16 7"/></symbol>
+  <symbol id="i-groei" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16v-3"/><path d="M10.5 16v-6"/><path d="M15 16v-4"/><path d="M19.5 16V6"/><path d="m15 5 4.5-1.5L21 8"/></symbol>
+  <symbol id="i-intake" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M9 10h6"/><path d="M9 14h4"/><path d="m14 17 1.4 1.4L18 16"/></symbol>
+  <symbol id="i-koffie" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8-.6 1.6 0 2.5"/><path d="M12 3.5c-.6.8-.6 1.6 0 2.5"/><path d="M4 21h14"/></symbol>
+  <symbol id="i-stoel" viewBox="0 0 24 24"><path d="M8 3.5h3a2 2 0 0 1 2 2V12l5 1.5a2 2 0 0 1 1.4 2.2L19 18"/><path d="M8 3.5A2 2 0 0 0 6 5.7l.8 7.3a2 2 0 0 0 2 1.8H13"/><path d="M5 20.5h15"/><path d="M8 15v5.5"/><path d="M17 17.5v3"/></symbol>
+  <symbol id="i-halter" viewBox="0 0 24 24"><path d="M6.5 7v10"/><path d="M17.5 7v10"/><path d="M3.5 9.5v5"/><path d="M20.5 9.5v5"/><path d="M6.5 12h11"/><path d="M3.5 12h3M17.5 12h3"/></symbol>
+  <symbol id="i-hart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.6 12 20 12 20Z"/><path d="M7 12h2.5l1.2-2 2 4 1.3-2H17"/></symbol>
+  <symbol id="i-klok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-maan" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z"/></symbol>
+  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-blad" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-.5 9-5.5 14-14 14Z"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-persoon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9.2 8.6c.2-.5.6-.6 1-.5l.9 1.9c.1.3 0 .5-.2.8l-.5.6c.6 1.2 1.6 2.2 2.9 2.9l.6-.6c.3-.2.5-.3.8-.2l1.9.9c.1.4 0 .8-.5 1.1-.9.7-2.4.7-4.4-.7-1.6-1.1-2.9-2.6-3.3-4.1-.2-.9 0-1.6.8-2.1Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></symbol>
+  <symbol id="i-pijl" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-pijl-l" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-kruis" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16"/><path d="M8.5 3v4M15.5 3v4"/><path d="m9.5 15 1.8 1.8 3.5-3.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.2 2.9 6.5 7 7-4.1.6-6.4 2.9-7 7-.6-4.1-2.9-6.4-7-7 4.1-.5 6.4-2.8 7-7Z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><path d="M5 16.5V12l2-4.5h10l2 4.5v4.5"/><path d="M4 12h16v4.5H4z"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></symbol>
+</svg>
