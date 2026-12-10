@@ -220,7 +220,7 @@ html.js .hero.in .paneel:nth-child(3) { animation-delay: .3s; }
   linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.72) 38%, rgba(0,0,0,.25) 70%, rgba(0,0,0,.1) 100%),
   linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 35%, rgba(0,0,0,0) 65%); }
 .hero-inhoud { position: relative; z-index: 2; padding-block: clamp(7rem, 12vw, 9rem) clamp(3.5rem, 6vw, 5.5rem); display: grid; gap: 1.4rem; max-width: 860px; }
-.hero h1 { max-width: 15ch; }
+.hero h1 { width: max-content; max-width: min(1180px, calc(100vw - 2 * var(--gutter))); font-size: clamp(2rem, 4.6vw, 4rem); }
 .hero h1 .regel { display: block; }
 .hero h1 em { font-style: normal; color: var(--merk); }
 .hero-bullets { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .7rem 2.2rem; margin-top: .4rem; }
@@ -487,7 +487,8 @@ html.js .hero.in .paneel:nth-child(3) { animation-delay: .3s; }
   .topbalk .rechts { gap: 1rem; font-size: .84rem; }
 }
 @media (max-width: 520px) {
-  .hero h1 { font-size: clamp(2rem, 9.2vw, 2.6rem); }
+  .hero h1 { font-size: clamp(1.75rem, 8vw, 2.3rem); }
+  .hero h1 .regel { display: inline; }
   .topbalk .rechts .tel { display: none; }
 }
 
