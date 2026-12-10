@@ -194,7 +194,7 @@ strong { font-weight: 700; }
 
 /* ---- hero: drieluik van staande video's ---- */
 .hero {
-  position: relative; min-height: min(100svh, 960px); display: flex; align-items: flex-end;
+  position: relative; min-height: min(100svh, 960px); display: flex; align-items: flex-start;
   background: #000; overflow: hidden; isolation: isolate;
   --p: var(--sectie-p, 0);
 }
@@ -219,13 +219,14 @@ html.js .hero.in .paneel:nth-child(3) { animation-delay: .3s; }
 .hero-scrim { position: absolute; inset: 0; z-index: 1; background:
   linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.72) 38%, rgba(0,0,0,.25) 70%, rgba(0,0,0,.1) 100%),
   linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 35%, rgba(0,0,0,0) 65%); }
-.hero-inhoud { position: relative; z-index: 2; padding-block: clamp(7rem, 12vw, 9rem) clamp(3.5rem, 6vw, 5.5rem); display: grid; gap: 1.4rem; max-width: 860px; }
+.hero-inhoud { position: relative; z-index: 2; padding-block: clamp(3.5rem, 7vw, 6rem) clamp(5rem, 8vw, 7rem); display: grid; gap: 1.4rem; justify-items: start; }
+.hero-inhoud > * { max-width: 860px; }
 .hero h1 { width: max-content; max-width: min(1180px, calc(100vw - 2 * var(--gutter))); font-size: clamp(2rem, 4.6vw, 4rem); }
 .hero h1 .regel { display: block; }
 .hero h1 em { font-style: normal; color: var(--merk); }
-.hero-bullets { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .7rem 2.2rem; margin-top: .4rem; }
+.hero-bullets { display: grid; grid-template-columns: 1fr; gap: .7rem; margin-top: .4rem; }
 .hero-bullets li { display: flex; align-items: center; gap: .8rem; font-size: 1.08rem; font-weight: 500; white-space: nowrap; }
-.hero .knoppen { margin-top: .6rem; }
+.hero .knoppen { margin-top: .6rem; justify-self: stretch; }
 .bewijs { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.3rem; font-family: var(--mono); font-size: .86rem; color: var(--dim-op-donker); }
 .bewijs a { display: inline-flex; align-items: center; gap: .5rem; color: var(--inkt); }
 .bewijs a:hover { color: var(--merk); }
@@ -446,7 +447,7 @@ html.js .hero.in .paneel:nth-child(3) { animation-delay: .3s; }
   .drieluik { grid-template-columns: 1fr; }
   .paneel:not(:first-child) { display: none; }
   .paneel video, .paneel img { object-position: 50% 30%; }
-  .hero-inhoud { padding-top: 6rem; }
+  .hero-inhoud { padding-top: 3rem; }
   .hero-bullets { grid-template-columns: 1fr; }
   .scroll-hint { display: none; }
   .matten, .disciplines, .reviews {
