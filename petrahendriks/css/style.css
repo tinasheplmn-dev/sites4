@@ -120,17 +120,15 @@ h1 em, h2 em { font-style: italic; color: var(--goud-diep); font-weight: 500; }
 .menu-open .kop { background: var(--wit); }
 
 /* hero: het plan ligt op de echte vloer */
-.hero { position: relative; min-height: calc(100svh - 128px); display: flex; align-items: center; color: var(--wit); overflow: hidden; background: var(--inkt); perspective: 1100px; }
+.hero { position: relative; min-height: calc(100svh - 128px); display: flex; align-items: center; color: var(--wit); overflow: hidden; background: var(--inkt); }
 .hero-foto { position: absolute; inset: 0; }
 .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(30,33,56,.94) 0%, rgba(30,33,56,.84) 30%, rgba(30,33,56,.42) 52%, rgba(30,33,56,.02) 72%); }
-.vloerplan { position: absolute; z-index: 1; right: 2%; bottom: -11%; width: min(52vw, 720px); transform: rotateX(62deg) rotateZ(-7deg); transform-origin: 50% 100%; pointer-events: none; overflow: visible; filter: drop-shadow(0 0 5px rgba(221,154,86,.55)); }
-.vloerplan path, .vloerplan line { fill: none; stroke: var(--goud-licht); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-html.js .hero.in .vloerplan path { animation: teken 2.6s .5s var(--gordijn) both; }
 @keyframes teken { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .hero .wrap { position: relative; z-index: 2; padding-block: clamp(2.5rem, 6vh, 5rem); }
 .hero h1 { font-size: var(--fs-hero); line-height: 1.04; margin: .95rem 0 1.5rem; }
 .regel { display: block; white-space: nowrap; }
+.hero h1 .regel + .regel { margin-top: .16em; }
 .klopt { position: relative; display: inline-block; font-style: italic; color: var(--goud-licht); }
 .klopt svg { position: absolute; left: -2%; right: -2%; width: 104%; bottom: -.17em; height: .26em; overflow: visible; }
 .klopt path { fill: none; stroke: var(--goud); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
@@ -197,18 +195,37 @@ html.js .hero.in .klopt path { animation: teken 1.1s .65s var(--gordijn) both; }
 .vel-nr { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--goud-diep); font-style: italic; grid-row: span 2; }
 .vel p { color: var(--dim); grid-column: 2; }
 
-/* trap van prijzen */
-.trap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; align-items: end; }
-.tree { background: var(--wit); border-top: 4px solid var(--goud); padding: 1.3rem 1.2rem 1.4rem; display: flex; flex-direction: column; gap: .55rem; min-height: calc(17rem + var(--t) * 2.6rem); transition: translate var(--duur) var(--vlot), box-shadow var(--duur); box-shadow: var(--schaduw-1); }
-.tree:hover { translate: 0 -5px; box-shadow: var(--schaduw-2); }
-.tree .ic { width: 30px; height: 30px; color: var(--goud-diep); }
-.tree-prijs { font-family: var(--display); font-size: clamp(1.55rem, 2.1vw, 1.95rem); color: var(--inkt); font-weight: 600; line-height: 1.1; }
-.tree > p:not(.tree-prijs) { color: var(--dim); font-size: var(--fs-klein); line-height: 1.5; }
-.tree .tekstlink { margin-top: auto; align-self: flex-start; font-size: .97rem; }
-.tree.top { background: var(--inkt); color: var(--wit); }
-.tree.top .ic { color: var(--goud-licht); }
-.tree.top > p:not(.tree-prijs) { color: var(--dim-op-donker); }
-.tree.top .tree-prijs, .tree.top .tekstlink { color: var(--wit); }
+/* prijzen: twee starters, drie trajecten */
+.prijs-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: clamp(1.4rem, 2.6vw, 2.2rem); }
+.prijs-top .kopje { margin-bottom: 0; }
+.prijs-noot { display: inline-flex; align-items: center; gap: .7rem; font-weight: 600; color: var(--inkt); }
+.prijs-noot .dakje.zacht { background: var(--wit); }
+.starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.starter { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); background: var(--wit); box-shadow: var(--schaduw-1); transition: translate var(--duur) var(--vlot), box-shadow var(--duur); }
+.starter:hover, .traject:hover { translate: 0 -4px; box-shadow: var(--schaduw-2); }
+.starter-foto { display: block; overflow: hidden; min-height: 100%; }
+.starter-foto img, .traject-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--vlot); }
+.starter:hover img, .traject:hover img { transform: scale(1.05); }
+.starter-tekst { padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .5rem; }
+.soort { display: inline-flex; align-items: center; gap: .65rem; font-size: var(--fs-label); font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--merk); }
+.starter h3, .traject h3 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
+.starter-tekst > p:not(.soort) { color: var(--dim); }
+.starter-voet { margin-top: auto; padding-top: .6rem; display: flex; justify-content: space-between; align-items: center; gap: .8rem 1rem; flex-wrap: wrap; }
+.prijs { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.1; color: var(--inkt); }
+.prijs small { display: block; font-family: var(--body); font-weight: 500; font-size: .92rem; color: var(--dim); margin-top: .2rem; }
+.traject-foto img.zonder-rand { transform: scale(1.09); }
+.traject:hover img.zonder-rand { transform: scale(1.14); }
+.starter .knop, .traject .knop { min-height: 50px; padding: .65rem 1.2rem; font-size: .98rem; }
+.trajecten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.traject { background: var(--wit); box-shadow: var(--schaduw-1); display: flex; flex-direction: column; transition: translate var(--duur) var(--vlot), box-shadow var(--duur); }
+.traject-foto { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.prijs-vaan { position: absolute; left: 0; bottom: 0; background: var(--goud); color: var(--inkt); font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 2vw, 1.85rem); line-height: 1; padding: .55rem 1.6rem .5rem 1.25rem; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+.traject-tekst { padding: 1.35rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .75rem; flex: 1; }
+.traject-tekst > p { color: var(--dim); }
+.traject .punten { gap: .55rem; margin-bottom: .35rem; }
+.traject .knop { margin-top: auto; align-self: flex-start; }
+.traject.donker { background: var(--inkt); color: var(--wit); }
+.traject.donker .traject-tekst > p { color: var(--dim-op-donker); }
 
 /* binnenkijken: filmstroken */
 .stroken { display: grid; gap: .8rem; overflow: hidden; }
@@ -346,9 +363,7 @@ footer a:not(.knop):hover { color: var(--goud-licht); }
 
 @media (max-width: 1100px) {
   .kop-nav { gap: .85rem; font-size: .93rem; }
-  .trap { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; align-items: stretch; margin-inline: -1.25rem; padding: .4rem 1.25rem 1rem; scrollbar-width: none; }
-  .trap::-webkit-scrollbar { display: none; }
-  .tree { flex: 0 0 min(78%, 300px); scroll-snap-align: center; min-height: 0; }
+  .starter { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); }
 }
 @media (max-width: 1020px) {
   .rev-rooster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -368,17 +383,20 @@ footer a:not(.knop):hover { color: var(--goud-licht); }
   .kop.zweeft .wrap { height: 66px; }
   .kop-logo img { height: 56px; }
   .kop.zweeft .kop-logo img { height: 48px; }
-  .hero { align-items: flex-end; min-height: calc(100svh - 116px); }
-  .hero .wrap { padding-top: 74vw; padding-bottom: 2rem; }
-  .hero-foto { inset: 0 0 auto 0; height: 96vw; }
+  .hero { --fh: min(76vw, 430px); align-items: flex-start; min-height: 0; }
+  .hero .wrap { padding-top: calc(var(--fh) - 4.2rem); padding-bottom: 2.6rem; }
+  .hero-foto { inset: 0 0 auto 0; height: var(--fh); }
   .hero-foto img { object-position: 74% 62%; }
-  .hero::before { background: linear-gradient(180deg, rgba(30,33,56,.02) 0, rgba(30,33,56,.02) 52vw, rgba(30,33,56,.92) 82vw, var(--inkt) 96vw); }
-  .vloerplan { top: 20vw; bottom: auto; right: -6vw; width: 84vw; transform: rotateX(60deg) rotateZ(-7deg); z-index: 1; }
+  .hero::before { background: linear-gradient(180deg, rgba(30,33,56,.02) 0, rgba(30,33,56,.02) calc(var(--fh) - 10rem), rgba(30,33,56,.92) calc(var(--fh) - 3rem), var(--inkt) var(--fh)); }
   .hero-chips .chip + .chip { display: none; }
+  .hero-sub { align-items: flex-start; min-height: 0; padding-top: clamp(4.5rem, 14vw, 7rem); }
   .huisjes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .85rem; margin-inline: -1.25rem; padding: .4rem 1.25rem 1rem; scrollbar-width: none; }
   .huisjes::-webkit-scrollbar { display: none; }
   .huisje { flex: 0 0 82%; scroll-snap-align: center; }
-  .nu-straks, .splits, .plan-rooster, .beurs { grid-template-columns: minmax(0, 1fr); }
+  .nu-straks, .splits, .plan-rooster, .beurs, .starters { grid-template-columns: minmax(0, 1fr); }
+  .trajecten { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; align-items: stretch; margin-inline: -1.25rem; padding: .4rem 1.25rem 1rem; scrollbar-width: none; }
+  .trajecten::-webkit-scrollbar { display: none; }
+  .traject { flex: 0 0 82%; scroll-snap-align: center; }
   .schuif-foto { aspect-ratio: 16 / 9; }
   .plan-links { position: static; }
   .plan-stappen { display: none; }
@@ -408,6 +426,9 @@ footer a:not(.knop):hover { color: var(--goud-licht); }
   .alle-rev { columns: 1; }
   .voet-rooster { grid-template-columns: minmax(0, 1fr); }
   .hero-punten li { font-size: 1rem; }
+  .starter { grid-template-columns: minmax(0, 1fr); }
+  .starter-foto { aspect-ratio: 16 / 9; min-height: 0; }
+  .starter .knop { width: 100%; }
   .insta-rij a:nth-child(even) { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
