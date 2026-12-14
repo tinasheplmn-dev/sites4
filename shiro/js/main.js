@@ -41,3 +41,16 @@
     }
   }
 })();
+
+/* byobu: het aangewezen paneel schuift open (muis, toetsenbord of tik) */
+(function () {
+  var scherm = document.querySelector('[data-byobu]');
+  if (!scherm) return;
+  var panelen = [].slice.call(scherm.querySelectorAll('.paneel'));
+  var zet = function (p) { panelen.forEach(function (x) { x.classList.toggle('actief', x === p); }); };
+  panelen.forEach(function (p) {
+    p.addEventListener('mouseenter', function () { zet(p); });
+    p.addEventListener('focus', function () { zet(p); });
+    p.addEventListener('click', function () { zet(p); });
+  });
+})();

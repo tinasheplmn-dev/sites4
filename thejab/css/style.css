@@ -485,6 +485,67 @@ a.contact-kaart:hover { border-color: var(--merk-diep); translate: 0 -2px; }
   .lint { padding-inline: 1.8rem; }
 }
 
+/* ---------- proeflesplanner ---------- */
+.planner-sectie { --pl-achter: var(--papier); padding-top: clamp(3rem, 6vw, 5rem); }
+.planner { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.4rem, 3vw, 2.6rem); align-items: start; }
+.pl-stappen { display: grid; gap: 1.2rem; min-width: 0; }
+.pl-stap { border: 1px solid var(--lijn); border-radius: 10px; background: #fffaf3; padding: clamp(1.3rem, 2.4vw, 2rem); min-width: 0; }
+.pl-stap > legend { float: left; width: 100%; display: flex; align-items: center; gap: .8rem; font-family: var(--display); font-size: 1.4rem; line-height: 1.1; margin-bottom: 1.2rem; padding: 0; }
+.pl-stap > legend + * { clear: both; }
+.pl-nr { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--merk-diep); color: #fff; font-size: 1.05rem; flex: none; }
+.pl-lessen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.pl-les { position: relative; }
+.pl-les input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.pl-les span { display: flex; align-items: center; gap: .7rem; min-height: 62px; padding: .7rem 1rem; border-radius: 8px; border: 1.5px solid #a99d8d; background: #fff; font-weight: 700; font-size: 1.05rem; line-height: 1.2; transition: background .2s, border-color .2s, color .2s, translate .2s var(--vlot); }
+.pl-les span .ikoon { width: 24px; height: 24px; color: var(--merk-diep); }
+.pl-les:hover span { border-color: var(--merk-diep); translate: 0 -2px; }
+.pl-les input:checked + span { background: var(--haag); border-color: var(--haag); color: var(--papier); }
+.pl-les input:checked + span .ikoon { color: var(--koraal-licht); }
+.pl-les input:focus-visible + span { outline: 3px solid var(--merk-diep); outline-offset: 3px; }
+.pl-momenten { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; }
+.pl-moment { text-align: left; padding: .8rem .95rem; border-radius: 8px; border: 1.5px solid #a99d8d; border-top: 5px solid var(--merk); background: #fff; color: var(--inkt); display: grid; gap: .1rem; align-content: start; min-height: 104px; transition: background .2s, border-color .2s, color .2s, translate .2s var(--vlot); }
+.pl-moment .pl-dag { font-size: .86rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); }
+.pl-moment b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.2; }
+.pl-moment .pl-tijd { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.pl-moment em { font-style: normal; font-size: .92rem; color: var(--dim); }
+.pl-moment:hover { border-color: var(--merk-diep); translate: 0 -2px; }
+.pl-moment[aria-pressed="true"] { background: var(--haag); border-color: var(--haag); border-top-color: var(--koraal-licht); color: var(--papier); }
+.pl-moment[aria-pressed="true"] .pl-dag, .pl-moment[aria-pressed="true"] em { color: var(--dim-op-donker); }
+.pl-overleg { grid-column: 1 / -1; color: var(--dim); }
+.planner [data-pl-fout-moment] { margin-top: .8rem; color: var(--merk-diep); font-weight: 700; }
+.planner .veld { margin-bottom: 1rem; }
+.planner .veld:last-child { margin-bottom: 0; }
+
+.pl-kaart { position: sticky; top: 108px; border-radius: 10px; background: #fffaf3; border: 1px solid var(--lijn); box-shadow: 0 40px 70px -46px rgba(35, 35, 37, .7); }
+.pl-kaart-kop { position: relative; display: flex; align-items: center; gap: 1rem; background: var(--haag); color: var(--papier); padding: 1.3rem 1.5rem 1.5rem; border-radius: 9px 9px 0 0; }
+.pl-kaart-kop img { width: 64px; height: 64px; border-radius: 50%; background: var(--papier); padding: 4px; flex: none; }
+.pl-kaart-kop small { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim-op-donker); margin-bottom: .3rem; }
+.pl-kaart-kop b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.8rem; line-height: 1.05; }
+/* de scheurrand van het kaartje */
+.pl-kaart-kop::before { content: ""; position: absolute; left: -1px; right: -1px; bottom: -12px; height: 24px; z-index: 1; pointer-events: none; background: radial-gradient(circle at 0 50%, var(--pl-achter) 11px, transparent 12px), radial-gradient(circle at 100% 50%, var(--pl-achter) 11px, transparent 12px); }
+.pl-kaart-kop::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 0; border-bottom: 2px dashed rgba(247, 239, 228, .6); }
+.pl-kaart-body { padding: 1.2rem 1.5rem 1.5rem; }
+.pl-rij { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: .85rem; align-items: start; padding: .8rem 0; border-bottom: 1px solid var(--lijn); }
+.pl-rij .ikoon { width: 24px; height: 24px; color: var(--merk-diep); margin-top: .15rem; }
+.pl-rij small { display: block; font-size: .92rem; color: var(--dim); }
+.pl-rij b { font-weight: 700; font-size: 1.08rem; line-height: 1.35; }
+.pl-kaart .knop { width: 100%; margin-top: 1.3rem; }
+.pl-klaar { max-width: 720px; margin-inline: auto; text-align: center; border-radius: 10px; background: #fffaf3; border: 1px solid var(--lijn); padding: clamp(2rem, 4vw, 3.2rem); box-shadow: 0 40px 70px -46px rgba(35, 35, 37, .7); }
+.pl-klaar .merkteken { width: 72px; height: 72px; margin: 0 auto 1.2rem; }
+.pl-klaar .merkteken .ikoon { width: 32px; height: 32px; }
+.pl-klaar h2 { margin-bottom: .8rem; }
+.pl-klaar p { margin-inline: auto; color: var(--dim); margin-bottom: .6rem; }
+.pl-klaar p b { color: var(--inkt); font-size: 1.12rem; }
+.pl-klaar .knop-rij { justify-content: center; margin-top: 1.4rem; }
+@media (max-width: 860px) {
+  .planner { grid-template-columns: minmax(0, 1fr); }
+  .pl-kaart { position: static; }
+  .pl-momenten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .pl-lessen { grid-template-columns: minmax(0, 1fr); }
+}
+
 
 /* ==========================================================================
    motion.css: de motion- en dieptelaag voor elke site.

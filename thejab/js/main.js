@@ -101,8 +101,8 @@
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
         .then(klaar)
         .catch(function () {
-          var tekst = 'Hoi Ann en Peter,\n\nIk wil graag een proefles: ' + (data.les || '') + '.\n\nNaam: ' + data.naam + '\nTelefoon: ' + data.telefoon + (data.email ? '\nE-mail: ' + data.email : '') + (data.bericht ? '\n\n' + data.bericht : '');
-          location.href = 'mailto:info@thejabboxing.nl?subject=' + encodeURIComponent('Proefles The Jab') + '&body=' + encodeURIComponent(tekst);
+          var tekst = 'Hoi Ann en Peter,\n\n' + (data.bericht || '') + '\n\nNaam: ' + data.naam + '\nBereikbaar via: ' + (data.contact || '');
+          location.href = 'mailto:info@thejabboxing.nl?subject=' + encodeURIComponent('Vraag via de website') + '&body=' + encodeURIComponent(tekst);
           klaar();
         });
     });

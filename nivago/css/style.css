@@ -148,14 +148,16 @@ p { max-width: 64ch; }
 .mobiel-sluit svg { width: 24px; height: 24px; }
 
 /* ---------- hero met video ---------- */
-.hero { position: relative; min-height: max(720px, 100svh); display: grid; align-items: end; overflow: hidden; isolation: isolate; color: var(--wit); background: var(--inkt); }
+.hero { position: relative; min-height: max(720px, 100svh); display: grid; align-items: start; overflow: hidden; isolation: isolate; color: var(--wit); background: var(--inkt); }
 .hero-video { position: absolute; inset: 0; z-index: -2; }
 .hero-video video, .hero-video img { width: 100%; height: 100%; object-fit: cover; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(90deg, rgba(16, 21, 13, .88) 0%, rgba(16, 21, 13, .62) 42%, rgba(16, 21, 13, .12) 75%),
   linear-gradient(0deg, rgba(16, 21, 13, .9) 0%, rgba(16, 21, 13, 0) 50%),
   linear-gradient(180deg, rgba(16, 21, 13, .65) 0%, rgba(16, 21, 13, 0) 28%); }
-.hero-inhoud { padding-block: 11rem clamp(3.5rem, 7vw, 6rem); display: grid; gap: 1.6rem; max-width: 760px; }
+.hero-inhoud { padding-block: clamp(10.5rem, 21vh, 14.5rem) clamp(3.5rem, 7vw, 6rem); display: grid; gap: 1.6rem; justify-items: start; text-align: left; }
+.hero-inhoud > * { max-width: 760px; }
+.hero-inhoud > h1 { max-width: min(1040px, 100%); }
 .hero h1 { font-size: var(--fs-hero); line-height: .98; letter-spacing: -.035em; }
 .hero h1 .regel { display: block; }
 .hero .lijst-vak li { font-size: 1.12rem; font-weight: 500; }
@@ -469,3 +471,5 @@ html.js .pagina-kop > img { animation: kop-in 1.6s var(--vlot) both; }
 .stratum { opacity: 1; filter: saturate(.55); }
 .stratum.aan { filter: none; }
 .s1 { background-color: #3d571f; } .s3 { background-color: #57533f; }
+/* mobiel: kop op twee regels, zonder los woord op de derde */
+@media (max-width: 520px) { .hero h1 { font-size: clamp(1.75rem, 8vw, 2.4rem); } }

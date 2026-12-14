@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proefles kickboksen of boksen in Vuren | Roy Boxing Club</title>
-<meta name="description" content="Meld je aan voor een proefles (kick)boksen bij Roy in Vuren. Privé-intake van 30 minuten € 29,50, groepsles-proefles gratis. Aanmelden verbindt je tot niets.">
+<title>Plan je proefles kickboksen in Vuren | Roy Boxing Club</title>
+<meta name="description" content="Plan zelf je proefles (kick)boksen bij Roy in Vuren. Kies privé, duo of de groepsles en een moment dat past. Privé-intake € 29,50, groepsles gratis.">
 <link rel="canonical" href="https://royboxingclub.nl/proefles.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Proefles kickboksen of boksen in Vuren | Roy Boxing Club">
-<meta property="og:description" content="Meld je aan voor een proefles (kick)boksen bij Roy in Vuren. Privé-intake van 30 minuten € 29,50, groepsles-proefles gratis. Aanmelden verbindt je tot niets.">
+<meta property="og:title" content="Plan je proefles kickboksen in Vuren | Roy Boxing Club">
+<meta property="og:description" content="Plan zelf je proefles (kick)boksen bij Roy in Vuren. Kies privé, duo of de groepsles en een moment dat past. Privé-intake € 29,50, groepsles gratis.">
 <meta property="og:image" content="https://royboxingclub.nl/assets/img/og-roy.jpg">
 <meta property="og:locale" content="nl_NL">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,7 +47,7 @@
 </svg></a>
     <nav class="nav" aria-label="Hoofdmenu">
       <a href="trainingen.html">Trainingen</a><a href="tarieven.html">Tarieven</a><a href="bedrijven.html">Bedrijven</a><a href="over-roy.html">Over Roy</a>
-      <a href="proefles.html" class="knop">Plan je proefles</a>
+      <a href="proefles.html" class="knop" data-proefknop>Plan je proefles</a>
     </nav>
     <button class="menuknop" type="button" aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen" data-menuknop><span></span></button>
   </div>
@@ -75,40 +75,109 @@
   </div>
 </section>
 
-<section class="sectie" aria-labelledby="form-kop">
-  <div class="wrap form-grid">
-    <div>
-      <form class="formulier" data-aanmelden novalidate data-rev>
-        <h2 id="form-kop" style="font-size:clamp(1.6rem,2.6vw,2.1rem)">Meld je aan</h2>
-        <fieldset class="veld"><legend>Wat wil je proberen?</legend>
-          <div class="soorten">
-            <label class="keuze"><input type="radio" name="soort" value="Privéles" checked><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-persoon"/></svg>Privéles</span></label>
-            <label class="keuze"><input type="radio" name="soort" value="Samen trainen"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-duo"/></svg>Samen trainen</span></label>
-            <label class="keuze"><input type="radio" name="soort" value="Groepsles donderdag"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg>Groepsles</span></label>
-            <label class="keuze"><input type="radio" name="soort" value="Les voor mijn kind"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kind"/></svg>Voor mijn kind</span></label>
-          </div>
-        </fieldset>
-        <div class="velden-2">
-          <div class="veld"><label for="p-naam">Je naam</label><input id="p-naam" name="naam" autocomplete="name" required><span class="fout" hidden>Vul je naam in.</span></div>
-          <div class="veld"><label for="p-tel">Telefoon</label><input id="p-tel" name="telefoon" type="tel" autocomplete="tel" required><span class="fout" hidden>Vul je telefoonnummer in.</span></div>
-        </div>
-        <div class="veld"><label for="p-mail">E-mail <span class="dim" style="font-weight:500">(mag leeg)</span></label><input id="p-mail" name="email" type="email" autocomplete="email"></div>
-        <div class="veld"><label for="p-tekst">Jouw doel of vraag</label><textarea id="p-tekst" name="toelichting" placeholder="Bijvoorbeeld: ik wil fitter worden en heb een oude knieblessure"></textarea></div>
-        <button class="knop knop-groot" type="submit"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-whatsapp"/></svg> Verstuur via WhatsApp</button>
-        <button class="knop knop-lijn" type="submit" data-via="mail"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg> Of verstuur per e-mail</button>
-        <p class="na"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg> Roy belt of appt je zelf terug om een tijd af te spreken.</p>
-      </form>
-      <div class="bevestiging" data-bevestiging hidden><h3>Bedankt, je aanmelding staat klaar</h3><p>WhatsApp of je mailprogramma is geopend met je gegevens erin. Druk daar op verzenden, dan hoor je snel van Roy.</p><a class="knop" data-opnieuw href="#">Opnieuw openen</a></div>
+<section class="sectie" aria-label="Proeflesplanner">
+  <div class="wrap planner-raster">
+    <div class="planner" id="planner" data-planner data-tel="06-24673673" data-mail="info@royboxingclub.nl" data-adres="De Koels, Vuren">
+  <ol class="planner-stappen" aria-label="Stappen van de planner">
+    <li class="actief" data-stapknop="1"><span>Stap 1</span>Jouw gegevens</li>
+    <li data-stapknop="2"><span>Stap 2</span>Training en moment</li>
+    <li data-stapknop="3"><span>Stap 3</span>Bevestigen</li>
+  </ol>
+  <noscript><p class="planner-melding">De planner heeft JavaScript nodig. Bel Roy op 06-24673673, dan plannen jullie samen een moment.</p></noscript>
+
+  <form class="planner-stap" data-stap="1" novalidate>
+    <h2>Wie komt er trainen?</h2>
+    <div class="velden-2">
+      <div class="veld"><label for="pl-naam">Je voornaam</label><input id="pl-naam" name="naam" autocomplete="given-name" required></div>
+      <div class="veld"><label for="pl-mail">E-mailadres</label><input id="pl-mail" name="mail" type="email" autocomplete="email" inputmode="email" required></div>
     </div>
-    <aside class="contact-kaart" data-rev>
-      <h3>Liever direct contact?</h3>
-      <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg></span><a href="tel:+31624673673">06-24673673</a></div>
-      <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-whatsapp"/></svg></span><a href="https://wa.me/31624673673?text=Hoi%20Roy%2C%20ik%20wil%20graag%20een%20proefles%20plannen." target="_blank" rel="noopener">WhatsApp Roy</a></div>
-      <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg></span><a href="mailto:info@royboxingclub.nl">info@royboxingclub.nl</a></div>
-      <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span><span>De Koels, Vuren</span></div>
-      <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg></span><span>Training op afspraak, groepsles op donderdagavond</span></div>
-      <hr style="border:0;border-top:1px solid var(--lijn-op-donker)">
-      <p><span class="sterren" aria-hidden="true">★★★★★</span><br>"Twijfel je? Probeer het gewoon."<br><strong style="color:#fff">Tamara Bruggen</strong></p>
+    <div class="veld"><label for="pl-tel">Mobiel nummer <small>(niet verplicht)</small></label><input id="pl-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <fieldset class="veld"><legend>Heb je al eens gebokst of gekickbokst?</legend><div class="soorten drie">
+      <label class="keuze"><input type="radio" name="ervaring" value="Nog nooit getraind" checked><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-persoon"/></svg>Nog nooit</span></label>
+      <label class="keuze"><input type="radio" name="ervaring" value="Een beetje ervaring"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-handschoen"/></svg>Een beetje</span></label>
+      <label class="keuze"><input type="radio" name="ervaring" value="Ervaren"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-trofee"/></svg>Ja, vaak</span></label>
+    </div></fieldset>
+    <fieldset class="veld"><legend>Wat wil je bereiken?</legend><div class="soorten">
+      <label class="keuze"><input type="radio" name="extra" value="Fitter worden" checked><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-hart"/></svg>Fitter worden</span></label>
+      <label class="keuze"><input type="radio" name="extra" value="Techniek leren"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pad"/></svg>Techniek leren</span></label>
+      <label class="keuze"><input type="radio" name="extra" value="Afvallen"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-weegschaal"/></svg>Afvallen</span></label>
+      <label class="keuze"><input type="radio" name="extra" value="Meer zelfvertrouwen"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg>Meer zelfvertrouwen</span></label>
+    </div></fieldset>
+    <p class="planner-account"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg><span><strong>Je account wordt meteen aangemaakt.</strong> Geen wachtwoord nodig: je logt in met een link in je mail.</span></p>
+    <p class="planner-melding" data-melding role="alert" hidden></p>
+    <div class="planner-knoppen"><button class="knop knop-groot" type="submit">Kies je training en moment <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button></div>
+    <p class="planner-inlog">Al een proefles gepland? <button type="button" class="tekstknop" data-inlogknop>Log in met je e-mailadres</button></p>
+    <div class="inlog" data-inlog hidden>
+      <div class="veld"><label for="pl-inlog">Het e-mailadres van je proefles</label><input id="pl-inlog" type="email" autocomplete="email" inputmode="email"></div>
+      <button class="knop knop-navy" type="button" data-inlogstuur>Stuur mij een inloglink</button>
+      <p class="planner-melding" data-inlogmelding role="status" hidden></p>
+    </div>
+  </form>
+
+  <form class="planner-stap" data-stap="2" novalidate hidden>
+    <h2>Wat wil je proberen?</h2>
+    <fieldset class="veld"><legend>Kies je training</legend><div class="soorten">
+      <label class="keuze"><input type="radio" name="les" value="prive" checked><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-persoon"/></svg><span>Privé <small>30 min · € 29,50</small></span></span></label>
+      <label class="keuze"><input type="radio" name="les" value="duo"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-duo"/></svg><span>Met z'n tweeën <small>30 min · € 45</small></span></span></label>
+      <label class="keuze"><input type="radio" name="les" value="groep"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg><span>Groepsles 14+ <small>gratis</small></span></span></label>
+      <label class="keuze"><input type="radio" name="les" value="kind"><span><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kind"/></svg><span>Kinderles t/m 13 <small>gratis</small></span></span></label>
+    </div></fieldset>
+    <fieldset class="veld"><legend>Kies een moment in de komende twee weken</legend><p class="les-uitleg" data-lesuitleg aria-live="polite"></p><div class="momenten" data-momenten></div></fieldset>
+    <p class="planner-melding" data-melding role="alert" hidden></p>
+    <div class="planner-knoppen"><button class="knop knop-lijn" type="button" data-terug="1"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl-l"/></svg> Terug</button><button class="knop knop-groot" type="submit">Controleer je proefles <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button></div>
+  </form>
+
+  <form class="planner-stap" data-stap="3" novalidate hidden>
+    <h2>Klopt alles?</h2>
+    <dl class="samenvatting" data-samenvatting></dl>
+    <label class="vink"><input type="checkbox" name="akkoord"><span>Ik ben fit genoeg om te sporten en meld blessures vooraf bij Roy</span></label>
+    <p class="planner-melding" data-melding role="alert" hidden></p>
+    <div class="planner-knoppen"><button class="knop knop-lijn" type="button" data-terug="2"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl-l"/></svg> Terug</button><button class="knop knop-groot" type="submit">Bevestig mijn proefles <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button></div>
+  </form>
+
+  <div class="planner-stap planner-klaar" data-stap="klaar" hidden>
+    <div class="toegang">
+      <div class="toegang-datum"><span data-k-weekdag>Dag</span><strong data-k-dagnr>00</strong><span data-k-maand>maand</span></div>
+      <div class="toegang-info">
+        <p class="toegang-label"><svg class="ikoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg> <span data-k-label>Je proefles staat vast</span></p>
+        <h2 data-k-titel>Tot bij Roy</h2>
+        <ul class="toegang-regels">
+          <li><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg><span data-k-tijd>Tijd</span></li>
+          <li><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg><span>De Koels, Vuren</span></li>
+          <li><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-persoon"/></svg><span data-k-wie>Voor jou</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="klaar-acties">
+      <button class="knop knop-navy" type="button" data-agenda><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Zet in mijn agenda</button>
+      <a class="knop knop-lijn" href="https://www.google.com/maps/search/?api=1&query=De%20Koels%2C%20Vuren" target="_blank" rel="noopener"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Route</a>
+      <button class="knop knop-lijn" type="button" data-verplaats><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-wissel"/></svg> Verplaats</button>
+      <button class="knop knop-lijn" type="button" data-annuleer><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-sluit"/></svg> Annuleer</button>
+    </div>
+    <div class="verplaats" data-verplaatspaneel hidden>
+      <h3>Kies een nieuw moment</h3>
+      <div class="momenten" data-momenten-verplaats></div>
+      <p class="verplaats-noot">Verplaatsen kan tot twee uur voor je training. Afmelden is kosteloos tot 24 uur vooraf.</p>
+    </div>
+    <p class="planner-melding goed" data-k-melding role="status" hidden></p>
+    <div class="klaar-blok"><h3>Dit neem je mee</h3><ul class="merklijst klein meenemen"><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-shirt"/></svg></span><span>Sportkleding</span></li><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-fles"/></svg></span><span>Water en een handdoek</span></li><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span><span>Kom tien minuten eerder</span></li><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pad"/></svg></span><span>Sparren hoeft niet</span></li></ul></div>
+    <div class="klaar-blok"><h3>Deze mails krijg je automatisch</h3><ol class="mails" data-mails></ol></div>
+    <div class="klaar-blok"><h3>Vraag aan Roy?</h3><div class="klaar-acties"><a class="knop knop-lijn" href="tel:+31624673673"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel 06-24673673</a><a class="knop knop-lijn" data-k-maillink href="mailto:info@royboxingclub.nl"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg> Mail Roy</a></div></div>
+  </div>
+  <p class="demo-noot"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg> Voorbeeld: deze planner verstuurt nog geen mails en bewaart je gegevens alleen op dit apparaat. De groepslessen staan op de echte tijden; de privé- en duomomenten zijn een voorbeeldindeling, want Roy werkt op afspraak.</p>
+</div>
+    <aside class="planner-zij" data-rev>
+      <div class="contact-kaart">
+        <h3>Zo gaat je proefles</h3>
+        <ul class="merklijst klein"><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-een"/></svg></span><span>Roy traint alleen met jou</span></li><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-hoofd"/></svg></span><span>Eerst een korte intake over je doel</span></li><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pad"/></svg></span><span>Op jouw niveau, zonder sparren</span></li><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-check"/></svg></span><span>Verbindt je tot niets</span></li></ul>
+        <hr style="border:0;border-top:1px solid var(--lijn-op-donker)">
+        <h3>Liever direct contact?</h3>
+        <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg></span><a href="tel:+31624673673">06-24673673</a></div>
+        <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-whatsapp"/></svg></span><a href="https://wa.me/31624673673?text=Hoi%20Roy%2C%20ik%20wil%20graag%20een%20proefles%20plannen." target="_blank" rel="noopener">WhatsApp Roy</a></div>
+        <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg></span><a href="mailto:info@royboxingclub.nl">info@royboxingclub.nl</a></div>
+        <div class="contact-regel"><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span><span>De Koels, Vuren</span></div>
+      </div>
+      <figure class="zij-review"><span class="sterren" aria-label="5 van 5 sterren">★★★★★</span><blockquote><p>"Twijfel je? Probeer het gewoon."</p></blockquote><figcaption>Tamara Bruggen</figcaption></figure>
     </aside>
   </div>
 </section>
@@ -192,5 +261,7 @@
 <div class="scroll-balk" aria-hidden="true"></div>
 <script src="js/motion.js" defer></script>
 <script src="js/main.js" defer></script>
+<script>window.PLANNER={"sleutel":"roy-proefles","club":"Roy Boxing Club","afzender":"Roy van Straten, Roy Boxing Club","knop":"Plan je proefles","knopMijn":"Mijn proefles","standaard":"prive","waarZin":"bij Roy Boxing Club aan de Koels in Vuren","meenemen":"sportkleding, een handdoek en water","vervolg":"Met een <strong>10-rittenkaart</strong> betaal je alleen als je traint, en je krijgt er een broekje, shirt, cap of bandages bij.","vervolgKnop":"Bekijk de tarieven","naAfloop":"Je proefles is geweest. Verder trainen? Bekijk de tarieven of bel Roy.","lessen":{"prive":{"naam":"Privé-intake van 30 minuten","mailnaam":"privé-intake","prijs":"€ 29,50","uitleg":"Privé train je één op één met Roy, op een doordeweekse avond of zaterdagochtend.","rooster":{"1":"19.00-19.30","2":"19.00-19.30","3":"19.00-19.30","5":"19.00-19.30","6":"10.00-10.30"}},"duo":{"naam":"Duo-intake van 30 minuten","mailnaam":"duo-intake","prijs":"€ 45 samen","uitleg":"Met z’n tweeën train je op dinsdag- of vrijdagavond, of op zaterdagochtend.","rooster":{"2":"19.30-20.00","5":"19.30-20.00","6":"10.30-11.00"}},"groep":{"naam":"Groepsles 14 jaar en ouder","mailnaam":"gratis proefles in de groepsles","prijs":"gratis proefles","uitleg":"De groepsles voor 14 jaar en ouder is op donderdag om 19.15 uur.","rooster":{"4":"19.15-20.15"}},"kind":{"naam":"Groepsles kinderen t/m 13 jaar","mailnaam":"gratis proefles in de kinderles","prijs":"gratis proefles","uitleg":"De groepsles voor kinderen t/m 13 jaar is op donderdag om 18.15 uur.","rooster":{"4":"18.15-19.15"}}}};</script>
+<script src="js/proefles.js" defer></script>
 </body>
 </html>

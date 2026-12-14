@@ -48,37 +48,6 @@
     });
   });
 
-  /* ---------- de balvlucht in de hero: van de tee naar de zoeker ---------- */
-  var hero = $('.hero'), lijnSvg = $('.vlucht-hero'), bal = $('.vlucht-bal'), heroZoeker = $('.hero-zoeker');
-  function tekenVlucht() {
-    if (!hero || !lijnSvg || !heroZoeker || window.innerWidth <= 1020) return null;
-    var hr = hero.getBoundingClientRect(), zr = heroZoeker.getBoundingClientRect();
-    var W = hr.width, H = hr.height;
-    var sx = Math.max(24, W * .04), sy = H - 30;
-    var ex = zr.left - hr.left + zr.width * .18, ey = zr.top - hr.top - 4;
-    var d = 'M' + sx + ' ' + sy + ' C ' + (sx + (ex - sx) * .22) + ' ' + (H * .04) + ', ' + (ex - (ex - sx) * .12) + ' ' + (H * .02) + ', ' + ex + ' ' + ey;
-    lijnSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    lijnSvg.setAttribute('preserveAspectRatio', 'none');
-    $('path', lijnSvg).setAttribute('d', d);
-    if (bal) bal.style.offsetPath = "path('" + d + "')";
-    return d;
-  }
-  if (hero && lijnSvg) {
-    tekenVlucht();
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(tekenVlucht, 150); });
-    if (bal && !kalm && 'offsetPath' in document.documentElement.style) {
-      var start = function () {
-        bal.classList.add('vliegt');
-        bal.addEventListener('animationend', function () {
-          var z = $('.zoeker', heroZoeker); if (z) z.classList.add('geland');
-          bal.style.opacity = '0';
-        }, { once: true });
-      };
-      var wacht = setInterval(function () { if (hero.classList.contains('in')) { clearInterval(wacht); start(); } }, 60);
-      setTimeout(function () { clearInterval(wacht); }, 3000);
-    }
-  }
-
   /* ---------- baankaart: hole kiezen ---------- */
   $$('[data-baan]').forEach(function (blok) {
     var pins = $$('[data-hole]', blok), kaarten = $$('[data-hole-kaart]', blok);

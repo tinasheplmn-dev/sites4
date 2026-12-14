@@ -1,12 +1,12 @@
 /* ==========================================================================
    Purple Gym: stille elegantie.
+   Letters: Tenor Sans voor koppen (schreefloos, zonder cursief), Manrope voor tekst.
    Concept: rust als luxe. De signatuur is de halo, de verlichte ronde spiegel
    uit de zaal: een dunne ring van lavendel naar roze licht, en boogvormige
    beeldkaders die de spiegels van de gym volgen.
    ========================================================================== */
 
-@font-face { font-family: 'Cormorant Garamond'; src: url('../assets/fonts/cormorant-garamond-500-normal.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Cormorant Garamond'; src: url('../assets/fonts/cormorant-garamond-500-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Tenor Sans'; src: url('../assets/fonts/tenor-sans-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Manrope'; src: url('../assets/fonts/manrope-400-700-normal.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
 
 :root {
@@ -29,12 +29,12 @@
   --halo: linear-gradient(135deg, #c9adf0 0%, #9f7bd6 38%, #eeb3cf 72%, #f6d2bd 100%);
 
   /* typografie */
-  --display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --display: 'Tenor Sans', 'Manrope', system-ui, sans-serif;
   --body: 'Manrope', system-ui, sans-serif;
-  --fs-hero: clamp(2.9rem, 6.4vw + .4rem, 6.6rem);
-  --fs-h1: clamp(2.5rem, 5vw + .3rem, 4.8rem);
-  --fs-h2: clamp(2.1rem, 3.6vw + .3rem, 3.6rem);
-  --fs-h3: clamp(1.45rem, 1.6vw + .6rem, 1.9rem);
+  --fs-hero: clamp(2.5rem, 5vw + .4rem, 5.2rem);
+  --fs-h1: clamp(2.2rem, 4vw + .3rem, 4rem);
+  --fs-h2: clamp(1.8rem, 2.6vw + .4rem, 2.9rem);
+  --fs-h3: clamp(1.25rem, 1vw + .7rem, 1.55rem);
   --fs-body: clamp(1rem, .35vw + .9rem, 1.1rem);
   --fs-klein: .95rem;
   --fs-label: .78rem;
@@ -77,11 +77,11 @@ input, select, textarea { font: inherit; color: inherit; }
 .skip:focus { top: 1rem; }
 
 /* ---------- typografie ---------- */
-h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -.005em; line-height: 1.02; color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.015em; line-height: 1.06; color: inherit; }
 h1 { font-size: var(--fs-h1); }
-h2 { font-size: var(--fs-h2); line-height: 1.04; }
-h3 { font-size: var(--fs-h3); line-height: 1.12; }
-h1 em, h2 em, h3 em { font-style: italic; color: var(--merk); }
+h2 { font-size: var(--fs-h2); line-height: 1.12; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; }
+h1 em, h2 em, h3 em { font-style: normal; color: var(--merk); }
 .donker h1 em, .donker h2 em, .donker h3 em, .hero h1 em, .spiegel h2 em, .pagina-kop h1 em, .review-uit em { color: var(--merk-licht); }
 p { max-width: 62ch; }
 .eyebrow {
@@ -173,7 +173,7 @@ p { max-width: 62ch; }
   .mobiel-menu.open { visibility: visible; opacity: 1; transform: none; transition: opacity .3s var(--vlot), transform .3s var(--vlot); }
   .mobiel-menu nav { display: grid; }
   .mobiel-menu nav a { font-family: var(--display); font-size: 2.2rem; line-height: 1.1; padding-block: .7rem; border-bottom: 1px solid var(--lijn); display: flex; justify-content: space-between; align-items: center; }
-  .mobiel-menu nav a[aria-current="page"] { color: var(--merk); font-style: italic; }
+  .mobiel-menu nav a[aria-current="page"] { color: var(--merk); }
   .mobiel-menu .menu-voet { display: grid; gap: .7rem; margin-top: 2rem; }
   .mobiel-menu .menu-voet .knop { width: 100%; min-height: 60px; }
 }
@@ -190,7 +190,7 @@ p { max-width: 62ch; }
 }
 .hero .wrap { padding-block: clamp(5.5rem, 9vw, 7.5rem) clamp(3rem, 5vw, 4.2rem); display: grid; gap: 1.6rem; position: relative; }
 .hero .eyebrow { color: #e7dcf5; }
-.hero h1 { font-size: var(--fs-hero); line-height: .96; max-width: 16ch; font-weight: 500; }
+.hero h1 { font-size: var(--fs-hero); line-height: 1.06; max-width: 16ch; font-weight: 400; }
 .hero h1 .regel { display: block; }
 .hero-bullets { display: grid; gap: .75rem; margin-top: .2rem; }
 .hero-bullets li { display: flex; align-items: center; gap: .9rem; font-size: clamp(1rem, .4vw + .92rem, 1.14rem); font-weight: 500; color: #f4effa; }
@@ -221,7 +221,7 @@ html.js .halo.adem { animation: adem 7s ease-in-out infinite alternate; }
   .hero { min-height: auto; }
   .hero .wrap { padding-block: 9rem 2.6rem; gap: 1.25rem; }
   .hero::before { background: linear-gradient(0deg, rgba(22, 16, 28, .94) 0%, rgba(22, 16, 28, .78) 48%, rgba(22, 16, 28, .35) 100%); }
-  .hero h1 { font-size: clamp(2.7rem, 11vw, 3.4rem); }
+  .hero h1 { font-size: clamp(2.3rem, 9.4vw, 2.9rem); }
   .hero .hero-beeld img { object-position: 78% 50%; }
   .knoppen .knop { width: 100%; min-height: 60px; }
 }
@@ -244,7 +244,7 @@ html.js .halo.adem { animation: adem 7s ease-in-out infinite alternate; }
 .paneel-beeld { aspect-ratio: 4 / 4.2; overflow: clip; border-radius: 999px 999px 0 0; margin: .7rem .7rem 0; position: relative; }
 .paneel-beeld img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--vlot); }
 .paneel:hover .paneel-beeld img { transform: scale(1.05); }
-.paneel-nr { position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; font-family: var(--display); font-style: italic; font-size: 1.15rem; width: 3.1rem; height: 3.1rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .94); color: var(--merk-diep); }
+.paneel-nr { position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; font-family: var(--display); font-size: 1.15rem; width: 3.1rem; height: 3.1rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .94); color: var(--merk-diep); }
 .paneel-tekst { padding: 1.5rem 1.6rem 1.9rem; display: grid; gap: .55rem; align-content: start; text-align: center; justify-items: center; }
 .paneel-label { font-size: var(--fs-label); letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--merk); display: inline-flex; align-items: center; gap: .45rem; }
 .paneel-tekst p { color: var(--dim); font-size: 1rem; }
@@ -274,14 +274,14 @@ html:not(.js) .spiegel-plak, html.klaar .spiegel-plak { position: relative; }
 .boogkader > img { border-radius: var(--boog); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: var(--schaduw-2); }
 .boogkader .halo { width: 112%; left: -6%; top: -5%; }
 .boogkader .zwevend { position: absolute; right: -1.2rem; bottom: 12%; background: #fff; border-radius: var(--radius); padding: 1.1rem 1.3rem; box-shadow: var(--schaduw-3); display: grid; gap: .2rem; max-width: 240px; }
-.boogkader .zwevend strong { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--merk-diep); font-weight: 600; }
+.boogkader .zwevend strong { font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--merk-diep); font-weight: 400; }
 .boogkader .zwevend span { font-size: 1rem; color: var(--dim); line-height: 1.4; }
 .stappen { display: grid; gap: 0; counter-reset: stap; }
 .stap { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 1.2rem; padding-block: 1.5rem; border-top: 1px solid var(--lijn); }
 .stap:last-child { border-bottom: 1px solid var(--lijn); }
-.stap-nr { width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-style: italic; font-size: 1.35rem; color: var(--merk-diep); position: relative; }
+.stap-nr { width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 1.35rem; color: var(--merk-diep); position: relative; }
 .stap-nr::before { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 1.5px; background: var(--halo); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-.stap h3 { font-size: clamp(1.4rem, 1.2vw + .9rem, 1.75rem); margin-bottom: .3rem; }
+.stap h3 { font-size: clamp(1.2rem, 1vw + .7rem, 1.45rem); margin-bottom: .3rem; }
 .stap p { color: var(--dim); font-size: 1rem; }
 .donker .stap { border-color: var(--lijn-donker); }
 .donker .stap-nr { color: #f3eaff; }
@@ -294,7 +294,7 @@ html:not(.js) .spiegel-plak, html.klaar .spiegel-plak { position: relative; }
 .tegel:hover img { transform: scale(1.045); }
 .tegel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(22, 16, 28, .88) 0%, rgba(22, 16, 28, .3) 48%, rgba(22, 16, 28, 0) 75%); }
 .tegel-tekst { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(1.1rem, 2vw, 1.6rem); display: grid; gap: .25rem; }
-.tegel-tekst h3 { font-size: clamp(1.35rem, 1.2vw + .9rem, 1.9rem); }
+.tegel-tekst h3 { font-size: clamp(1.2rem, 1vw + .7rem, 1.55rem); }
 .tegel-tekst p { font-size: 1rem; color: #efe8f6; max-width: 38ch; }
 .tegel.a { grid-column: span 7; grid-row: span 2; }
 .tegel.b { grid-column: span 5; grid-row: span 2; border-radius: 999px 999px var(--radius) var(--radius); }
@@ -304,7 +304,7 @@ html:not(.js) .spiegel-plak, html.klaar .spiegel-plak { position: relative; }
 .tegel.tekstvlak { background: var(--inkt); color: #fff; display: grid; align-content: end; padding: clamp(1.3rem, 2.4vw, 2rem); }
 .tegel.tekstvlak::after { display: none; }
 .tegel.tekstvlak .halo { width: 85%; right: -22%; top: -22%; opacity: .8; }
-.tegel.tekstvlak h3 { font-size: clamp(1.6rem, 1.4vw + 1rem, 2.2rem); }
+.tegel.tekstvlak h3 { font-size: clamp(1.35rem, 1.1vw + .8rem, 1.75rem); }
 .tegel.tekstvlak p { color: var(--dim-op-donker); font-size: 1rem; }
 @media (max-width: 860px) {
   .mozaiek { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; }
@@ -318,7 +318,7 @@ html:not(.js) .spiegel-plak, html.klaar .spiegel-plak { position: relative; }
 .reviews { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.95fr); gap: clamp(1rem, 2vw, 1.5rem); align-items: stretch; }
 .review-uit { background: var(--inkt); color: #f5f0fa; border-radius: var(--boog); padding: clamp(3.2rem, 5vw, 4.4rem) clamp(1.6rem, 3vw, 2.6rem) clamp(1.8rem, 3vw, 2.4rem); display: grid; align-content: space-between; gap: 2rem; position: relative; overflow: clip; isolation: isolate; text-align: center; }
 .review-uit .halo { width: 140%; left: -20%; top: -36%; opacity: .5; z-index: -1; }
-.review-uit blockquote { font-family: var(--display); font-size: clamp(1.6rem, 1.6vw + 1rem, 2.25rem); line-height: 1.18; font-style: italic; }
+.review-uit blockquote { font-family: var(--display); font-size: clamp(1.3rem, 1vw + .9rem, 1.7rem); line-height: 1.3; }
 .review-uit .aanhaling { font-family: var(--display); font-size: 5rem; line-height: .5; color: var(--merk-licht); display: block; margin-bottom: .6rem; }
 .review-uit .wie { color: var(--dim-op-donker); font-size: 1rem; }
 .review-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
@@ -350,9 +350,9 @@ html:not(.js) .spiegel-plak, html.klaar .spiegel-plak { position: relative; }
 .prijs.uitgelicht .prijs-binnen { background: var(--inkt); color: #f5f0fa; }
 .prijs-label { justify-self: start; font-size: var(--fs-label); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: .45rem .8rem; border-radius: 999px; background: #efe7f8; color: var(--merk-diep); }
 .prijs.uitgelicht .prijs-label { background: var(--merk-licht); color: var(--inkt); }
-.prijs h3 { font-size: clamp(1.7rem, 1.4vw + 1rem, 2.1rem); }
+.prijs h3 { font-size: clamp(1.45rem, 1.1vw + .9rem, 1.75rem); }
 .bedrag { display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; }
-.bedrag strong { font-family: var(--display); font-size: clamp(3rem, 3vw + 1.6rem, 4rem); font-weight: 600; line-height: .9; }
+.bedrag strong { font-family: var(--display); font-size: clamp(3rem, 3vw + 1.6rem, 4rem); font-weight: 400; line-height: .9; }
 .bedrag span { color: var(--dim); font-size: 1rem; }
 .prijs.uitgelicht .bedrag span, .prijs.uitgelicht .prijs-lijst li { color: var(--dim-op-donker); }
 .prijs-lijst { display: grid; gap: .65rem; }
@@ -378,7 +378,7 @@ html:not(.js) .spiegel-plak, html.klaar .spiegel-plak { position: relative; }
 .slot { position: relative; overflow: clip; isolation: isolate; text-align: center; }
 .slot .halo { width: clamp(420px, 60vw, 860px); left: 50%; top: 50%; translate: -50% -50%; opacity: .55; z-index: -1; }
 .slot .wrap { display: grid; justify-items: center; gap: 1.4rem; }
-.slot h2 { font-size: clamp(2.5rem, 5vw, 4.8rem); max-width: 14ch; }
+.slot h2 { font-size: clamp(2.1rem, 3.8vw, 3.8rem); max-width: 14ch; }
 .slot p { color: var(--dim-op-donker); }
 .slot .knoppen { justify-content: center; }
 
@@ -409,7 +409,7 @@ html:not(.js) .spiegel-plak, html.klaar .spiegel-plak { position: relative; }
 .bevestiging .merkteken .ikoon { width: 28px; height: 28px; }
 .info-blok { display: grid; gap: 1.6rem; }
 .info-kaart { background: #fff; border: 1px solid var(--lijn); border-radius: var(--radius); padding: 1.5rem 1.6rem; display: grid; gap: .8rem; }
-.info-kaart h3 { font-size: 1.55rem; }
+.info-kaart h3 { font-size: 1.35rem; }
 .tijden { display: grid; gap: .35rem; }
 .tijden div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--lijn); padding-block: .4rem; font-size: 1rem; }
 .tijden div:last-child { border-bottom: 0; }
@@ -441,7 +441,7 @@ html:not(.js) .spiegel-plak, html.klaar .spiegel-plak { position: relative; }
 /* ---------- loper ---------- */
 .loper { overflow: clip; border-block: 1px solid var(--lijn); padding-block: 1.3rem; background: var(--papier); }
 .loper-band { display: flex; gap: 3rem; width: max-content; animation: loop 42s linear infinite; }
-.loper-band span { font-family: var(--display); font-style: italic; font-size: clamp(1.5rem, 2vw + .8rem, 2.3rem); white-space: nowrap; display: inline-flex; align-items: center; gap: 3rem; color: var(--inkt); }
+.loper-band span { font-family: var(--display); font-size: clamp(1.5rem, 2vw + .8rem, 2.3rem); white-space: nowrap; display: inline-flex; align-items: center; gap: 3rem; color: var(--inkt); }
 .loper-band span::after { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--merk); }
 .loper:hover .loper-band { animation-play-state: paused; }
 @keyframes loop { to { transform: translateX(-50%); } }
@@ -518,13 +518,13 @@ html.js:not(.klaar) .route-baan:not(.in)::before { transform: scaleX(0); }
 .halte-ring .ikoon { width: 32px; height: 32px; stroke-width: 1.4; }
 .halte:hover .halte-ring { transform: translateY(-4px); }
 .halte-nr { font-size: var(--fs-label); letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--merk-licht); }
-.halte h3 { color: #fff; font-size: clamp(1.5rem, 1.2vw + 1rem, 1.9rem); white-space: nowrap; }
+.halte h3 { color: #fff; font-size: clamp(1.25rem, 1vw + .8rem, 1.5rem); white-space: nowrap; }
 .halte p { color: var(--dim-op-donker); font-size: 1rem; max-width: 24ch; }
 .bon { margin: clamp(3rem, 6vw, 4.5rem) auto 0; max-width: 980px; border-radius: 999px; padding: 1.5px; background: var(--halo); display: grid; }
 .bon > * { position: relative; }
 .bon { grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: 1.1rem 1.1rem 1.1rem 2.4rem; background: linear-gradient(var(--inkt-2), var(--inkt-2)) padding-box, var(--halo) border-box; border: 1.5px solid transparent; }
 .bon-bedrag { display: flex; align-items: baseline; gap: .7rem; }
-.bon-bedrag strong { font-family: var(--display); font-size: clamp(3rem, 4vw, 4rem); line-height: .9; font-weight: 600; color: #fff; }
+.bon-bedrag strong { font-family: var(--display); font-size: clamp(3rem, 4vw, 4rem); line-height: .9; font-weight: 400; color: #fff; }
 .bon-bedrag span { color: var(--dim-op-donker); font-size: 1rem; max-width: 12ch; line-height: 1.3; }
 .bon-lijst { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
 .bon-lijst li { display: inline-flex; align-items: center; gap: .5rem; color: #f3eaff; font-size: 1rem; font-weight: 500; }
@@ -545,6 +545,6 @@ html.js:not(.klaar) .route-baan:not(.in)::before { transform: scaleX(0); }
 
 /* ---------- koppen op één regel: kleinere maat in tweekoloms-secties ---------- */
 .slot h2 { max-width: none; }
-.duo h2, .team h2, .werk h2, .contact-raster h2 { font-size: clamp(2rem, 2.3vw + .5rem, 2.9rem); }
+.duo h2, .team h2, .werk h2, .contact-raster h2 { font-size: clamp(1.7rem, 1.9vw + .5rem, 2.4rem); }
 .team { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
 @media (min-width: 1021px) { .kop-blok h2, .duo h2, .team h2, .werk h2, .slot h2 { white-space: nowrap; } }

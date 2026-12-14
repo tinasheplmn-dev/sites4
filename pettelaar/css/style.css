@@ -181,18 +181,6 @@ a.chip:hover { border-color: var(--cta); }
 .hero-scroll .ico { width: 26px; height: 26px; }
 @keyframes stuiter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
-/* de balvlucht: de signatuur. Tekent zich in de hero en landt op de zoeker. */
-.vlucht { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
-.vlucht path { fill: none; stroke: var(--cta); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: .006 .014; vector-effect: non-scaling-stroke; }
-.vlucht-hero path { stroke-dasharray: 0 0; stroke-dashoffset: 0; }
-html.js:not(.klaar) .hero:not(.in) .vlucht-lijn { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-.hero.in .vlucht-lijn { stroke-dasharray: 1 1; animation: vlucht-teken 1.9s .5s cubic-bezier(.45, .05, .25, 1) both; }
-@keyframes vlucht-teken { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.vlucht-bal { position: absolute; left: 0; top: 0; z-index: 2; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 40%, #e8e6dc 70%, #cfccbe); box-shadow: 0 0 0 4px rgba(255, 212, 68, .25), 0 6px 14px rgba(0, 0, 0, .35); pointer-events: none; opacity: 0; offset-rotate: 0deg; }
-.vlucht-bal.vliegt { opacity: 1; animation: bal-vlucht 1.9s .5s cubic-bezier(.45, .05, .25, 1) both; }
-@keyframes bal-vlucht { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-.vlucht-kop path { stroke: rgba(255, 212, 68, .55); }
-
 /* ---------- de starttijdzoeker ---------- */
 .zoeker { background: var(--wit); color: var(--tekst); border-radius: var(--radius-groot); padding: clamp(1.25rem, 2.4vw, 1.9rem); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .5); position: relative; }
 .zoeker::before { content: ""; position: absolute; inset: -2px; border-radius: calc(var(--radius-groot) + 2px); background: linear-gradient(135deg, var(--cta), rgba(255, 212, 68, 0) 35%, rgba(0, 74, 147, 0) 65%, var(--merk)); z-index: -1; }
@@ -433,7 +421,6 @@ html:not(.js) .hole-nav { display: none; }
 .pagina-kop h1 { font-size: var(--fs-h1); max-width: 16ch; letter-spacing: -.025em; line-height: .98; }
 .kop-lead { font-size: 1.16rem; color: #e6ecf4; margin-top: 1.1rem; max-width: 46ch; }
 .pagina-kop .knop { min-height: 64px; padding: 1rem 2.1rem; font-size: 1.08rem; }
-.pagina-kop .vlucht { top: auto; height: 60%; }
 
 .baaninfo-grid, .regels-grid, .kennis-grid, .praktisch-grid, .ci-grid, .bc-grid, .tg-grid, .aanmeld-grid, .status-grid, .ver-grid, .tarieven-grid, .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .baaninfo-grid h2, .regels-grid h2, .kennis-grid h2, .praktisch-grid h2, .ci-grid h2, .bc-grid h2, .tg-grid h2, .aanmeld-grid h2, .status-grid h2, .ver-grid h2, .tarieven-grid h2 { margin-bottom: 1rem; }
@@ -654,7 +641,6 @@ html:not(.js) .hole-nav { display: none; }
   .hero-inhoud { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .hero { align-items: flex-start; }
   .hero-zoeker { max-width: 560px; }
-  .vlucht-hero, .vlucht-bal { display: none; }
   .baankaart-blok { grid-template-columns: minmax(0, 1fr); }
   .route-raster, .pros, .cursus-raster, .kaartjes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -698,7 +684,7 @@ html:not(.js) .hole-nav { display: none; }
   .topbalk-extra { display: none; }
   .header { top: 42px; }
   .hero { padding-top: calc(42px + 96px); min-height: auto; }
-  .hero h1 { font-size: clamp(2.35rem, 10.5vw, 3rem); }
+  .hero h1 { font-size: clamp(1.9rem, 8.3vw, 2.7rem); }
   .hero-lijst li { font-size: 1rem; }
   .hero-chips .chip { font-size: .95rem; }
   .hero-scroll { display: none; }
@@ -727,13 +713,8 @@ html:not(.js) .hole-nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll, .loper-spoor, .sgw-glow span { animation: none; }
-  .vlucht-bal { display: none; }
-  .hero.in .vlucht-lijn { animation: none; stroke-dashoffset: 0; }
 }
 
-/* landing van de bal op de zoeker */
-.zoeker.geland::after { content: ""; position: absolute; left: 18%; top: -4px; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid var(--cta); animation: landing .9s var(--vlot) forwards; pointer-events: none; }
-@keyframes landing { from { transform: scale(.4); opacity: 1; } to { transform: scale(5); opacity: 0; } }
 .baankaart-vlucht path { opacity: 0; transition: opacity .3s; }
 
 .hero-knoppen { margin-top: 1.6rem; }

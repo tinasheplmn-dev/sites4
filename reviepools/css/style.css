@@ -522,6 +522,25 @@ details.meer p { margin-top: .2rem; }
   .waterlijn svg, .lichtnet::before, .lichtnet::after, .wa-knop::after { animation: none; }
 }
 
+/* ---------- techniek op de pallet: productfoto's heel in beeld, staand op het hout ---------- */
+.usp-beeld.product { background: #fff; }
+.usp-beeld.product img { object-fit: contain; padding: 1rem 1.2rem 1.6rem; }
+.palletbord { position: relative; display: grid; gap: 1.1rem; justify-items: center; }
+.palletbord-label { font-size: var(--fs-label); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--goud-licht); line-height: 1.2; }
+.pallet-tegels { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.7rem, 1.4vw, 1.1rem); padding-inline: clamp(.6rem, 2vw, 1.6rem); }
+.ptegel { position: relative; aspect-ratio: 1 / 1; border-radius: 20px; background: #fff; overflow: hidden; box-shadow: var(--schaduw-2); transition: transform .3s var(--vlot); }
+.ptegel:hover { transform: translateY(-4px); }
+.ptegel::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: var(--rand-goud); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 1; }
+.ptegel img { width: 100%; height: 100%; object-fit: contain; padding: 1.1rem 1.1rem 3.2rem; }
+.ptegel figcaption { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 38px; padding: .35rem .8rem; border-radius: 999px; background: var(--merk); color: #fff; font-weight: 550; font-size: .95rem; }
+.ptegel figcaption .ic { width: 17px; height: 17px; color: var(--goud-licht); }
+.ptegel.keuze { background: rgba(11, 21, 51, .55); display: grid; place-content: center; justify-items: center; gap: .35rem; text-align: center; color: #fff; box-shadow: none; }
+.ptegel.keuze .ic { width: 40px; height: 40px; color: var(--goud-licht); stroke-width: 1.3; margin-bottom: .3rem; }
+.ptegel.keuze b { font-family: var(--display); font-size: 1.35rem; font-weight: 500; }
+.ptegel.keuze span { color: var(--dim-op-donker); font-size: .98rem; }
+.pallet-hout { width: 100%; height: 38px; fill: #c9a24a; opacity: .9; }
+@media (max-width: 640px) { .ptegel figcaption { font-size: .85rem; padding-inline: .5rem; } .ptegel img { padding: .7rem .7rem 2.9rem; } .ptegel.keuze b { font-size: 1.1rem; } }
+
 
 /* ==========================================================================
    motion.css: de motion- en dieptelaag voor elke site.

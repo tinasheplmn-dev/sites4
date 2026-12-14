@@ -171,11 +171,6 @@ body.menu-open { overflow: hidden; }
 .feitenrij { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .7rem; }
 .chip { display: inline-flex; align-items: center; gap: .55rem; padding: .62rem 1.05rem; border-radius: 999px; background: rgba(12, 18, 19, .62); border: 1px solid rgba(238, 242, 241, .25); font-size: 1rem; color: var(--papier); backdrop-filter: blur(6px); font-weight: 500; }
 .chip .ikoon { color: var(--accent); }
-/* de schuifstreep in de hero: een teal lijn die bij het openen over het beeld schuift */
-.hero-streep { position: absolute; top: 0; bottom: 0; left: var(--x, 38%); width: 3px; background: var(--accent); z-index: 0; opacity: .9; box-shadow: 0 0 24px rgba(93, 197, 201, .6); transform: translateX(-50%); transition: left 2.4s var(--vlot); }
-.hero-streep::before { content: "VOOR"; position: absolute; top: 24%; right: 14px; font-family: var(--display); font-weight: 800; font-size: .8rem; letter-spacing: .3em; color: var(--accent); }
-.hero-streep::after { content: "NA"; position: absolute; top: 24%; left: 14px; font-family: var(--display); font-weight: 800; font-size: .8rem; letter-spacing: .3em; color: var(--accent); }
-.hero.in .hero-streep { left: 62%; }
 .hero .hero-beeld img { animation: hero-zoom 10s var(--vlot) both; }
 @keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 
@@ -294,7 +289,7 @@ body.menu-open { overflow: hidden; }
 .stap p { margin-top: .3rem; color: var(--dim-op-donker); }
 .sectie.licht .stap p { color: var(--dim); }
 .telefoon { position: relative; max-width: 360px; margin-inline: auto; width: 100%; }
-.telefoon .scherm { border-radius: 36px; overflow: hidden; border: 8px solid var(--inkt-3); background: var(--inkt-3); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(93, 197, 201, .25); aspect-ratio: 9 / 16; }
+.telefoon .scherm { border-radius: 20px; overflow: hidden; background: var(--inkt-3); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(93, 197, 201, .25); aspect-ratio: 9 / 16; }
 .telefoon .scherm img, .telefoon .scherm video { width: 100%; height: 100%; object-fit: cover; }
 .telefoon .badge { position: absolute; left: -1.2rem; bottom: 2.4rem; background: var(--accent); color: var(--inkt); padding: .9rem 1.2rem; border-radius: 8px; font-family: var(--display); font-weight: 900; font-size: 1.35rem; line-height: 1; text-transform: uppercase; box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .7); }
 .telefoon .badge small { display: block; font-family: var(--body); font-weight: 600; font-size: .72rem; text-transform: none; letter-spacing: 0; margin-top: .2rem; }
@@ -475,7 +470,6 @@ body.menu-open { overflow: hidden; }
   .hero-beeld video { display: block; }
   .hero-beeld img.alleen-desktop { display: none; }
   .hero-beeld::after { background: linear-gradient(0deg, rgba(12, 18, 19, .96) 0%, rgba(12, 18, 19, .45) 50%, rgba(12, 18, 19, .35) 100%); }
-  .hero-streep { display: none; }
   .kaartjes, .trajecten, .transformaties.rij-carrousel { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; padding-bottom: .5rem; }
   .kaartjes::-webkit-scrollbar, .trajecten::-webkit-scrollbar, .transformaties.rij-carrousel::-webkit-scrollbar { display: none; }
   .kaartjes > *, .trajecten > *, .transformaties.rij-carrousel > * { flex: 0 0 82%; scroll-snap-align: start; }
@@ -514,6 +508,5 @@ body.menu-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero .hero-beeld img { animation: none; }
-  .hero-streep { transition: none; }
   .wa-knop::before { animation: none; }
 }

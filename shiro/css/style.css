@@ -734,3 +734,137 @@ a.menukaart:hover { transform: translateY(-4px); box-shadow: var(--schaduw-2); }
 .faq-lijst details a { color: var(--merk); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1020px) { .contact-opzet { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .faq-opzet { grid-template-columns: 1fr; } .faq-opzet .sectiekop { position: static; } }
+
+/* ==========================================================================
+   Ronde december 2026: full-bleed hero, zegel-iconen, de byobu-sectie
+   ========================================================================== */
+
+/* extra kanji (器 語 酒 星 評 昔 本 食) in dezelfde Shippori-snede */
+@font-face {
+  font-family: 'Shippori Kanji'; font-weight: 700; font-display: swap;
+  src: url('../assets/fonts/shippori-700-kanji-extra.woff2') format('woff2');
+  unicode-range: U+5668, U+6614, U+661f, U+672c, U+8a55, U+8a9e, U+9152, U+98df;
+}
+
+/* ---- hero, full bleed: één gang in het donker, de tekst links in washi-wit ---- */
+.hero-vol {
+  isolation: isolate; background: #0b0a08; color: var(--papier);
+  min-height: clamp(620px, calc(100svh - 132px), 920px);
+  display: grid; align-items: center;
+}
+.hero-vol .hero-foto { position: absolute; inset: 0; z-index: -2; }
+.hero-vol .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 74% 60%; }
+.hero-vol::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(11, 10, 8, .9) 0%, rgba(11, 10, 8, .55) 34%, rgba(11, 10, 8, 0) 58%),
+    linear-gradient(180deg, rgba(11, 10, 8, .45) 0%, rgba(11, 10, 8, 0) 24%, rgba(11, 10, 8, 0) 74%, rgba(11, 10, 8, .6) 100%);
+}
+.hero-vol .wrap { display: block; padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+.hero-vol .hero-tekst { max-width: 660px; }
+.hero-vol .eyebrow { color: #e0cd97; }
+.hero-vol h1 {
+  color: #fff; font-size: clamp(2.9rem, 5.4vw + .4rem, 5.6rem); line-height: 1.04;
+  margin: .8rem 0 1.6rem; text-shadow: 0 2px 34px rgba(0, 0, 0, .5);
+}
+.hero-vol h1 .regel { display: block; white-space: nowrap; }
+.hero-vol .hero-punten { gap: .75rem; margin-bottom: 1.9rem; color: #fff; font-size: 1.06rem; }
+.hero-vol .hero-punten li { gap: .85rem; }
+.hero-vol .hero-knoppen { margin-bottom: 1.6rem; }
+.hero-vol .knop { min-height: 60px; padding-inline: 1.9rem; }
+.hero-vol .knop-vol { background: var(--papier); color: var(--merk); }
+.hero-vol .knop-vol:hover { background: #fff; }
+.hero-vol .knop-lijn { border-color: rgba(245, 246, 242, .8); color: var(--papier); background: rgba(11, 10, 8, .3); backdrop-filter: blur(6px); }
+.hero-vol .knop-lijn:hover { background: var(--papier); color: var(--merk); }
+.hero-vol .hero-bewijs { color: var(--dim-op-donker); }
+.hero-vol .hero-bewijs .ster { color: #e3c77c; }
+.hero-vol .open-chip .stip { background: #59c486; }
+.hero-vol .open-chip .stip.dicht { background: #e58a7c; }
+/* rechts onderin: het stempel en de verticale regel 会席料理 (kaiseki-keuken) */
+.hero-kolom {
+  position: absolute; right: max(1.25rem, calc((100vw - 1240px) / 2 * .45)); top: clamp(1.6rem, 4vw, 2.6rem);
+  display: grid; justify-items: center; gap: 1.1rem;
+}
+.hero-kolom .hanko { width: 2.6rem; height: 2.6rem; font-size: 1.3rem; }
+.hero-vol .hero-tategaki { position: static; display: block; color: rgba(245, 246, 242, .72); font-size: 1.1rem; letter-spacing: .55em; }
+@media (max-width: 1020px) {
+  .hero-kolom { display: none; }
+  .hero-vol::before { background:
+    linear-gradient(90deg, rgba(11, 10, 8, .92) 0%, rgba(11, 10, 8, .7) 52%, rgba(11, 10, 8, .25) 100%),
+    linear-gradient(180deg, rgba(11, 10, 8, 0) 60%, rgba(11, 10, 8, .6) 100%); }
+}
+@media (max-width: 760px) {
+  .hero-vol { min-height: 0; display: block; }
+  .hero-vol .hero-foto { inset: 0 0 auto 0; height: 100vw; }
+  .hero-vol .hero-foto img { object-position: 50% 40%; }
+  .hero-vol::before { background: linear-gradient(180deg, rgba(11, 10, 8, .2) 0, rgba(11, 10, 8, 0) 30vw, rgba(11, 10, 8, .78) 74vw, #0b0a08 100vw); }
+  .hero-vol .wrap { padding-block: 70vw 2.6rem; }
+  .hero-vol h1 { font-size: min(11.4vw, 3.3rem); }
+  .hero-vol .hero-knoppen .knop { width: 100%; }
+}
+
+/* ---- zegel-icoon: het hanko-stempel als opsommingsteken, met een eigen getekend icoon ---- */
+.zegel-ikoon {
+  flex: none; width: 2.15rem; height: 2.15rem; display: grid; place-items: center;
+  background: var(--hanko); color: #fff; border-radius: var(--radius); rotate: -3deg;
+  box-shadow: 0 2px 8px rgba(158, 59, 46, .35), inset 0 0 0 1.5px rgba(255, 255, 255, .22);
+}
+li:nth-child(even) > .zegel-ikoon { rotate: 2.5deg; }
+.zegel-ikoon > .ikoon.ikoon { width: 1.2rem; height: 1.2rem; color: #fff; stroke-width: 1.7; translate: 0 0; margin: 0; }
+.bevestiging .volgende li { align-items: center; }
+
+/* ---- "Elke gang vertelt het seizoen": een byobu, het Japanse kamerscherm ----
+   Vier staande panelen, om en om een fractie verspringend zoals een gevouwen scherm.
+   Elk paneel draagt één principe van kaiseki, met het kanji als stempel. */
+.seizoen-kop {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(1.4rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(2rem, 4.5vw, 3.4rem);
+}
+.seizoen-kop h2 { font-size: clamp(2.1rem, 4.8vw, 4rem); line-height: 1.08; text-wrap: balance; }
+.seizoen-kop > p { color: var(--dim-op-donker); max-width: 46ch; font-size: 1.08rem; }
+.byobu { display: flex; height: clamp(500px, 64vh, 660px); padding-bottom: 24px; }
+.paneel {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(205, 178, 106, .42); background: var(--merk-diep);
+  transition: flex-grow .8s var(--vlot), translate .8s var(--vlot);
+}
+.paneel + .paneel { margin-left: -1px; }
+.paneel:nth-child(even) { translate: 0 24px; }
+.paneel:focus-visible { outline: 2px solid #ecd9a0; outline-offset: -4px; }
+.paneel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--vlot), filter .7s ease; }
+.paneel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 20, 16, .6) 0%, rgba(14, 20, 16, 0) 28%, rgba(14, 20, 16, 0) 42%, rgba(14, 20, 16, .94) 100%);
+}
+.paneel-kop { position: absolute; z-index: 2; top: 1.2rem; left: 1.2rem; right: 1rem; display: flex; align-items: center; gap: .85rem; }
+.paneel-kop .hanko { width: 2.9rem; height: 2.9rem; font-size: 1.45rem; }
+.paneel-lezing { display: grid; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--papier); line-height: 1.35; white-space: nowrap; }
+.paneel-lezing i { font-style: normal; font-family: var(--display); font-weight: 500; font-size: 1.1rem; letter-spacing: .03em; text-transform: none; color: #ecd9a0; }
+.paneel-tekst { position: absolute; z-index: 2; left: 1.3rem; right: 1.3rem; bottom: 1.4rem; display: grid; gap: .55rem; }
+.paneel h3 { font-family: var(--display); font-size: clamp(1.2rem, 1.75vw, 1.65rem); line-height: 1.22; color: #fff; text-wrap: balance; }
+.paneel p { color: var(--dim-op-donker); font-size: var(--fs-klein); line-height: 1.55; max-width: 40ch; }
+@media (min-width: 861px) {
+  /* met script: het aangewezen paneel schuift open, de rest wacht gedimd */
+  html.js .paneel.actief { flex-grow: 2.4; }
+  html.js .paneel:not(.actief) img { filter: saturate(.6) brightness(.62); }
+  html.js .paneel.actief img { scale: 1.03; }
+  html.js .paneel p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--vlot), opacity .4s ease; }
+  html.js .paneel.actief p { max-height: 9em; opacity: 1; transition-delay: .15s; }
+  html.js .paneel:not(.actief) .paneel-lezing { opacity: 0; }
+  .paneel-lezing { transition: opacity .4s ease; }
+}
+.seizoen .keurmerken { margin-top: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 860px) {
+  .seizoen-kop { grid-template-columns: 1fr; align-items: start; }
+  .byobu {
+    height: 470px; padding-bottom: .6rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); gap: .7rem;
+  }
+  .byobu::-webkit-scrollbar { display: none; }
+  .paneel { flex: 0 0 78%; scroll-snap-align: center; }
+  .paneel + .paneel { margin-left: 0; }
+  .paneel:nth-child(even) { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paneel, .paneel img, .paneel p { transition: none !important; }
+}

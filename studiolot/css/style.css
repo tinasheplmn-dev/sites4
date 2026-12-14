@@ -577,6 +577,7 @@ html.js .met-boog[data-hero].in [data-hero-beeld] { animation: boog-foto 3.4s va
 .sub-hero .wrap { padding-block: 7rem 3.6rem; display: grid; gap: 1.1rem; }
 .sub-hero h1 { font-size: var(--fs-h1); color: #fff8ee; line-height: .98; }
 .sub-hero h1 em { color: var(--tweede); }
+.sub-hero h1.een-regel { font-size: min(var(--fs-h1), 5.3vw); white-space: nowrap; }
 .sub-hero .label { color: var(--tweede); }
 .sub-hero .onder { font-size: 1.14rem; max-width: 46ch; font-weight: 600; }
 .kruimels { font-size: .92rem; font-weight: 600; display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -864,6 +865,7 @@ html.js:not(.klaar) [data-rev]:not(.in) .geen::after { scale: 0 1; }
 @media (max-width: 860px) {
   .hoofdmenu { display: none; }
   .menu-knop { display: grid; }
+  .sub-hero h1.een-regel { font-size: clamp(2.1rem, 9.2vw, 3.4rem); white-space: normal; text-wrap: balance; }
   .kopbalk .wrap { min-height: 72px; }
   .logo img { width: 62px; }
   .topbalk .tb-zin { display: none; }

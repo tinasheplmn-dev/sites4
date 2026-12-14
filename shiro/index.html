@@ -9,6 +9,8 @@
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/shippori-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/zenkaku-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-kaiseki-1400.webp" as="image" fetchpriority="high" media="(min-width: 761px)">
+  <link rel="preload" href="assets/img/hero-kaiseki-mobiel.webp" as="image" fetchpriority="high" media="(max-width: 760px)">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/motion.css">
   <meta property="og:title" content="Japans Restaurant Shiro | Kaiseki in Den Bosch">
@@ -88,15 +90,19 @@
 
 <main id="inhoud">
 
-  <section class="hero" data-hero aria-label="Welkom bij Shiro">
+  <section class="hero hero-vol" data-hero aria-label="Welkom bij Shiro">
+    <picture class="hero-foto">
+      <source media="(max-width: 760px)" srcset="assets/img/hero-kaiseki-mobiel.webp" width="1000" height="1150">
+      <img src="assets/img/hero-kaiseki-1400.webp" srcset="assets/img/hero-kaiseki-1400.webp 1400w, assets/img/hero-kaiseki.webp 2400w" sizes="100vw" alt="Een kaiseki-gang in een houten doosje op dennennaalden, opgediend op een gelakt dienblad" width="2400" height="1350" fetchpriority="high" data-hero-beeld>
+    </picture>
     <div class="wrap">
-      <div>
-        <p class="eyebrow" data-hero-item>Kaiseki &middot; midden in Den Bosch</p>
-        <h1 data-hero-item>Een avond in <span class="penseel">Japan<svg viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22 C 60 12, 150 8, 200 14 S 300 20, 314 15"/></svg></span></h1>
+      <div class="hero-tekst">
+        <p class="eyebrow" data-hero-item>Japanse haute cuisine sinds 1989 &middot; Den Bosch</p>
+        <h1 data-hero-item><span class="regel">Japan,</span> <span class="regel">gang voor gang</span></h1>
         <ul class="hero-punten" data-hero-item>
-          <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>5 of 6 gangen kaiseki vanaf 62 euro</li>
-          <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Elke gang vers bereid en toegelicht</li>
-          <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Vegetarisch of vegan? Vooraf geregeld</li>
+          <li><span class="zegel-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kom"/></svg></span>5 of 6 gangen kaiseki vanaf 62 euro</li>
+          <li><span class="zegel-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-mes"/></svg></span>Elke gang vers bereid en toegelicht</li>
+          <li><span class="zegel-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-ginkgo"/></svg></span>Vegetarisch of vegan? Vooraf geregeld</li>
         </ul>
         <div class="hero-knoppen" data-hero-item>
           <a class="knop knop-vol" href="reserveren.html">Reserveer een tafel <span class="pijl" aria-hidden="true">→</span></a>
@@ -108,13 +114,8 @@
           <span class="open-chip" data-openstatus><span class="stip" aria-hidden="true"></span><span data-opentekst>Di t/m za vanaf 18.00 uur</span></span>
         </p>
       </div>
-      <div class="hero-beeld" data-hero-item>
-        <figure class="diepte">
-          <img src="assets/img/stock-hero-sashimi.webp" alt="Verse sashimi van tonijn, zalm en witvis, opgediend op ijs met shiso en limoen" width="1400" height="1000" fetchpriority="high">
-        </figure>
-        <span class="hero-tategaki" aria-hidden="true">白</span>
-      </div>
     </div>
+    <div class="hero-kolom" aria-hidden="true"><span class="hanko">白</span><span class="hero-tategaki">会席料理</span></div>
   </section>
 
   <section class="bewijs-strook" aria-label="Waarom gasten voor Shiro kiezen">
@@ -213,43 +214,43 @@
     </div>
   </section>
 
-  <section class="sectie donker" id="verhaal" aria-label="De kaiseki-keuken van Shiro">
+  <section class="sectie donker seizoen" id="verhaal" aria-label="De kaiseki-keuken van Shiro">
     <span class="tategaki" aria-hidden="true">会席料理</span>
-    <div class="wrap twee-kolommen">
-      <div data-rev>
-        <p class="eyebrow">Kaiseki, de kunst van smaak</p>
-        <h2>Elke gang vertelt het seizoen</h2>
-        <p style="margin-top:.8rem">Kaiseki is de Japanse haute cuisine: een reeks kleine gerechten die samen een avond vormen. Shiro kookt zo sinds 1989, op een sfeervolle verdieping van een oud pand in de Uilenburg.</p>
-        <ul class="verhaal-punten" data-rev data-stagger>
-          <li>
-            <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg>
-            <div><strong>Het seizoen bepaalt de kaart</strong><span>Verse, seizoensgebonden ingrediënten; het maandmenu wisselt daarom elke maand.</span></div>
-          </li>
-          <li>
-            <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-schotel"/></svg>
-            <div><strong>Elk bord is gekozen bij het gerecht</strong><span>Gerechten komen op servies dat het seizoensthema versterkt, tot eetbare garnituren aan toe.</span></div>
-          </li>
-          <li>
-            <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-stokjes"/></svg>
-            <div><strong>Je krijgt uitleg bij elke gang</strong><span>De gastvrouw, in traditionele kimono, vertelt wat je eet en waarom het zo geserveerd wordt.</span></div>
-          </li>
-          <li>
-            <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-sake"/></svg>
-            <div><strong>Sake-advies per menu</strong><span>Een ruim sake-aanbod, met advies dat past bij de gangen op je tafel.</span></div>
-          </li>
-        </ul>
-        <ul class="keurmerken" aria-label="Erkenningen">
-          <li><span class="zegel" aria-hidden="true">星</span><div><strong>Michelin Gids</strong><small>35 jaar, ook in 2025</small></div></li>
-          <li><span class="zegel" aria-hidden="true">会</span><div><strong>JRO-lid</strong><small>Japanese Restaurant Organization</small></div></li>
-          <li><span class="zegel" aria-hidden="true">食</span><div><strong>Washoku</strong><small>UNESCO-erfgoed</small></div></li>
-        </ul>
+    <div class="wrap">
+      <div class="seizoen-kop" data-rev>
+        <div>
+          <p class="eyebrow">Kaiseki, de kunst van smaak</p>
+          <h2>Elke gang vertelt het seizoen</h2>
+        </div>
+        <p>Kaiseki is de Japanse haute cuisine: een reeks kleine gerechten die samen een avond vormen. Shiro kookt zo sinds 1989, op een sfeervolle verdieping van een oud pand in de Uilenburg.</p>
       </div>
-      <div class="beeldkader" data-rev="gordijn">
-        <figure class="diepte">
-          <img src="assets/img/stock-kaiseki.webp" alt="Japanse gangenmaaltijd met sashimi, chawanmushi en kleine gerechten op fijn servies" width="1200" height="800" loading="lazy">
-        </figure>
-        <span class="hanko groot" aria-hidden="true">白</span>
-      </div>
+      <ul class="byobu" data-byobu data-rev>
+        <li class="paneel actief" tabindex="0">
+          <img src="assets/img/seizoen-shun.webp" alt="Gegrilde vis met seizoensgarnituur in een donkere aardewerken schaal" width="900" height="1350" loading="lazy">
+          <div class="paneel-kop"><span class="hanko" aria-hidden="true">旬</span><span class="paneel-lezing"><i lang="ja-Latn">shun</i>seizoen</span></div>
+          <div class="paneel-tekst"><h3>Het seizoen bepaalt de kaart</h3><p>Verse, seizoensgebonden ingrediënten; het maandmenu wisselt daarom elke maand.</p></div>
+        </li>
+        <li class="paneel" tabindex="0">
+          <img src="assets/img/seizoen-utsuwa.webp" alt="Sashimi op een blauw-wit porseleinen bord" width="900" height="1350" loading="lazy">
+          <div class="paneel-kop"><span class="hanko" aria-hidden="true">器</span><span class="paneel-lezing"><i lang="ja-Latn">utsuwa</i>servies</span></div>
+          <div class="paneel-tekst"><h3>Elk bord is gekozen bij het gerecht</h3><p>Gerechten komen op servies dat het seizoensthema versterkt, tot eetbare garnituren aan toe.</p></div>
+        </li>
+        <li class="paneel" tabindex="0">
+          <img src="assets/img/seizoen-kataru.webp" alt="Twee handen zetten een gelakte kom met heldere soep op tafel" width="900" height="1350" loading="lazy">
+          <div class="paneel-kop"><span class="hanko" aria-hidden="true">語</span><span class="paneel-lezing"><i lang="ja-Latn">kataru</i>vertellen</span></div>
+          <div class="paneel-tekst"><h3>Je krijgt uitleg bij elke gang</h3><p>De gastvrouw, in traditionele kimono, vertelt wat je eet en waarom het zo geserveerd wordt.</p></div>
+        </li>
+        <li class="paneel" tabindex="0">
+          <img src="assets/img/seizoen-sake.webp" alt="Sake wordt uit een aardewerken kan in een kommetje geschonken" width="900" height="1350" loading="lazy">
+          <div class="paneel-kop"><span class="hanko" aria-hidden="true">酒</span><span class="paneel-lezing"><i lang="ja-Latn">sake</i>sake</span></div>
+          <div class="paneel-tekst"><h3>Sake-advies per menu</h3><p>Een ruim sake-aanbod, met advies dat past bij de gangen op je tafel.</p></div>
+        </li>
+      </ul>
+      <ul class="keurmerken" aria-label="Erkenningen" data-rev>
+        <li><span class="zegel" aria-hidden="true">星</span><div><strong>Michelin Gids</strong><small>35 jaar, ook in 2025</small></div></li>
+        <li><span class="zegel" aria-hidden="true">会</span><div><strong>JRO-lid</strong><small>Japanese Restaurant Organization</small></div></li>
+        <li><span class="zegel" aria-hidden="true">食</span><div><strong>Washoku</strong><small>UNESCO-erfgoed</small></div></li>
+      </ul>
     </div>
   </section>
 
