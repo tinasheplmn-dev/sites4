@@ -205,7 +205,7 @@ body.menu-open { overflow: hidden; }
 /* ---------- de slider (voor/na) ---------- */
 .slider { position: relative; aspect-ratio: 537 / 902; overflow: hidden; border-radius: 10px; background: var(--inkt-3); user-select: none; -webkit-user-select: none; touch-action: pan-y; isolation: isolate; }
 .slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.slider .na { clip-path: inset(0 0 0 var(--p, 50%)); }
+.slider img.na { clip-path: inset(0 0 0 var(--p, 50%)); }
 .slider .lijn { position: absolute; top: 0; bottom: 0; left: var(--p, 50%); width: 3px; background: var(--accent); transform: translateX(-50%); box-shadow: 0 0 18px rgba(93, 197, 201, .7); pointer-events: none; }
 .slider .greep { position: absolute; top: 50%; left: var(--p, 50%); transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--inkt); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .7); pointer-events: none; transition: transform .2s var(--vlot); }
 .slider .greep .ikoon { width: 26px; height: 26px; }
@@ -235,6 +235,7 @@ body.menu-open { overflow: hidden; }
 .uitgelicht-slider .slider { max-width: 460px; margin-inline: auto; width: 100%; }
 .uitgelicht-slider .tekst h2 { margin-top: .7rem; }
 .uitgelicht-slider .tekst p { margin-top: 1rem; }
+.uitgelicht-slider .tekst .knoppen { margin-top: 1.6rem; }
 .uitgelicht-slider .tekst .citaat { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; text-transform: none; letter-spacing: 0; margin-top: 1.4rem; border-left: 4px solid var(--accent); padding-left: 1.1rem; max-width: 30ch; }
 
 /* ---------- coaches ---------- */
