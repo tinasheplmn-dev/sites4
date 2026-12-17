@@ -797,3 +797,5 @@ a.kanaal:hover { transform: translateY(-3px); box-shadow: var(--schaduw-2); }
   .punt-plaat { width: 34px; height: 34px; } .punt-plaat .ikoon { width: 18px; height: 18px; }
   .hero .lijst-boven li { font-size: .98rem; }
 }
+/* de hele zijkolom plakt, zodat de vrachtbrief niet over de lijst eronder schuift */
+@media (min-width: 900px) { .formulier-grid > aside { position: sticky; top: 120px; } .formulier-grid > aside .samenvatting { position: relative; top: auto; } }
