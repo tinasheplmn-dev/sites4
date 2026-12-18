@@ -43,7 +43,7 @@
         if (b.left < midden) actief = i;
       });
       scenes.forEach(function (s, i) { s.classList.toggle('actief', i === actief); });
-      if (teller && scenes[actief]) teller.textContent = 'Scène ' + scenes[actief].dataset.nr + ' / ' + scenes[scenes.length - 1].dataset.nr;
+      if (teller && scenes[actief]) teller.textContent = (document.documentElement.lang === 'en' ? 'Scene ' : 'Scène ') + scenes[actief].dataset.nr + ' / ' + scenes[scenes.length - 1].dataset.nr;
     };
 
     var bezig = false;

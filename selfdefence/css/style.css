@@ -683,3 +683,23 @@ footer { background: #000; border-top: 1px solid var(--lijn-donker); padding-blo
   .logo img { min-height: 44px; width: auto; height: 44px; }
 }
 .sectie:not(.licht):not(.licht-2) .pill { background: transparent; border-color: var(--lijn-donker); color: var(--licht); }
+
+/* ---- taalknop NL | EN (homepage, altijd zichtbaar, ook op mobiel) ---- */
+.balk .nav { margin-left: auto; }
+.taal { display: inline-flex; align-items: center; flex: none; border: 1px solid var(--lijn-donker); padding: 2px; font-weight: 700; font-size: .9rem; letter-spacing: .06em; }
+.taal a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .5rem; color: var(--dim-op-donker); }
+.taal a:hover { color: #fff; }
+.taal a[aria-current="page"] { background: var(--cta); color: #fff; }
+@media (max-width: 1020px) {
+  .taal { margin-left: auto; }
+  .balk .wrap { gap: .6rem; }
+}
+@media (max-width: 420px) {
+  .taal a { min-width: 40px; padding: 0 .35rem; }
+  .balk .logo img { height: 40px; min-height: 40px; }
+}
+/* tussen 861 en 1180 px past het volle menu niet meer naast de taalknop: dan het menuknopje, net als op mobiel */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .balk:has(.taal) .nav { display: none; }
+  .balk:has(.taal) .menuknop { display: inline-flex; }
+}

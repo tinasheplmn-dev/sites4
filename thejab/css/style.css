@@ -546,6 +546,25 @@ a.contact-kaart:hover { border-color: var(--merk-diep); translate: 0 -2px; }
   .pl-lessen { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---- taalknop NL | EN (homepage, altijd zichtbaar, ook op mobiel) ---- */
+.kop .nav { margin-left: auto; }
+.taalknop { display: inline-flex; align-items: center; flex: none; padding: 3px; border-radius: 999px; border: 2px solid var(--lijn); font-weight: 700; font-size: .9rem; letter-spacing: .04em; }
+.taalknop a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .5rem; border-radius: 999px; color: var(--dim); }
+.taalknop a:hover { color: var(--merk-diep); }
+.taalknop a[aria-current="page"] { background: var(--cta); color: #fff; }
+@media (max-width: 860px) {
+  .taalknop { margin-left: auto; }
+  .kop .wrap:has(.taalknop) { gap: .6rem; }
+}
+/* tussen 861 en 1180 px past het volle menu niet naast de taalknop: dan het menuknopje, net als op mobiel */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .kop .wrap:has(.taalknop) .nav { display: none; }
+  .kop .wrap:has(.taalknop) .menuknop { display: inline-flex; }
+  .kop .wrap:has(.taalknop) .taalknop { margin-left: auto; }
+}
+@media (min-width: 861px) { .topbalk-rechts a { white-space: nowrap; } }
+@media (max-width: 420px) { .topbalk-rechts { gap: .8rem; } .topbalk { font-size: .84rem; } }
+
 
 /* ==========================================================================
    motion.css: de motion- en dieptelaag voor elke site.

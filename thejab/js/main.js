@@ -4,14 +4,16 @@
   var nu = new Date();
   var dag = nu.getDay();
   var minuten = nu.getHours() * 60 + nu.getMinutes();
-  var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var EN = document.documentElement.lang === 'en'; /* Engelse homepage: en/index.html */
+  var DAGEN = EN ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var LES_EN = { 'Boksen voor iedereen': 'Boxing for everyone', 'Wedstrijdboksen': 'Competition boxing' };
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
 
   /* vandaag markeren in het rooster */
   document.querySelectorAll('.dag[data-dag="' + dag + '"]').forEach(function (el) {
     el.classList.add('vandaag');
     var h = el.querySelector('h3');
-    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = 'vandaag'; h.appendChild(s); }
+    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = EN ? 'today' : 'vandaag'; h.appendChild(s); }
   });
   var week = document.getElementById('week');
   if (week && window.matchMedia('(max-width: 860px)').matches) {
@@ -33,12 +35,15 @@
       }
     }
     if (gevonden) {
-      var wanneer = gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + gevonden.start : gevonden.i === 1 ? 'morgen ' + gevonden.start : DAGEN[gevonden.d] + ' ' + gevonden.start;
+      var wanneer = EN
+        ? (gevonden.bezig ? 'happening now' : gevonden.i === 0 ? 'today ' + gevonden.start.replace('.', ':') : gevonden.i === 1 ? 'tomorrow ' + gevonden.start.replace('.', ':') : DAGEN[gevonden.d] + ' ' + gevonden.start.replace('.', ':'))
+        : (gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + gevonden.start : gevonden.i === 1 ? 'morgen ' + gevonden.start : DAGEN[gevonden.d] + ' ' + gevonden.start);
       var icoon = chip.querySelector('svg');
       chip.innerHTML = '';
       if (icoon) chip.appendChild(icoon);
       var tekst = document.createElement('span');
-      tekst.innerHTML = 'Volgende les: <strong>' + gevonden.naam.replace('Strength & Conditioning', 'S&amp;C') + '</strong>, ' + wanneer;
+      var lesNaam = EN ? (LES_EN[gevonden.naam] || gevonden.naam) : gevonden.naam;
+      tekst.innerHTML = (EN ? 'Next class: <strong>' : 'Volgende les: <strong>') + lesNaam.replace('Strength & Conditioning', 'S&amp;C') + '</strong>, ' + wanneer;
       chip.appendChild(tekst);
     }
   }
