@@ -59,7 +59,7 @@
       '<p class="rw-fout" data-rwfout="gegevens" hidden>Vul je naam en telefoonnummer in.</p>' +
       '<button class="knop knop-vol rw-verstuur" type="submit">Vraag je tafel aan</button>' +
       '<p class="rw-fout" data-rwfout="server" hidden>Versturen lukte even niet. Probeer het opnieuw.</p>' +
-      '<p class="rw-voet">Dieetwensen of menukeuze doorgeven? <a href="reserveren.html">Gebruik het uitgebreide formulier</a><span>Reserveringssysteem powered by Mettafel</span></p>' +
+      '<p class="rw-voet">Dieetwensen of menukeuze doorgeven? <a href="reserveren.html">Gebruik het uitgebreide formulier</a><span>Reserveringssysteem powered by ServeMore.nl</span></p>' +
     '</form>' +
     '<div class="rw-klaar" hidden>' +
       '<span class="hanko groot" aria-hidden="true">予</span>' +
